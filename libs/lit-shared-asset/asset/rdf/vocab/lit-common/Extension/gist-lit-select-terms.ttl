@@ -1,0 +1,36 @@
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+
+#
+# The gist terms specifically selected for use within the LIT.
+#
+# Note: Also needed (for now!) because the term 'gist:name' causes TypeScript
+# error TS2699 due to clashing with the statically defined property name of
+# classes!).
+#
+
+#
+# Terms for ordered collections 
+#
+gist:OrderedCollection skos:scopeNote "Specifically selected by the LIT."@en .
+gist:OrderedMember skos:scopeNote "Specifically selected by the LIT."@en .
+gist:Text skos:scopeNote "Specifically selected by the LIT."@en .
+gist:sequence skos:scopeNote "Specifically selected by the LIT."@en .
+gist:isMemberOf skos:scopeNote "Specifically selected by the LIT."@en .
+gist:isFirstMemberOf skos:scopeNote "Specifically selected by the LIT."@en .
+gist:providesOrderFor skos:scopeNote "Specifically selected by the LIT."@en .
+gist:precedesDirectly skos:scopeNote "Specifically selected by the LIT."@en .
+gist:containedText skos:scopeNote "Specifically selected by the LIT."@en .
+
+gist:refersTo skos:scopeNote "Specifically selected by the LIT."@en .
+gist:actualStartDateTime skos:scopeNote "Specifically selected by the LIT."@en .
+gist:actualEndDateTime skos:scopeNote "Specifically selected by the LIT."@en .
+gist:requires skos:scopeNote "Specifically selected by the LIT."@en .
+
+gist:ID skos:scopeNote "Specifically selected by the LIT."@en .
+gist:isIdentifiedBy skos:scopeNote "Specifically selected by the LIT."@en .
+gist:isAllocatedBy skos:scopeNote "Specifically selected by the LIT."@en .
+
+# gist: skos:scopeNote "Specifically selected by the LIT."@en .

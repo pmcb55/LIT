@@ -1,0 +1,21 @@
+{
+  "name": "@pmcb55/lit-shared-asset",
+  "description": "Shared static assets for all LIT libraries (e.g., images, CSS, templates, vocab RDF, etc.).",
+  "author": {
+    "name": "Pat McBennett",
+    "email": "pat.mcbennett@gmail.com",
+    "url": "https://pmcb.me"
+  },
+  "homepage": "https://pmcb.me",
+  "version": "0.1.0",
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "asset"
+  ],
+  "dependencies": {},
+  "publishConfig": {
+    "access": "public"
+  }
+}

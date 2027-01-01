@@ -1,0 +1,119 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "production": [
+      "default",
+      "!{projectRoot}/.eslintrc.json",
+      "!{projectRoot}/eslint.config.mjs",
+      "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
+      "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/jest.config.[jt]s",
+      "!{projectRoot}/src/test-setup.[jt]s",
+      "!{projectRoot}/test-setup.[jt]s"
+    ],
+    "sharedGlobals": []
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/js/typescript",
+      "exclude": ["libs/**"],
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        },
+        "build": {
+          "targetName": "build",
+          "buildDepsName": "build-deps",
+          "watchDepsName": "watch-deps"
+        }
+      }
+    },
+    {
+      "plugin": "@nx/js/typescript",
+      "include": ["libs/**"],
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        }
+      }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint"
+      }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      },
+      "exclude": ["apps/node/lit-demo-node-server-e2e/**/*"]
+    },
+    {
+      "plugin": "@nx/docker",
+      "options": {
+        "buildTarget": {
+          "name": "docker:build"
+        },
+        "runTarget": {
+          "name": "docker:run"
+        }
+      }
+    }
+  ],
+  "release": {
+    "projects": ["libs/*"],
+    "projectsRelationship": "fixed",
+    "version": {
+      "preVersionCommand": "npx nx run-many -t build",
+      "conventionalCommits": true
+    },
+    "changelog": {
+      "workspaceChangelog": true
+    },
+    "releaseTag": {
+      "pattern": "v{version}"
+    }
+  },
+  "targetDefaults": {
+    "bundle-types": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "dts-bundle-generator --out-file dist/index.bundle.d.ts --no-check --project tsconfig.dts.json src/index.ts"
+      },
+      "cache": true,
+      "inputs": ["production"],
+      "outputs": ["{projectRoot}/dist/index.bundle.d.ts"]
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "defaultConfiguration": "production",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js --sourcemap --tsconfig=tsconfig.lib.json --external:@pmcb55/*"
+      },
+      "configurations": {
+        "production": {
+          "command": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js --minify --tsconfig=tsconfig.lib.prod.json --external:@pmcb55/*"
+        },
+        "development": {
+          "command": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js --sourcemap --tsconfig=tsconfig.lib.json --external:@pmcb55/*"
+        }
+      },
+      "outputs": [
+        "{projectRoot}/dist",
+        "{projectRoot}/dist/tsconfig.lib.tsbuildinfo"
+      ],
+      "cache": true,
+      "dependsOn": ["build-declarations", "bundle-types", "^build"],
+      "inputs": ["production", "^production"]
+    }
+  },
+  "tui": {
+    "autoExit": true
+  },
+  "analytics": false
+}

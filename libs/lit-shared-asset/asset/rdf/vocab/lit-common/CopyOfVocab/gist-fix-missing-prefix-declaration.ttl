@@ -1,0 +1,4 @@
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+   
+gist: sh:declare gist:_PrefixDeclaration_gist .

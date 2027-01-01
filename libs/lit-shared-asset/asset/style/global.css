@@ -1,0 +1,2505 @@
+/**
+ * Copyright (c) 2026 Pat McBennett
+ * SPDX-License-Identifier: LicenseRef-All-Rights-Reserved
+ *
+ * This source code is proprietary and confidential.
+ * Unauthorized copying, modification, or distribution is strictly prohibited.
+ */
+
+/*
+ * Google Fonts (DM Sans + DM Serif Display) are loaded via <link> in htmlHeader.ts.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Re-add list indentation stripped by the universal reset above. */
+ul,
+ol {
+  padding-left: 1.5rem;
+  list-style-position: outside;
+  /* tabular-nums gives every digit the same advance width so outside decimal
+     markers (right-aligned in their box) don't create a "leading space" before
+     narrow glyphs like "1". */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restore natural vertical rhythm for content elements stripped by the reset.
+   Keeps pages readable without needing per-element margin overrides. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0.8em 0 0.4em;
+}
+p {
+  margin-bottom: 0.8em;
+}
+
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --accent: #9a6f2e;
+  --text: #1a1a1c;
+  --muted: #6b6563;
+  --hover: #ebebeb;
+  --radius: 12px;
+  --nav-h: 72px;
+}
+
+html.dark {
+  --bg: #0c0c0e;
+  --surface: #141416;
+  --border: rgba(255, 255, 255, 0.07);
+  --accent: #c8a96e;
+  --text: #e8e6e1;
+  --muted: #6b6963;
+  --hover: #1e1e21;
+}
+
+nav,
+footer {
+  background: rgba(220, 216, 208, 0.95);
+}
+
+html.dark nav,
+html.dark footer {
+  background: rgba(38, 38, 46, 0.95);
+}
+
+body::before {
+  opacity: 0.015;
+}
+
+html.dark body::before {
+  opacity: 0.028;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Global link colours — readable on both light and dark page backgrounds.
+   Banner and footer links always inherit — they sit on dark gradients that
+   don't change with the theme, so their text must stay white in both modes.
+   The html.dark variants are needed because html.dark a (specificity 0,1,1)
+   would otherwise beat the plain footer a / .banner a rules (0,0,2 / 0,1,1). */
+a {
+  color: #2563eb;
+}
+a:visited {
+  color: #7c3aed;
+}
+html.dark a {
+  color: #60a5fa;
+}
+html.dark a:visited {
+  color: #a78bfa;
+}
+.banner a,
+.banner a:visited,
+footer a,
+footer a:visited,
+html.dark .banner a,
+html.dark .banner a:visited,
+html.dark footer a,
+html.dark footer a:visited {
+  color: inherit;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--border);
+  gap: 0;
+  animation: fadeDown 0.6s ease both;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 16px rgba(200, 169, 110, 0.3);
+  flex-shrink: 0;
+}
+
+.logo-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.logo-name span {
+  color: var(--accent);
+}
+
+.nav-links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  line-height: 1;
+}
+.theme-toggle:hover {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+.nav-links a {
+  display: block;
+  padding: 7px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  background: var(--hover);
+}
+.nav-links a.active {
+  color: var(--accent);
+}
+
+.nav-lit-btn {
+  display: block;
+  padding: 7px 16px;
+  border-radius: 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.nav-lit-btn:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 52px 40px 40px;
+  max-width: 860px;
+  margin: 0 auto;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.hero-heading {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 4px;
+  width: 100%;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+  display: block;
+  text-align: center;
+}
+
+.hero-heading a {
+  margin-left: auto;
+}
+
+.book-cover {
+  height: 160px;
+  width: auto;
+  border-radius: 6px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.book-cover:hover {
+  transform: translateY(-6px) rotate(6deg);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+.hero-sub strong em {
+  color: var(--accent);
+  font-size: 1.15em;
+  letter-spacing: 0.03em;
+}
+.hero-sub strong em .emoji {
+  font-size: 2em;
+  font-style: normal;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 169, 110, 0.5) 30%,
+    rgba(200, 169, 110, 0.5) 70%,
+    transparent
+  );
+  margin: 0 auto 4px;
+  max-width: 860px;
+}
+
+.links-section {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 40px 24px;
+  animation: fadeUp 0.7s 0.3s ease both;
+  flex: 1;
+  width: 100%;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    background 0.2s,
+    border-color 0.25s,
+    transform 0.2s;
+}
+.card:hover {
+  background: var(--hover);
+  border-color: rgba(200, 169, 110, 0.18);
+  transform: translateX(4px);
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-right: 20px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    margin-right 0.2s;
+}
+.card:hover .card-icon {
+  transform: scale(2);
+  margin-right: 44px;
+}
+
+.card-icon-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-icon img.card-icon-favicon {
+  background: #fff;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.01em;
+  margin-bottom: 3px;
+}
+
+.lit-initial {
+  color: var(--accent);
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.card-desc strong em i {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.card-arrow {
+  font-size: 28px;
+  color: var(--muted);
+  margin-left: 16px;
+  flex-shrink: 0;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+  line-height: 1;
+}
+.card:hover .card-arrow {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 7px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-top: auto;
+}
+
+.footer-content-row {
+  display: flex;
+  flex-direction: row; /* Keeps them side-by-side */
+  flex-wrap: nowrap; /* ABSOLUTELY PREVENTS them from breaking into two lines */
+  align-items: center;
+  justify-content: space-between;
+  width: 100%; /* Spans the full width of the footer container */
+}
+
+footer a {
+  color: inherit;
+}
+
+.card-button {
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.card-button:hover {
+  background: var(--hover);
+  border-color: rgba(200, 169, 110, 0.18);
+  transform: translateX(4px);
+}
+
+/* LIT info modal */
+.lit-modal {
+  z-index: 200;
+  margin: auto;
+  background: var(--surface);
+  border: 1px solid rgba(200, 169, 110, 0.25);
+  border-radius: 18px;
+  padding: 0;
+  max-width: 460px;
+  width: calc(100% - 48px);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.6),
+    0 4px 20px rgba(200, 169, 110, 0.08);
+  color: var(--text);
+}
+.lit-modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.lit-modal-inner {
+  position: relative;
+  padding: 48px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+.lit-modal-icon {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: -8px;
+}
+.lit-modal-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-top: 6px;
+  margin-bottom: -8px;
+}
+.lit-modal-body {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 340px;
+}
+.lit-modal-body strong {
+  color: var(--text);
+}
+.lit-modal-body em {
+  color: var(--accent);
+  font-style: italic;
+}
+.lit-modal-tagline {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 340px;
+  font-style: italic;
+}
+.lit-modal-tagline strong {
+  color: var(--text);
+}
+.lit-modal-tagline em {
+  color: var(--accent);
+  font-style: italic;
+}
+.lit-modal-why-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 300px;
+  padding: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(200, 169, 110, 0.08);
+  border: 1px solid rgba(200, 169, 110, 0.25);
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+.lit-modal-why-btn:hover {
+  border-color: rgba(200, 169, 110, 0.55);
+}
+.lit-modal-why-img-wrap {
+  width: 100%;
+  height: 156px;
+  overflow: hidden;
+}
+.lit-modal-why-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.lit-modal-why-btn:hover .lit-modal-why-img {
+  transform: scale(1.08);
+}
+.lit-modal-why-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 16px 12px;
+}
+.lit-modal-why-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.lit-modal-why-sub {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.lit-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+  margin-top: -28px;
+}
+.lit-modal-contact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(200, 169, 110, 0.3);
+  transition:
+    transform 0.2s,
+    margin-right 0.2s;
+}
+.lit-modal-contact:hover .lit-modal-contact-icon {
+  transform: scale(1.8);
+  margin-right: 12px;
+}
+.lit-modal-contact-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.lit-modal-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 300px;
+  min-height: 70px;
+  padding: 0 22px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(200, 169, 110, 0.12);
+  border: 1px solid rgba(200, 169, 110, 0.3);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.lit-modal-contact:hover {
+  background: rgba(200, 169, 110, 0.2);
+  border-color: rgba(200, 169, 110, 0.5);
+}
+.lit-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.lit-modal-close:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.glow {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 169, 110, 0.06) 0%,
+    transparent 70%
+  );
+  top: -200px;
+  right: -100px;
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fixed dark/light mode toggle — floats above all content in the top-right corner.
+   Dark semi-transparent pill is readable over both dark banner gradients and
+   light page backgrounds. */
+#theme-toggle {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.65);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Light mode: flip to a white pill with dark text. */
+html:not(.dark) #theme-toggle {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #1a1a1a;
+}
+
+html:not(.dark) #theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+/* ===== CARRIED OVER FROM global.css (adapted for new design tokens) ===== */
+
+/* Tables */
+table,
+th,
+td {
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+  padding: 8px;
+}
+
+thead {
+  background-color: var(--hover);
+}
+
+/* Dark mode: --border is too subtle for table cell lines; bump contrast. */
+html.dark table,
+html.dark th,
+html.dark td {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+html.dark thead {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Button with accent gradient. */
+.gradient-button {
+  background: linear-gradient(90deg, #6b4e1f, var(--accent));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Separator line — fades in from the edges using the border token. */
+.thick-hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border) 15%,
+    var(--border) 85%,
+    transparent
+  );
+  margin: 24px 0;
+}
+
+html.dark .thick-hr {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25) 15%,
+    rgba(255, 255, 255, 0.25) 85%,
+    transparent
+  );
+}
+
+/* Make string literals stand out. */
+span.https-w3id-org-lit-vocab-lit_core-_renderitem_stringliteral {
+  font-weight: bold;
+  font-style: italic;
+}
+
+a.https-w3id-org-lit-vocab-lit_core-_renderitem_languagetag {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Render language tag as a flag image. */
+img.https-w3id-org-lit-vocab-lit_core-_renderitem_languagetagasflag {
+  width: 18px;
+  height: 13px;
+}
+
+/*
+ * Turn off underscores on IRI links to reduce visual clutter when rendering
+ * a dataset.
+ */
+.https-w3id-org-lit-vocab-lit_core-_renderitem_link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/*
+ * Transformed links must stand out since clicking them navigates elsewhere.
+ */
+.https-w3id-org-lit-vocab-lit_core-_renderitem_linktransformed {
+  color: #6b4e1f !important;
+  text-decoration: underline !important;
+}
+
+/* Less vertical spacing for dataset separators. */
+.https-w3id-org-lit-vocab-lit_core-_renderitem_link_render_separator {
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+
+/**
+ * PMcB55 website banner.
+ * Default gradient matches the logged-out state set by JS; JS overrides the
+ * background inline for admin (deep crimson) and regular-user (forest green)
+ * states using muted, earthy tones consistent with the overall palette.
+ */
+.banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  display: grid;
+  grid-template-columns: min-content 1fr min-content;
+  align-items: center;
+  min-height: 136px;
+  padding: 12px;
+  background: linear-gradient(90deg, #1a3a5c, #4a7fa5);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 16px 16px;
+}
+
+/* Ensure h1 inside the banner inherits white text and has no margin —
+   the banner is a fixed-height grid and doesn't need vertical rhythm. */
+.banner h1 {
+  color: white;
+  margin: 0;
+}
+
+.banner .logo {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 25%;
+  justify-content: center;
+  width: 160px;
+  height: auto;
+  align-self: start;
+}
+
+/* Let the logo image fill the padded container (overrides the global 120px). */
+.banner .logo img {
+  width: 100%;
+}
+
+.logo img {
+  width: 120px;
+  border-radius: 25%;
+  height: auto;
+}
+
+/* Nav context: constrain the logo image to fit within the nav bar height
+   while preserving aspect ratio. The banner overrides this with its own
+   higher-specificity .banner .logo img rule, so it is unaffected. */
+nav .logo img {
+  width: auto;
+  height: auto;
+  max-height: calc(
+    var(--nav-h) - 24px
+  ); /* nav-h 72px minus 12px top+bottom padding */
+}
+
+.middle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 20px;
+}
+
+.banner-preferred-languages {
+  font-size: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.layout-wrapper {
+  /* clip rather than hidden: hidden implicitly sets overflow-y to auto, turning
+     this into a scroll container and preventing margin-top:auto on the footer
+     from reaching the viewport bottom. clip clips without that side-effect. */
+  overflow-x: clip;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar toggle button — fixed width matches .banner .logo so both left-side
+   banner elements are the same width and left-aligned at the banner padding edge.
+   160px fits "☰ Einstellungen" (German, the longest translation) comfortably. */
+.menu-label {
+  position: absolute;
+  left: 12px;
+  bottom: 6px;
+  width: 160px;
+  white-space: nowrap;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.menu-label:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+html.dark .menu-label {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+html.dark .menu-label:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: -450px;
+  width: 450px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 20px;
+  box-sizing: border-box;
+  transition: left 0.3s ease;
+  z-index: 1100;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.08);
+}
+
+#sidebar-toggle {
+  display: none;
+}
+
+/* Sidebar visible when toggled. */
+#sidebar-toggle:checked ~ .layout-wrapper .sidebar {
+  left: 0;
+}
+
+/* Overlay visible when sidebar is open. */
+#sidebar-toggle:checked ~ .layout-wrapper .sidebar-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Overlay background. */
+.sidebar-overlay {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 60px);
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1050;
+}
+
+/* Allow clicking the overlay to close the sidebar. */
+.sidebar-overlay-label {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Main content wrapper. */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+  margin-left: 0;
+}
+
+/* When sidebar is open — push main content. */
+#sidebar-toggle:checked ~ .layout-wrapper .main-content {
+  margin-left: 450px;
+}
+
+/*
+ * Language preference strip (inside banner).
+ * Each <li> is a compact flex-column: flag on top, i18n ordinal pill below.
+ * The <ul> stays horizontal so the strip adds no extra banner height.
+ *
+ * NOTE: The global `nav` rule from the foundation targets every <nav> element.
+ * The block below resets all of those properties so they don't affect this nav.
+ */
+/* Language selector inside a survey question — spread the 4 flags evenly.
+   Scoped to .question so the banner lang-menu is unaffected. */
+.question .lang-menu ul {
+  justify-content: space-evenly;
+}
+
+/* Language selector + theme button — absolutely positioned at the bottom-right
+   of the banner, level with the Preferences label and websocket message. */
+.lang-theme-row {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.lang-menu {
+  position: static;
+  height: auto;
+  display: block;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  border-radius: var(--radius);
+  animation: none;
+  z-index: auto;
+}
+
+.lang-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.lang-menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  padding: 5px 7px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.lang-menu a:hover,
+.lang-menu a:focus {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Dim the whole item when the user has excluded this language ('—' ordinal). */
+.lang-menu a.lang-unranked {
+  opacity: 0.4;
+}
+
+.d3-node-label {
+  font-size: 6px;
+  pointer-events: none;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-weight: 600;
+}
+
+/**
+ * Animate the jumped-to element on anchor click.
+ */
+@keyframes doubleFlashHighlight {
+  0% {
+    background-color: #ff073a;
+    box-shadow:
+      0 0 10px #ff073a,
+      0 0 20px #ff073a,
+      0 0 40px #ff073a;
+  }
+  25% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+  50% {
+    background-color: #ff073a;
+    box-shadow:
+      0 0 10px #ff073a,
+      0 0 20px #ff073a,
+      0 0 40px #ff073a;
+  }
+  75% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.flash-highlight {
+  animation: doubleFlashHighlight 3s ease-in-out forwards;
+}
+
+/*
+ * Site-wide warning banner (closeable). Keeps functional red colouring.
+ */
+.site-warning {
+  margin: 0 auto 4px;
+  max-width: 860px;
+
+  box-sizing: border-box;
+  background: #c62828;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 5px 10px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1;
+  border-radius: 8px;
+}
+
+.site-warning__icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: black;
+}
+
+.site-warning-message {
+  flex: 1 1 auto;
+  font-size: 1em;
+}
+
+.site-warning__close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1em;
+  padding: 4px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.site-warning__close:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/**
+ * Container for side-by-side LitDataset renderings.
+ */
+.multi-element-container {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px;
+}
+
+.multi-element-panel {
+  flex: 1;
+  padding: 14px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: auto;
+}
+
+.multi-element-panel.alt {
+  background: var(--hover);
+}
+
+.dataset-renderer textarea {
+  flex: 1;
+  field-sizing: content;
+  width: 100%;
+  min-height: 20em;
+  padding: 8px;
+  border: none;
+  outline: none;
+  font: inherit;
+}
+
+/* Tab strip. */
+.tab {
+  overflow: hidden;
+  background-color: var(--hover);
+}
+
+.tab button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 5px 20px;
+  transition: 0.3s;
+  border-radius: 10px 10px 0 0;
+  color: var(--text);
+}
+
+.tab button:hover {
+  background-color: var(--surface);
+}
+
+.tab button.active {
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--accent);
+}
+
+@keyframes fadeEffect {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Floating tooltip. */
+#tooltip {
+  display: none;
+  width: max-content;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: bold;
+  padding: 5px;
+  border-radius: 4px;
+  font-size: 90%;
+}
+
+#arrow {
+  position: absolute;
+  background: var(--text);
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+}
+
+/*
+ * User-selection drop-down.
+ */
+.user-list-dropdown {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: inherit;
+  color: white; /* inside banner */
+}
+
+.user-list-selected {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+html.dark .user-list-selected {
+  background: rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.user-list-selected.is-admin {
+  background: rgba(180, 30, 30, 0.85);
+  border-color: rgba(255, 100, 100, 0.4);
+}
+
+html.dark .user-list-selected.is-admin {
+  background: rgba(140, 20, 20, 0.9);
+  border-color: rgba(255, 100, 100, 0.3);
+}
+
+.user-list-selected .thumbnail {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex: 0 0 36px;
+}
+
+.caret {
+  margin-left: 8px;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.18s;
+  color: white;
+}
+
+.user-list-dropdown.open .caret {
+  transform: rotate(180deg);
+}
+
+.user-list {
+  position: absolute;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  max-height: 650px;
+  overflow: auto;
+  padding: 6px;
+  z-index: 200;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  margin: 4px 2px;
+  cursor: pointer;
+  outline: none;
+  color: var(--text);
+}
+
+.option:hover:not(.disabled),
+.option:focus:not(.disabled) {
+  background: var(--hover);
+}
+
+.option[aria-selected='true'] {
+  background: linear-gradient(
+    90deg,
+    rgba(154, 111, 46, 0.08),
+    rgba(154, 111, 46, 0.03)
+  );
+  border: 1px solid rgba(154, 111, 46, 0.12);
+}
+
+.option.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.thumbnail {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  flex: 0 0 36px;
+}
+
+.user-list-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.availability-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Country flag image — sits in normal flow as the top of each lang-menu item. */
+.language-flag {
+  width: 28px;
+  height: 19px;
+  display: block;
+}
+
+/* Wrapper that gives the badge an anchor to position against the flag. */
+.lang-menu .flag-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ISO code label — always-visible language identifier below the flag. */
+.lang-menu .lang-code {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/*
+ * Language preference ordinal pill.
+ * Pill shape (not circle) handles variable-length i18n strings such as
+ * '2ème' (French) or '1.' (German) without overflow or truncation.
+ */
+.lang-menu .badge {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  background: var(--accent);
+  color: white;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Hide badge entirely when empty (stub mode / uninitialised). */
+.lang-menu .badge:empty {
+  display: none;
+}
+
+/* Inline block for string literals — keeps yellow for visual differentiation. */
+span.block {
+  display: inline-block;
+  padding: 5px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  background-color: #fffaa0;
+  vertical-align: top;
+}
+
+/* Context block — keeps light blue for visual differentiation. */
+div.context {
+  margin: 0 auto;
+  text-align: center;
+  max-width: 75%;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: lightblue;
+}
+
+/*
+ * Copy-to-clipboard link.
+ */
+.copy-container {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.copy-link {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.copy-link:hover {
+  color: var(--text);
+}
+
+.copy-link svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 5px;
+  fill: currentColor;
+  transition: fill 0.2s;
+}
+
+.copy-link.copied {
+  color: #28a745;
+}
+
+/*
+ * Accordion panel.
+ */
+.accordion-container {
+  border: 1px solid var(--border);
+  max-width: 75%;
+  margin: 0 auto;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.accordion-button {
+  background: var(--hover);
+  color: var(--text);
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  text-align: center;
+  border: none;
+  outline: none;
+  transition: 0.4s;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.accordion-panel {
+  padding: 0 18px;
+  background-color: var(--surface);
+  text-align: left;
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin: 0 auto;
+  white-space: nowrap;
+  overflow: auto;
+}
+
+.accordion-button:after {
+  content: '(Click to Open)';
+  font-size: 13px;
+  color: var(--muted);
+  float: right;
+  margin-left: 5px;
+}
+
+.accordion-button_active:after {
+  content: '(Click to Close)';
+}
+
+.accordion-button_active,
+.accordion-button:hover {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/*
+ * Clickable info icon.
+ */
+.info-link {
+  text-decoration: none;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-link:hover {
+  color: var(--text);
+}
+
+.info-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/**
+ * WebSocket status message (inside banner — glass treatment).
+ */
+.websocket-message {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  font-weight: 600;
+  padding: 3px 16px;
+  transition: background 0.8s ease;
+  white-space: nowrap;
+}
+
+.websocket-message.flash {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/**
+ * Admin panel box.
+ */
+.box {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 5px 20px;
+  margin-top: 20px;
+}
+
+.box-label {
+  position: absolute;
+  top: -0.8em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border-radius: 6px 6px 0 0;
+  padding: 0 6px;
+  font-weight: bold;
+  font-size: 1.2em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Dark mode: lift .box above the near-black page background so it's visible,
+   and strengthen its border. .box-label must match to avoid a colour seam. */
+html.dark .box {
+  background: #222226;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+html.dark .box-label {
+  background: #222226;
+}
+
+/*
+ * Welcome page link box and LIT description block.
+ */
+.welcome-links {
+  margin: 0 auto;
+  width: 600px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  background: var(--surface);
+}
+
+.welcome-text h1,
+.welcome-text h2,
+.welcome-text h3 {
+  margin: 0;
+}
+
+html.dark .welcome-links {
+  background: #222226;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.welcome-links hr {
+  border: none;
+  height: 2px;
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+html.dark .welcome-links hr {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.welcome-text {
+  text-align: center;
+}
+
+.welcome-list-narrow {
+  width: 90%;
+  margin: 0 auto;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* The ul shrinks to its widest item (no wrapping), is centered by the
+   parent's text-align, and caps at 100% so text wraps only when a line
+   truly can't fit within the full container width. */
+.welcome-list-narrow ul {
+  display: inline-block;
+  text-align: left;
+  max-width: 100%;
+}
+.welcome-list-wide {
+  width: 90%;
+  margin: 0 auto;
+  margin-bottom: 10px;
+}
+
+.lit-description {
+  width: 600px;
+  display: block;
+  text-align: center;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+html.dark .lit-description {
+  background: #222226;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* The right-hand grid column in the banner — stretches to the full banner
+   height so Choose User sits at the top and the lang-theme-row (absolutely
+   positioned at bottom: 6px) sits at the bottom with clear separation. */
+#user-list-dropdown {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Row inside the banner that holds the D3 viz and the user-list selector. */
+.banner-user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 0;
+}
+
+/* D3 visualization in the banner — explicit height matches .user-list-selected:
+   36px thumbnail + 5px+5px padding + 1px+1px borders = 48px.
+   svg height: 100% overrides the JS-set height="60px" attribute so the SVG
+   scales to fit the container — no clipping, no banner resize. */
+.banner-d3-visualization {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+}
+
+.banner-d3-visualization svg {
+  height: 100%;
+  width: 100%;
+  display: block;
+  border: 2px solid red;
+  border-radius: var(--radius);
+}
+
+/* D3 visualization embedded in a page. */
+.lit-d3-visualization svg {
+  width: 90%;
+  border: 2px solid red;
+  border-radius: var(--radius);
+  background-color: var(--hover);
+}
+
+html.dark .lit-d3-visualization svg {
+  background-color: #38383f;
+}
+
+/*
+ * D3 visualization demo pages (d3-floating-logo.html, d3-new.html).
+ * Intentionally dark/fullscreen — design is self-contained.
+ */
+body.d3-demo {
+  margin: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+body.d3-demo svg {
+  display: block;
+}
+
+body.d3-demo.fullscreen svg {
+  width: 100vw;
+  height: 100vh;
+}
+
+body.d3-demo.fullscreen line {
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+body.d3-demo.fullscreen text {
+  font-family: sans-serif;
+  font-size: 12px;
+  fill: white;
+  pointer-events: none;
+}
+
+/*
+ * N3.js browser demo page (n3-lit-browser-example.html).
+ */
+body.n3-demo {
+  font-family: inherit;
+  padding: 1em;
+}
+
+body.n3-demo pre {
+  background: var(--surface);
+  padding: 0.5em;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/*
+ * User survey page (htmlUserSurvey.ts).
+ * Uses the accent gold palette throughout instead of the original indigo/purple.
+ */
+body.survey-page {
+  font-family: inherit;
+  background: linear-gradient(135deg, #4a3015 0%, #7d5a23 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 610px;
+  width: 100%;
+  overflow: hidden;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  padding: 30px 30px 0px 20px;
+}
+
+.progress-container {
+  margin-bottom: 20px;
+}
+
+.progress-label {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--hover);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9a6f2e 0%, #c8a96e 100%);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.modal-body {
+  margin: 20px;
+  padding: 0 30px 30px;
+  border: 4px black solid;
+  border-radius: 10px;
+}
+
+.question {
+  display: none;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.question.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.question-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+.survey-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.survey-option {
+  background: var(--hover);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+body.survey-page .x {
+  background: linear-gradient(135deg, #9a6f2e 0%, #c8a96e 100%);
+}
+
+.survey-option:hover {
+  background: #9a6f2e;
+  border-color: #9a6f2e;
+  transform: translateX(4px);
+  color: white;
+}
+
+.survey-option.selected {
+  background: linear-gradient(135deg, #9a6f2e 0%, #c8a96e 100%);
+  border-color: #9a6f2e;
+  color: white;
+  transform: scale(1.02);
+}
+
+.completion-message {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.completion-message.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.completion-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, #9a6f2e 0%, #c8a96e 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.completion-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.completion-text {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.back-button {
+  min-width: 140px;
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-160px);
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #9a6f2e 0%, #c8a96e 100%);
+  border: 2px solid #9a6f2e;
+  border-radius: var(--radius);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(154, 111, 46, 0.2);
+  z-index: 1001;
+}
+
+.back-button:hover {
+  transform: translateX(-170px) translateY(-2px);
+  box-shadow: 0 6px 16px rgba(154, 111, 46, 0.35);
+}
+
+.back-button:active {
+  transform: translateX(-170px) translateY(0);
+}
+
+.forward-button {
+  min-width: 140px;
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(40px);
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #9a6f2e 0%, #c8a96e 100%);
+  border: 2px solid #9a6f2e;
+  border-radius: var(--radius);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(154, 111, 46, 0.3);
+  z-index: 1001;
+}
+
+.forward-button:hover:not(:disabled) {
+  transform: translateX(50px) translateY(-2px);
+  box-shadow: 0 6px 16px rgba(154, 111, 46, 0.45);
+}
+
+.forward-button:active:not(:disabled) {
+  transform: translateX(50px) translateY(0);
+}
+
+.forward-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #9ca3af;
+  border-color: #9ca3af;
+}
+
+/*
+ * Live coding page (htmlLiveCoding.ts).
+ */
+body.live-coding-page p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+#editor {
+  height: 400px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.output-console {
+  background: var(--surface);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  min-height: 60px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.output-html {
+  background: var(--hover);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  min-height: 60px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  margin-bottom: 10px;
+}
+
+.live-coding-btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #9a6f2e 0%, #c8a96e 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(154, 111, 46, 0.3);
+}
+
+.live-coding-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(154, 111, 46, 0.45);
+}
+
+.live-coding-btn:active {
+  transform: translateY(0);
+}
+
+.live-coding-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #9ca3af;
+}
+
+body.live-coding-page h3 {
+  color: var(--text);
+}
+
+.live-code-controls {
+  display: flex;
+  gap: 20px;
+  margin: 10px 0 0 0;
+}
+
+.live-code-controls .first {
+  margin-right: 40px;
+}
+
+/* Banner title wrapper (centers the h1 within the banner grid). */
+.banner-title-wrap {
+  text-align: center;
+}
+
+/* Trig content box inside the dataset tab panel. */
+.trig-content-box {
+  border: 1px solid black;
+  padding: 3px;
+}
+.trig-header {
+  display: flex;
+  justify-content: space-between;
+}
+.trig-header h3 {
+  text-align: left;
+}
+.trig-header .copy-container {
+  text-align: right;
+}
+
+/* QUADSTORE debug panel. */
+.debug-toggle-row {
+  text-align: center;
+  margin-top: 10px;
+}
+.debug-query-content {
+  text-align: center;
+  width: 90vw;
+}
+.debug-query-content textarea {
+  width: 90vw;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Live-coding output console: raw pre behaviour with horizontal scroll. */
+#live-coding-output-console {
+  white-space: pre;
+  overflow-x: auto;
+  padding: 8px;
+}
+
+/* Preferences panel fieldset legend. */
+fieldset legend {
+  text-align: center;
+}
+
+/* Gradient button size variants. */
+.gradient-button-standard {
+  margin: 10px;
+  padding: 10px;
+}
+.gradient-button-wide {
+  margin: 10px;
+  padding: 10px 40px;
+}
+
+/* Tutorial — What is the LIT page. */
+#what-is-the-lit-visualization {
+  margin-top: 8px;
+}
+.lit-philosophy-box {
+  width: 70%;
+  margin: 0 auto;
+  text-align: center;
+}
+.lit-philosophy-box ol {
+  display: inline-block;
+  text-align: left;
+  margin: 10px;
+  max-width: 100%;
+}
+.revert-li {
+  all: revert;
+}
+
+/* Vocab pages — centred intro header. */
+.section-intro {
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Vocab registry. */
+.vocab-registry-box {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.vocab-box-content {
+  white-space: nowrap;
+  overflow-x: auto;
+  padding: 8px;
+}
+.vocab-table-heading {
+  text-align: center;
+}
+.vocab-table {
+  margin: 0 auto;
+}
+
+/* Survey — match modal-body background to the D3 viz element so it stands out
+   from the surrounding white/dark surface. The box-label must match to preserve
+   the "label floats over the border" effect. */
+body.survey-page #modal-body {
+  background-color: var(--hover);
+}
+
+html.dark body.survey-page #modal-body {
+  background-color: #38383f;
+}
+
+body.survey-page #question-box-label {
+  background-color: var(--hover);
+}
+
+html.dark body.survey-page #question-box-label {
+  background-color: #38383f;
+}
+
+/* Survey — center the user-selection row vertically within its flex column container.
+   The shared #user-list-dropdown rule uses space-between, which pins a single child
+   to the top; override to center for the survey page only. */
+body.survey-page #user-list-dropdown {
+  justify-content: center;
+}
+
+/* Remove the asymmetric heading margin (0.8em top / 0.4em bottom) so that
+   align-items: center on .survey-user-select truly centres the h1 text
+   against the user-list-selected button beside it. */
+body.survey-page .survey-user-select h1 {
+  margin: 0;
+}
+
+/* Survey — user-selection row. */
+.survey-user-select {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 0 10px;
+}
+
+@media (max-width: 640px) {
+  body {
+    margin: 0;
+    padding: 0;
+    /* 100vh on iOS Safari equals the full screen height including the hidden
+      URL bar, so the footer (pushed to the bottom via margin-top: auto) ends
+      up just below the visible fold on initial load. 100dvh tracks the actual
+      visible viewport dynamically, keeping the footer fully on screen. */
+    min-height: 100dvh;
+  }
+
+  /* Reduce banner height so all bottom-row elements (Preferences label,
+     lang/theme strip, websocket message) move up together. The column-3
+     flex container keeps space-between, so lang-theme-row stays visually
+     in the same row as the absolutely-positioned bottom elements. */
+  .banner {
+    min-height: 104px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+    color: white;
+  }
+
+  /* Match theme-toggle vertical padding so the Choose User button height aligns. */
+  .user-list-selected {
+    max-width: 110px;
+    padding: 7px 10px;
+  }
+
+  /* Thumbnail drives the button's height — hide it so the label + caret
+     determine the height, matching the theme-toggle. */
+  #selected-user-thumbnail {
+    display: none;
+  }
+
+  /* Ellipsis truncation for the selected user's name. */
+  #selected-user-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 70px;
+  }
+
+  .banner-d3-visualization {
+    width: 150px;
+    height: 30px;
+  }
+
+  .welcome-links,
+  .lit-description {
+    width: 370px;
+  }
+
+  .language-flag {
+    width: 20px;
+    height: 14px;
+  }
+
+  /* Remove lang-menu vertical padding so the flag strip matches theme-toggle height. */
+  .lang-menu {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .lang-menu a {
+    padding: 1px 4px;
+    gap: 1px;
+  }
+
+  .lang-menu .lang-code {
+    font-size: 8px;
+  }
+
+  .lang-menu .badge {
+    font-size: 8px;
+    padding: 1px 3px;
+    top: -8px;
+    right: -8px;
+  }
+
+  .logo,
+  .logo img {
+    justify-self: center;
+    max-width: 80px;
+  }
+
+  .menu-label {
+    width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lang-theme-row {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .lang-menu ul {
+    justify-content: flex-end;
+    gap: 3px;
+  }
+
+  #websocket-message-container {
+    display: none;
+  }
+
+  .lit-philosophy-box,
+  .welcome-list-narrow {
+    width: 100%;
+  }
+
+  #what-is-the-lit-visualization svg {
+    height: 200px; /* reduced from the JS-set default of 400px */
+  }
+}
+
+/*
+ * Responsive — small screens (always last).
+ */
+@media (max-width: 600px) {
+  nav,
+  .hero,
+  .links-section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  h1 {
+    font-size: 38px;
+  }
+  .logo-name {
+    display: none;
+  }
+
+  /* Tighten nav links so all items fit on one line without overflow. */
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-links a,
+  .nav-lit-btn {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .theme-toggle {
+    padding: 5px 8px;
+    font-size: 14px;
+  }
+}
+/*
+ * END — Responsive on small screens.
+ */

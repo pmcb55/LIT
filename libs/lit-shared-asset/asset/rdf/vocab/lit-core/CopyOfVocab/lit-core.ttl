@@ -1,0 +1,1192 @@
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix ldp:  <http://www.w3.org/ns/ldp#>
+prefix schema: <http://schema.org/>
+
+prefix bibo: <http://purl.org/ontology/bibo/>
+prefix prov: <http://www.w3.org/ns/prov#>
+
+#
+# This value is used as the base for all LIT-related vocabulary namespace
+# IRIs.
+#
+# Unfortunately, no RDF serialization format that we know of allows prefixes
+# themselves to be prefixed, so we can't use this prefix directly when
+# declaring individual vocab prefixes, meaning we have to ensure that any
+# changes to this base IRI are updated MANUALLY in all LIT-related vocabs!
+#
+# Note: We do provide a Constant String vocab term below in this vocab (search
+# for the IRI value below!), to at least allow developers access this value
+# programmatically at runtume.
+#
+prefix lit_vocab_namespace_iri_base: <https://w3id.org/lit/vocab/> 
+
+prefix lit: <https://w3id.org/lit/vocab/lit_core/>
+
+#
+# TODO: Update this namespace when new Artifact Generator released...
+#
+#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+
+
+lit:
+	a owl:Ontology, inrupt_gen:Ontology ;
+	owl:versionInfo "1" ;
+ 	dcterms:title 
+    "LIT Core Ontology"@en ,
+    "LIT-Kernontologie"@de ,
+    "Ontologie de base LIT"@fr ,
+    "Ontología central LIT"@es ;
+	dcterms:description 
+    """The LIT Core Ontology. The LIT is a collection of utility libraries to ease the adoption of Linked Data/RDF for developers."""@en ,
+    """Die LIT-Kernontologie. LIT ist eine Sammlung von Hilfsbibliotheken, die Entwicklern die Einführung von Linked Data/RDF erleichtern sollen."""@de ,
+    """La ontología central de LIT. LIT es una colección de bibliotecas de utilidad destinada a facilitar a los desarrolladores la adopción de Linked Data/RDF."""@fr ,
+    """La ontología central de LIT. LIT es una colección de bibliotecas de utilidad destinada a facilitar a los desarrolladores la adopción de Linked Data/RDF."""@es ;
+	dcterms:creator <https://pmcb.me> ;
+	dcterms:date "2025/01/01" ;
+	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
+	sh:declare lit:_PrefixDeclaration_lit .
+
+  # We could use a Blank Node for this prefix declaration, but if multiple
+  # vocabs share a declaration (which could be common) and we merge those
+  # vocabs (also common), then we'd have multiple declaration instances (i.e.,
+  # each with differing BNode Subjects), and that could confuse tooling (and
+  # users!) - so yet another example of BNodes caused issues.
+  lit:_PrefixDeclaration_lit a sh:PrefixDeclaration ;
+    sh:prefix "lit" ;
+	  sh:namespace "https://w3id.org/lit/vocab/lit_core/"^^xsd:anyURI ;
+  .
+
+
+  lit:Ontology a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Ontology - NO LANG TAG" ;
+    rdfs:label "LIT Ontology - ANOTHER NO LANG TAG!!" ;
+    rdfs:label "LIT Ontology"@en ;
+    rdfs:label "Ontologie LIT"@fr ;
+    rdfs:label "Ontología LIT"@es ;
+    rdfs:label "LIT-Ontologie"@de ;
+    rdfs:comment """Class of LIT-specific ontologies. Useful for enforcing LIT constraints when generating source
+code from LIT ontologies, such as enforcing all terms to have rdfs:label and rdfs:comment predicates."""@en .
+
+  lit:MultiLingualLiteral a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    inrupt_gen:generatedSourceIriMustUsePrefix "Yes" ;
+    rdfs:label "Multi-lingual literal"@en ;
+    rdfs:label "Literal multilingüe"@es ;
+    rdfs:comment """The class of multi-lingual literal strings. Could be used by code generation to auto-generate
+ multi-lingual message resource bundles (e.g. for supporting error messages in multiple languages, or UI labels)."""@en .
+
+
+  lit:ExpressRdfHandler a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Express RDF Handler"@en ;
+    rdfs:label "Express RDF Handler"@es ;
+    rdfs:label "Gestionnaire RDF Express"@fr ;
+    rdfs:comment """This class is used to identify Node Express RDF handlers (i.e. the outer-most handlers of a Node
+ server). This can be very useful when determining the overall status of a request, where that single request may have
+ initiated, within the server, a very complex workflow that resulted in multiple request/response actions, each of which
+ would have their own response codes and data."""@en ;
+    rdfs:comment """Esta clase se usa para identificar los manejadores RDF de Node Express (es decir, los manejadores más externos de un nodo)
+  servidor). Esto puede ser muy útil al determinar el estado general de una solicitud, donde esa única solicitud puede tener
+  inició, dentro del servidor, un flujo de trabajo muy complejo que resultó en múltiples acciones de solicitud / respuesta, cada una de las cuales
+  Tendrían sus propios códigos de respuesta y datos."""@es ;
+    rdfs:comment """Cette classe est utilisée pour identifier les gestionnaires RDF Node Express (c’est-à-dire les gestionnaires les plus externes d’un nœud).
+   serveur). Cela peut être très utile pour déterminer l’état général d’une demande, où cette demande unique peut avoir
+   a initié, au sein du serveur, un flux de travail très complexe qui a entraîné plusieurs actions de demande / réponse, chacune
+   aurait ses propres codes et données de réponse."""@fr .
+
+  lit:ExpressRdfHandlerInput a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Express RDF Input Handler"@en ;
+    rdfs:comment """This class is used to identify Node Express RDF input handlers (i.e. the outer-most handlers of a
+ Node server). This can be very useful when determining the 'entrypoint' into a complex input (i.e. input that contains
+ not just the data from the client, but also cookie session information, or proxy information, or infrastructure
+ information."""@en .
+
+  lit:RequestData a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Request Data"@en ;
+    rdfs:comment "Class to represent request data."@en .
+
+  lit:hasRequestData a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Has Request Data"@en ;
+    rdfs:comment """An incoming request can contain lots of contextual information (such as cookie info from the client
+ but also server-side context like the machine processing a request, or proxies, etc.). This property is used to
+ reference all of that request data."""@en .
+
+
+  lit:ResultListSuccess a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Result List Success"@en ;
+    rdfs:comment """Class to represent a list of successful outcomes (e.g. when importing a file of people to
+ auto-register, this class can be used to represent the list of people successfully registered from that import
+ file)."""@en .
+
+  lit:hasResultListSuccess a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Result List Success"@en ;
+    rdfs:comment "Property pointing to list of successful results."@en .
+
+  lit:ResultListFail a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Result List Fail"@en ;
+    rdfs:comment """Class to represent a list of failed outcomes (e.g. when importing a file of people to
+ auto-register, this class can be used to represent the list of people that failed to register from that import
+ file)."""@en .
+
+  lit:hasResultListFail a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Has Result List Success"@en ;
+    rdfs:comment "Property pointing to list of failed results."@en .
+
+
+
+  #
+  # Session info terms - basically cookies.
+  #
+  lit:SessionInfo a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Session Info"@en ;
+    rdfs:comment """Class to represent session info - typically cookies (i.e. if set as a property on a ResponseData
+ object returned from a server-side operation, then our Express handler will attempt to set cookies for each property
+ contained within the referenced entity."""@en .
+
+  lit:RemoveSessionInfo a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Session Info"@en ;
+    rdfs:comment """Class to represent session info that we wish to remove - typically cookies (i.e. if set as a
+ property on a ResponseData object returned from a server-side operation, then our Express handler will attempt to
+ remove cookies for each property contained within the referenced entity).
+Note: We may only wish to remove 'some' cookies, and not all - for instance if an Admin user is logged into a
+ registration app, and uses their app to log in a beneficiary, then logging out that beneficiary would require removing
+ just that beneficies cookie data, but not the Admin user's cookie data, since they may continue using the app to login
+ the next beneficary. Therefore this class can contain just the session info we wish to remove."""@en .
+
+  lit:hasSessionInfo a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Has Session Info"@en ;
+    rdfs:comment """Link to a collection of session informatoin values, intended to be treated as cookie values (i.e.
+ if set as a property on a ResponseData object returned from a server-side operation, then our Express handler will
+ attempt to set cookies for each property contained within the referenced entity."""@en .
+
+  #
+  # HTTP header info terms.
+  #
+  lit:HttpHeaderInfo a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Http Header Info"@en ;
+    rdfs:comment """Class to represent HTTP Headers - our Express handler will attempt to collect all HTTP request
+ headers and create a dataset (or this 'type') containing them all."""@en .
+
+  lit:hasHttpHeaderInfo a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Has Session Info"@en ;
+    rdfs:comment """Link to a collection of HTTP headers associated with an incoming HTTP request."""@en .
+
+
+
+#
+# Currently I don't want to define a Class for the incoming request body, as I don't want to have to
+# 'pollute' that data by adding a triple stating it's of type 'RequestDataBody'. Therefore I also don't define a
+# 'hasRequestDataBody' property.
+#
+#  lit:hasRequestDataBody a rdf:Property ;
+#    rdfs:label "Has Request Data Body"@en ;
+#    rdfs:comment """An incoming request can contain a request body. Technically even a HTTP GET can have a body, but
+# it's content is deemed 'meaningless' (accordingly to Roy Fielding). Currently POSTMAN does not permit a body
+# on a GET request, although ElasticSearch is a classic example of needing to bend this 'rule' to allow extremely complex
+# queries to be specified via the body of a GET."""@en .
+
+  lit:RequestDataQueryParams a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Request Query Params"@en ;
+    rdfs:comment """An incoming request can contain lots of query parameters."""@en .
+
+  lit:hasRequestDataQueryParams a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Has Request Query Params"@en ;
+    rdfs:comment """An incoming request can contain lots of query parameters."""@en .
+
+
+  lit:RequestDataCookies a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Request Data Cookies"@en ;
+    rdfs:comment """An incoming request can contain lots of cookies and this class is used to represent a collection of
+ them."""@en .
+
+  lit:hasRequestDataCookies a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Has Request Data Cookies"@en ;
+    rdfs:comment """An incoming request can contain lots of cookie values."""@en .
+
+
+  lit:ResponseData a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Response Data"@en ;
+    rdfs:comment "Class to represent response data." .
+
+  lit:hasResponseData a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label ""@en ;
+    rdfs:comment """When a response can contain lots of information, this predicate tells us the specific response
+ data. For example, if storing requests in multiple backends (e.g. file system, SPARQL endpoint, in-memory, etc.), the
+ response may contain the results of each separate storage attempt - but this predicate points us directly at the
+ response we should consider overall (i.e. the 'definitive' response, which is extremely subjective, in that every
+ service will need to determine what that means for itself). It simply provides a simple way for any client to
+ immediately and consistently find where to start in navigating a potentially complex server response."""@en .
+
+  lit:webId a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Web ID"@en ;
+    rdfs:comment """The WebID specification should define a namespace for this I think, but currently it doesn't (Feb 2018)."""@en .
+
+  lit:statusCode a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Status Code"@en ;
+    rdfs:comment """Status Code - based on HTTP status codes, but not necessarily restricted by them."""@en .
+
+  lit:resourceLocation a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Resource Location"@en ;
+    rdfs:comment """Resource Location is intended to stipulate a HTTP 'Location:' header value in server responses."""@en .
+
+  lit:errorMessage a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Error Message"@en ;
+    rdfs:comment """Contains the error message text of an error or exception"""@en .
+
+  lit:errorStackTrace a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Error Stack Trace"@en ;
+    rdfs:comment """Contains the error stack trace of an error or exception - typically only seen in DEBUG mode, and
+    not in Production environments (as it can reveal too much internal information from a security perspective."""@en .
+
+  lit:hopCount a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Hop count"@en ;
+    rdfs:comment """The hop count along a sequence of processing steps, such as along a pipeline or workflow, or the 'hops' a single request takes as it's being processed along systems and sub-systems."""@en .
+
+  #
+  # LIT Core error messages...
+  # (Note: Messages don't *require* labels or comments - it's assumed the
+  #        definition is sufficiently informative).
+  #
+
+  lit:errFocusSubjectRelativeToBlankNode a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Cannot create a builder with a focus subject relative to a blank node: [{{0}}] (relative part was [{{1}}])."""@en ;
+    skos:definition """SPANISH text - Cannot create a builder with a focus subject relative to a blank node: [{{0}}] (relative part was [{{1}}])."""@es ;
+    skos:definition """FRENCH - Cannot create a builder with a focus subject relative to a blank node: [{{0}}] (relative part was [{{1}}])."""@fr .
+
+  lit:errDifferentSubjectsPreventsConversionToObject a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Cannot convert dataset to a simple object, as it contains at least two triples with different subjects: [{{0}}] and [{{1}}]"@en .
+
+  lit:errWrappingErrorNeedsErrorAndMessage a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Must provide both an error to wrap and a message - but one (or both) were missing (error: [{{0}}], message: [{{1}}]."@en ;
+    skos:definition "Debe proporcionar tanto un error para envolver como un mensaje, pero faltaba uno (o ambos) (error: [{{0}}], mensaje: [{{1}}]."@es .
+
+
+  lit:msgLoading a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Loading..."@en ;
+    skos:definition "Laden..."@de ;
+    skos:definition "Chargement..."@fr ;
+    skos:definition "Cargando..."@es .
+
+  lit:msgNoMessageIriJustString a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "No message IRI, just a string"@en ;
+    skos:definition "Pas de message IRI, juste une chaîne"@fr ;
+    skos:definition "No hay mensaje IRI, solo una cadena"@es .
+
+
+  lit:msgCopyrightNotice a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """© Copyright <a href='https://pmcb.me'>Pat McBennett<a>. All rights reserved.
+<br>
+This website and its source code are proprietary. Unauthorized use or distribution is prohibited."""@en ;
+    skos:definition """© Copyright <a href='https://pmcb.me'>Pat McBennett<a>. Alle Rechte vorbehalten.
+<br>
+Diese Website und ihr Quellcode sind urheberrechtlich geschützt. Unerlaubte Nutzung oder Verbreitung ist untersagt."""@de ;
+    skos:definition """© Copyright <a href='https://pmcb.me'>Pat McBennett<a>. Tous droits réservés.
+<br>
+Ce site web et son code source sont la propriété exclusive de Pat McBennett. Toute utilisation ou distribution non autorisée est interdite."""@fr ;
+    skos:definition """© Copyright <a href='https://pmcb.me'>Pat McBennett<a>. Todos los derechos reservados.
+<br>
+Este sitio web y su código fuente son propiedad de sus propietarios. Queda prohibido su uso o distribución no autorizados."""@es .
+
+
+  #
+  # The LIT can be aware of multiple classes of data - e.g., explicitly
+  # denoted Application data, Metadata, Provenance data, verified (e.g., with
+  # Verifiable Credentials) data, Shape data (e.g., with SHACL or ShEx etc.).
+  #
+  # All classes of data are expected to have just a single 'Root' instance per
+  # LitDataset - i.e., only one Subject Root in only one Named Graph for each
+  # class.
+  #
+  # And that single Subject Root, in all cases, must also be an instance of
+  # the 'lit:SubjectRoot' class.
+  #
+
+  lit:SubjectRoot a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "The class of LIT Root Subjects"@en ;
+    rdfs:comment """The LIT uses the notion of a 'Subject Root' to denote the starting point (or entrypoint, or 'root') of a single Named Graph within an RDF Dataset. It provides a simple and convenient means to begin navigating through any named graph of data, such as the payload/contents of a HTTP response."""@en .
+
+
+  lit:HostComponent a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Class of host components"@en ;
+    rdfs:comment """The class of hosting components, where a component can be an entire application, or a backend service, or a module or any part of an application, or a library - basically anything that can host an instance of a context."""@en .
+
+
+
+  lit:HostComponentEntrypoint a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Host Component Entrypoint"@en ;
+    rdfs:comment """The class of LIT Host Component entrypoints. A component can host multiple entrypoints, each with lots of associated information (like the port number, the path, the domain, the scheme (e.g., HTTP, or HTTPS, or IPFS), etc.)."""@en .
+
+  lit:hostComponentEntrypoint a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Host Component entrypoint"@en ;
+    rdfs:comment """A hosting component entrypoint contains details of a single entrypoint (e.g., the domain (or host), the port, the path within the domain, etc.)."""@en .
+
+  lit:hostComponentEntrypointHost a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Host Component entrypoint host"@en ;
+    rdfs:comment """A hosting component entrypoint's host (typically a HTTP domain (e.g., https://example.com), but might also contain a path (e.g., https://example.com/application/home-page)."""@en .
+
+  lit:hostComponentEntrypointPort a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Host Component entrypoint port"@en ;
+    rdfs:comment """A hosting component entrypoint's port (e.g., port 80 is the standard for HTTP traffic, port 443 for HTTPS)."""@en .
+
+
+  lit:datasetInstance a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Dataset instance"@en ;
+    rdfs:comment """The IRI of a specific instance of a LIT dataset (generally a skolem generated at runtime from the IRI of an entrypoint of the hosting component)."""@en .
+
+  lit:datasetInstanceParent a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Parent dataset instance"@en ;
+    rdfs:comment """The IRI of the parent dataset instance for a specific instance of a LIT dataset (generally a skolem generated at runtime from the IRI of an entrypoint of the hosting component)."""@en .
+
+  lit:datasetInstancePrevious a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Previous dataset instance"@en ;
+    rdfs:comment """The previous dataset instance IRI of this dataset (when we create 'children' datasets we replace it's instance IRI predicate with this one)."""@en .
+
+
+  lit:datasetInstanceRoot a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Root dataset instance"@en ;
+    rdfs:comment """The IRI of the root dataset instance for a specific instance of a LIT dataset (generally the same as the dataset's instance IRI, but if this dataset contains instances of other datasets, then this Predicate tells us the ultimate, or 'the Root', instance IRI for the overall or overarching dataset itself). So when adding datasets to a dataset, we replace their 'root data instance IRI' values with 'came from root' dataset instance values to denote that this copied dataset is no longer the root dataset in the destination dataset, but otherwise we don't try and maintain the overall integrity of the copied dataset (i.e., all of it's Named Graphs) as a singular, distinct entity in the new dataset)."""@en .
+
+  lit:datasetInstanceRootSource a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Root dataset instance source"@en ;
+    rdfs:comment """The IRI of the original source root dataset instance when a dataset contains instances of other datasets."""@en .
+
+
+  lit:hostComponent a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Host component"@en ;
+    rdfs:comment """The IRI of a hosting component, which could be an entire application, or a backend service, or a module, or any part of an application, or a library - basically anything that can host an instance of a dataset."""@en .
+
+  lit:valueExistsOptional a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Value exists optional"@en ;
+    rdfs:comment """Flag telling us if getting a value that doesn't exist is optional or not (i.e., if not optional, then we'll throw an Error if no value exists)."""@en .
+
+
+  lit:Preference a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Preference"@en ;
+    rdfs:label "Préférence"@fr ;
+    rdfs:label "Preferencia"@es ;
+    rdfs:comment """Class of preferences (e.g., things like a user's preferred language, or preferred timezone, etc.)."""@en .
+
+  lit:preference a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Preference"@en ;
+    rdfs:comment """Expresses a preference for a specific setting."""@en .
+
+
+  lit:preferredTimestampFormat a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Preferred timestamp format"@en ;
+    rdfs:comment """The preferred format when displaying timestamps."""@en .
+
+  #
+  # These properties are intended for Metadata that we don't want to
+  # automatically propagate to children Datasets.
+  #
+  # Note: The child instance will have it's own version of this information,
+  # and possibly based on the parent information, but just extended (e.g., a
+  # child's preferred languages will be based on it's parent, but extended
+  # with child-specific preferences).
+  #
+
+  lit:NamedGraphMetadataNotPropagated a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Class of Not Propagated Metadata Named Graphs"@en ;
+    rdfs:comment """Class of 'Not Propagated Metadata Named Graphs' - meaning Metadata we want to keep contained together but that is not to be automatically propagated when creating a child Dataset)."""@en .
+
+  lit:namedGraphMetadataNotPropagated a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Not Propagated Metadata Named Graph"@en ;
+    rdfs:comment """Points to a 'Not Propagated Metadata Named Graph' - meaning data we want to keep contained together but that is not to be automatically propagated when creating a child Dataset)."""@en .
+
+  lit:subjectMetadataNotPropagated a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Not Propagated Metadata Subject"@en ;
+    rdfs:comment """Points to a 'Not Propagated Metadata Subject' - meaning data we want to keep contained together but that is not to be automatically propagated when creating a child Dataset)."""@en .
+
+  # Note: Not yet a Collection, but could very well be (e.g., to record
+  # provenance, like when a Named Graph became a constituent, who created it,
+  # etc.).
+  lit:namedGraphConstituent a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Named Graph constituents"@en ;
+    rdfs:comment """The Named Graphs that constituent a single LIT Dataset instance."""@en ;
+    rdfs:comment """Die benannten Graphen, die eine einzelne LIT-Datensatzinstanz bilden."""@de ;
+    rdfs:comment """Les graphes nommés qui constituent une instance unique de jeu de données LIT."""@fr ;
+    rdfs:comment """Los gráficos con nombre que constituyen una única instancia de conjunto de datos LIT."""@es .
+
+  lit:runtimeEnvironment a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Runtime environment"@en ;
+    rdfs:comment """The runtime environment for a LIT Dataset instance (e.g., 'prod', 'dev', 'stubbed', etc.)."""@en ;
+    rdfs:comment """Die Laufzeitumgebung für eine LIT-Dataset-Instanz (z. B. 'prod', 'dev', 'stubbed' usw.)."""@de ;
+    rdfs:comment """L'environnement d'exécution d'une instance de jeu de données LIT (par exemple, 'prod', 'dev', 'stubbed', etc.)."""@fr ;
+    rdfs:comment """El entorno de ejecución para una instancia de LIT Dataset (por ejemplo, 'prod', 'dev', 'stubbed', etc.)."""@es .
+
+  lit:preferredLanguageCollection a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Preferred language collection"@en ;
+    rdfs:comment """The (ordered) collection of preferred human languages to use for messages, labels, comments, etc."""@en .
+
+  lit:metadataNamedGraphRootCollection a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Collection of propagated LIT Dataset Metadata Named Graph Roots"@en ;
+    rdfs:comment """The (ordered) collection of LIT Dataset Metadata propagated Named Graph Roots to this current dataset instance."""@en .
+
+  lit:metadataSubjectRootCollection a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Collection of propagated LIT Dataset Metadata Subject Roots"@en ;
+    rdfs:comment """The (ordered) collection of LIT Dataset Metadata Subject Roots propagated to this current dataset instance."""@en .
+
+  lit:focusSubjectCollection a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Focus Subject collection"@en ;
+    rdfs:comment """The current collection of focus Subjects in a LIT Dataset."""@en .
+
+  lit:focusNamedGraphCollection a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Focus Named Graph collection"@en ;
+    rdfs:comment """The current collection of focus Named Graphs in a LIT Dataset."""@en .
+
+  #
+  # Properties to denote basic graph operations between Datasets, e.g.,
+  # copying, merging, updating, upserting, etc. parts of Datasets, like Named
+  # Graphs or Subjects.
+  #
+
+  lit:includeNamedGraph a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Include NamedGraph"@en ;
+    rdfs:comment """Include NamedGraph"""@en .
+
+  lit:includeSubject a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Include Subject"@en ;
+    rdfs:comment """Include Subject"""@en .
+
+  lit:excludeNamedGraph a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Exclude NamedGraph"@en ;
+    rdfs:comment """Exclude NamedGraph"""@en .
+
+  lit:excludeSubject a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Exclude Subject"@en ;
+    rdfs:comment """Exclude Subject"""@en .
+
+  lit:upsertNamedGraph a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Upsert NamedGraph"@en ;
+    rdfs:comment """Upsert NamedGraph"""@en .
+
+  lit:upsertSubject a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Upsert Subject"@en ;
+    rdfs:comment """Upsert Subject"""@en .
+
+
+  # --------------------------------------------------------------------------
+
+  lit:runtimeEnvironment a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Runtime environment"@en ;
+    rdfs:comment """The runtime environment for a LIT Dataset instance (e.g., 'prod', 'dev', 'stubbed', etc.)."""@en ;
+    rdfs:comment """Die Laufzeitumgebung für eine LIT-Dataset-Instanz (z. B. 'prod', 'dev', 'stubbed' usw.)."""@de ;
+    rdfs:comment """L'environnement d'exécution d'une instance de jeu de données LIT (par exemple, 'prod', 'dev', 'stubbed', etc.)."""@fr ;
+    rdfs:comment """El entorno de ejecución para una instancia de LIT Dataset (por ejemplo, 'prod', 'dev', 'stubbed', etc.)."""@es .
+
+
+  lit:SoftwareComponent a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Class of Software Components"@en ;
+    rdfs:comment """The class of software components (e.g., the LIT is made up of a series of layered TypeScript libraries, each of which is considered a Software Component)."""@en .
+
+  lit:dependsOn a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Class of Software Components"@en ;
+    rdfs:comment """The class of software components (e.g., the LIT is made up of a series of layered TypeScript libraries, each of which is considered a Software Component)."""@en .
+
+
+  #
+  # Named Individuals (i.e., instances of things).
+  #
+
+  lit:_SoftwareComponent_VocabsLitCore a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Vocabs LIT Core"@en ;
+    rdfs:comment """The vocabs (as TypeScript classes) the LIT itself defines and uses internally."""@en .
+
+  lit:_SoftwareComponent_VocabsLitCommon a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Vocabs LIT Common"@en ;
+    rdfs:comment """The vocabs (as TypeScript classes) that the LIT considers common RDF vocabularies (e.g., gist, XSD, SKOS, FOAF, etc.)."""@en .
+
+  lit:_SoftwareComponent_VocabsLitDemo a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Vocabs LIT Demo"@en ;
+    rdfs:comment """The vocabs (as TypeScript classes) used by the LIT Demo."""@en .
+
+  lit:_SoftwareComponent_VocabUtil a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Vocab Util"@en ;
+    rdfs:comment """Low-level utility library for working with RDF vocabularies."""@en .
+
+  lit:_SoftwareComponent_DatasetCoreUtil a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "DatasetCore Util"@en ;
+    rdfs:comment """ Functional TypeScript library providing a large number of utility functions for working with an RDF/JS DatasetCore."""@en .
+
+  lit:_SoftwareComponent_LitDataset a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Dataset"@en ;
+    rdfs:comment """The TypeScript library providing a base implementation of the LitDataset higher-level interface for working with instances of RDF/JS DatasetCore (but requires implmentations of the RDF/JS DataFactory and DatasetCoreFactory interfaces to be provided)."""@en .
+
+  lit:_SoftwareComponent_LitDatasetN3 a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Dataset N3"@en ;
+    rdfs:comment """TypeScript library providing an N3-based implementation of the LitDataset higher-level interface for working with instances of RDF/JS DatasetCore."""@en .
+
+  lit:_SoftwareComponent_DemoNodeJsServer a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Demo Node.js Server"@en ;
+    rdfs:comment """A Node.js server that demonstrates many of the features and capabilities of the LIT."""@en .
+
+  lit:_SoftwareComponent_ArtifactGenerator a owl:NamedIndividual, lit:SoftwareComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Artifact Generator"@en ;
+    rdfs:comment """The Artifact Generator generates developer-friendly source-code for accessing the terms from RDF vocabularies."""@en .
+
+
+  #
+  # Language labels.
+  #
+
+  lit:_Language_English a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "English"@en ;
+    rdfs:label "Anglais"@fr ;
+    rdfs:label "Inglés"@es ;
+    rdfs:label "Englisch"@de .
+
+  lit:_Language_Spanish a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Spanish"@en ;
+    rdfs:label "Espagnol"@fr ;
+    rdfs:label "Español"@es ;
+    rdfs:label "Spanisch"@de .
+
+  lit:_Language_French a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "French"@en ;
+    rdfs:label "Français"@fr ;
+    rdfs:label "Francés"@es ;
+    rdfs:label "Französisch"@de .
+
+  lit:_Language_German a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "German"@en ;
+    rdfs:label "Allemand"@fr ;
+    rdfs:label "Alemán"@es ;
+    rdfs:label "Deutsch"@de .
+
+
+  lit:_Marker_DefaultGraph a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Marker for RDF Default Graph"@en ;
+    rdfs:comment """A marker IRI used by the LIT to denote the use of the RDF 'default graph'. One of the quirks of RDF (as of version 1.1) is that the 'default graph' has no distinct IRI of it's own - so the LIT provides this term to denote it explicitly."""@en .
+
+  lit:_Marker_AllFocusValues a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Marker to denote all focus values"@en ;
+    rdfs:comment """A marker value used to denote all focus nodes (e.g., search across all internal Datasets in a LitDataset, or all Named Graphs, or all Subjects)."""@en .
+
+  lit:_Marker_MissingIri a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Marker to denote a missing IRI"@en ;
+    rdfs:comment """A marker value used to denote a missing IRI (e.g., a LIT Dataset instance IRI when parsing and replicating RDF without any metadata)."""@en .
+
+
+  #
+  # Constant string values.
+  #
+
+  lit:_VocabNamespaceIriBase_Lit a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT vocabulary namespace IRI base"@en ;
+    rdfs:comment """The base used for all LIT vocabulary namespace IRIs. Basing all LIT vocab namespace IRIs on this value allows us easily check if any vocab is LIT-specific by simply checking if the namespace IRI 'starts with' this base value."""@en ;
+    skos:definition "https://w3id.org/lit/vocab/" .
+
+  #
+  # The things (or 'Items') that we can 'render' (e.g., a newline, or a
+  # separator, or a Named Graph IRI, or a Blank Node, etc.). We can use these
+  # to explicitly denote and differentiate these different things, for example
+  # to assign different CSS properties when rendering them as HTML. 
+  #
+
+  lit:_RenderItem_languageTagAsFlag a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render language tag as flag"@en ;
+    rdfs:comment """Render language tag as flag."""@en .
+
+  lit:_RenderItem_newline a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render newline"@en ;
+    rdfs:comment """Render newline."""@en .
+
+  lit:_RenderItem_separator a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render separator"@en ;
+    rdfs:comment """Render separator."""@en .
+
+  lit:_RenderItem_link a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render link"@en ;
+    rdfs:comment """Render link."""@en .
+
+  lit:_RenderItem_linkLocal a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render local link"@en ;
+    rdfs:comment """Render link (to a local reference within a dataset)."""@en .
+
+  lit:_RenderItem_linkTransformed a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render transformed link"@en ;
+    rdfs:comment """Render transformed link (a link that has had it's HREF value changed, for example changed from a LIT domain like 'https://pmcb.me/vocab/lit/' to a locally hosted domain like 'http://localhost:3000')."""@en .
+
+  lit:_RenderItem_datasetInstanceIri a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render Dataset Instance IRI"@en ;
+    rdfs:comment """Render a Dataset Instance IRI."""@en .
+
+  lit:_RenderItem_null a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render 'null'"@en ;
+    rdfs:comment """Render 'null' (which in RDF/JS can be a wildcard meaning 'matching any value')."""@en .
+
+  lit:_RenderItem_blankNode a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render Blank Node"@en ;
+    rdfs:comment """Render Blank Node (which by definition is only 'locally unique', and therefore not resolveable (i.e., not remotely look-up-able))."""@en .
+
+  lit:_RenderItem_languageTag a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render a language tag"@en ;
+    rdfs:comment """Render a language tag."""@en .
+
+  lit:_RenderItem_namedGraph a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render Named Graph"@en ;
+    rdfs:comment """Render Named Graph."""@en .
+
+  lit:_RenderItem_string a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render string"@en ;
+    rdfs:comment """Render a string."""@en .
+
+  lit:_RenderItem_stringLiteral a rdf:Property ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render a string Literal"@en ;
+    rdfs:comment """Render a string Literal (with or without language tags)."""@en .
+
+
+#  lit:_Host_Lit a inrupt_gen:ConstantIri, owl:NamedIndividual, lit:HostComponent ;
+  lit:_Host_Lit a owl:NamedIndividual, lit:HostComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Host"@en ;
+    rdfs:comment """Direct use of this LIT host component is discouraged - but it's provided as a developer convenience when you don't want to provide an explicit host component."""@en .
+
+
+#  lit:_Host_3rdParty a inrupt_gen:ConstantIri, owl:NamedIndividual, lit:HostComponent ;
+  lit:_Host_3rdParty a owl:NamedIndividual, lit:HostComponent ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Host component from unspecified 3rd-party"@en ;
+    rdfs:comment """Used internally to identify that an unspecified 3rd-party is hosting this LIT Context or Dataset. This usage is discouraged - instead we strongly recommend creating your own globally unique vocabulary and in there providing a term to uniquely identify your hosting component."""@en .
+
+
+
+  lit:_Constant_HostComponentPrefixForString a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Host Component prefix if string"@en ;
+    rdfs:comment """Direct use of this Host Component prefix is strongly
+ discouraged - it's used internally when a developer wishes to use a simple
+ descriptive text string for a Host Component instead of choosing our preferred
+ approach of defining a vocab term typed as a LIT Host Component (or at least
+ using an IRI). So we use this LIT-specific prefix, appended with an IRI-safe
+ conversion of whatever text string the developer provided, to mint a
+ hopefully(!) unique Host Component IRI."""@en ;
+    skos:definition "_GeneratedHostComponent_" .
+
+  #
+  # Preferences.
+  #
+
+  #
+  # Which 'aspects' or 'categories' of data within a single Dataset to
+  # 'include' (meaning to include in rendering, or Shape constraints, or
+  # serializing, etc.).
+  #
+
+  lit:_Preference_includeData_metadata a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Include dataset metadata"@en ;
+    rdfs:label "Inclure les métadonnées du jeu de données"@fr ;
+    rdfs:label "Incluir metadatos del conjunto de datos"@es ;
+    rdfs:comment """Include dataset metadata."""@en .
+
+  lit:_Preference_includeData_appData a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Include Application data"@en ;
+    rdfs:label "Inclure les données d'application"@fr ;
+    rdfs:label "Incluir datos de la aplicación"@es ;
+    rdfs:label "Anwendungsdaten einbeziehen"@de ;
+    rdfs:comment """Include Application data (includes data that is not explicitly classified or typed at all)."""@en .
+
+  lit:_Preference_includeData_provenance a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Include provenance data"@en ;
+    rdfs:comment """Include provenance data (i.e., data showing the who, what, when, etc. of any actions - e.g., using PROV-O)."""@en .
+
+  lit:_Preference_includeData_shape a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Include Shape data"@en ;
+    rdfs:comment """Include Shape data (i.e., SHACL shapes that ensure data in this Dataset conforms to that Shape)."""@en .
+
+
+  lit:_Preference_initializeDatasetWithQuads a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Initialize Dataset with Quads"@en ;
+    rdfs:label "Datensatz mit Quads initialisieren"@de ;
+    rdfs:label "Initialiser l'ensemble de données avec des quadrangles"@fr ;
+    rdfs:label "Inicializar conjunto de datos con cuadriláteros"@es ;
+    rdfs:comment """When initializing a new LIT Dataset instance, add metadata Quads reflecting the context of it's creation."""@en .
+
+
+  lit:_Preference_attemptToCurie a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "CURIE IRIs"@en ;
+    rdfs:comment """Attempt to use more human-readable Compact URIs (i.e., CURIEs) when showing IRIs (which requires a preferred prefix string to be defined)."""@en .
+
+  lit:_Preference_skolemIriIncrementingInteger a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Skolems use an incrementing integer"@en ;
+    rdfs:comment """Preference to use a simple incrementing integer for generated skolem IRIs (should only ever be used for local testing, as these skolems are guaranteed to NOT be unique)."""@en .
+
+  lit:_Preference_skolemIriNotResolvable a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Skolems IRIs not resolvable"@en ;
+    rdfs:comment """Preference to use as short as possible skolem IRIs (useful in unit testing when we don't need to resolve IRIs - so should only ever be used for local testing, as these skolems are guaranteed to NOT be unique)."""@en .
+
+  lit:_Preference_rdfjsDatasetCoreMethodsIncludeAll a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "RDF/JS DatasetCore methods include all metadata"@en ;
+    rdfs:label "Les méthodes RDF/JS DatasetCore incluent toutes les métadonnées"@fr ;
+    rdfs:label "Los métodos RDF/JS DatasetCore incluyen todos los metadatos"@es ;
+    rdfs:comment """Preference to include all of this dataset's metadata in calls to RDF/JS DatasetCore methods."""@en .
+
+  lit:_Preference_addAppDataMetadataToNewDataset a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Add default application metadata to new datasets"@en ;
+    rdfs:label "Fügen Sie neuen Datensätzen standardmäßige Anwendungsdatenbezeichnungen hinzu."@de ;
+    rdfs:label "Ajouter des étiquettes de données d'application par défaut aux nouveaux ensembles de données"@fr ;
+    rdfs:label "Agregar etiquetas de datos de aplicación predeterminadas a nuevos conjuntos de datos"@es ;
+    rdfs:comment """Preference to add basic labels to the Application Data of new datasets."""@en .
+
+  lit:_Preference_addAppDataLabelsToNewDataset a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Add default application data labels to new datasets"@en ;
+    rdfs:label "Ajouter des métadonnées d'application par défaut aux nouveaux ensembles de données"@fr ;
+    rdfs:label "Agregar metadatos de aplicación predeterminados a nuevos conjuntos de datos"@es ;
+    rdfs:comment """Preference to add basic application metadata for new datasets."""@en .
+
+  lit:_Preference_generateDeveloperNotes a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show developer warnings"@en ;
+    rdfs:comment """Show developer messages (e.g., warnings about discouraged usage, such as using strings instead of IRIs to identify hosting components, or not using a more powerful logging system)."""@en .
+
+
+  #
+  # Preferences for showing (i.e., 'rendering') various aspects of a LIT
+  # Dataset (for example, do we show the prefixes used, do we show
+  # non-English string literals, or just the top preferred language, etc.).
+  #
+
+  lit:RenderRelated a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Render related"@en ;
+    rdfs:comment """Class of things that might be related to rendering (e.g., render-related preferences (to show prefixes, or a Dataset summary, etc.)."""@en .
+
+
+  lit:_Preference_render_literalsInPreferredLanguageAny 
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show only preferred language literals"@en ;
+    rdfs:label "Nur bevorzugte Sprachliterale anzeigen"@de ;
+    rdfs:label "Afficher uniquement les littéraux de langue préférés"@fr ;
+    rdfs:label "Mostrar solo los literales de idioma preferidos"@es ;
+    rdfs:comment """Preference to only show language literals quads in languages in the dataset's preferred language collection."""@en .
+
+  lit:_Preference_render_datasetCoreHeading 
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show internal DatasetCore heading"@en ;
+    rdfs:comment """Preference to show a descriptive header for each internal DatasetCore instance."""@en .
+
+  lit:_Preference_render_literalsInPreferredLanguageOnly
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show only string literals that match our first preferred language"@en ;
+    rdfs:label "Nur Zeichenfolgenliterale anzeigen, die unserer ersten bevorzugten Sprache entsprechen"@de ;
+    rdfs:label "Afficher uniquement les chaînes littérales qui correspondent à notre première langue préférée"@fr ;
+    rdfs:label "Mostrar solo literales de cadena que coincidan con nuestro primer idioma preferido"@es ;
+    rdfs:comment """Show only string literals that match our first preferred language."""@en .
+
+  lit:_Preference_render_languageTagAsFlag
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show language tag as flag"@en ;
+    rdfs:label "Sprachtag als Flagge anzeigen"@de ;
+    rdfs:label "Afficher la balise de langue comme indicateur"@fr ;
+    rdfs:label "Mostrar la etiqueta de idioma como bandera"@es ;
+    rdfs:comment """Show language tag as flag (if available), instead of 2-character ISO code."""@en .
+
+
+  lit:_Preference_render_shortenedSkolems
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show shortened skolems"@en ;
+    rdfs:label "Verkürzte Skolems anzeigen"@de ;
+    rdfs:label "Afficher les skolems raccourcis"@fr ;
+    rdfs:label "Mostrar skolems abreviados"@es ;
+    rdfs:comment """Preference to shorten the UUID components of LIT skolem IRIs."""@en .
+
+  lit:_Preference_render_prefixes
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show prefixes"@en ;
+    rdfs:label "Präfixe anzeigen"@de ;
+    rdfs:label "Afficher les préfixes"@fr ;
+    rdfs:label "Mostrar prefijos"@es ;
+    rdfs:comment """Show prefixes (generally only relevant if attempting to CURIE IRIs)."""@en .
+
+  lit:_Preference_render_datasetInstanceIri
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show dataset instance IRI"@en ;
+    rdfs:label "Datensatzinstanz IRI anzeigen"@de ;
+    rdfs:label "Afficher l'IRI de l'instance du jeu de données"@fr ;
+    rdfs:label "Mostrar la instancia del conjunto de datos IRI"@es ;
+    rdfs:comment """Show the dataset instance IRI when describing a dataset."""@en .
+
+  lit:_Preference_render_datasetSummary
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show dataset summary"@en ;
+    rdfs:label "Datensatzzusammenfassung anzeigen"@de ;
+    rdfs:label "Afficher la balise de résumé du jeu de données"@fr ;
+    rdfs:label "Mostrar la etiqueta de resumen del conjunto de datos"@es ;
+    rdfs:comment """Show a dataset summary (e.g., when rendering a dataset)."""@en .
+
+  lit:_Preference_render_logMsg_preferredLanguageTag
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show preferred language tag in log messages"@en ;
+    rdfs:label "Bevorzugtes Sprach-Tag in Protokollnachrichten anzeigen"@de ;
+    rdfs:label "Afficher la balise de langue préférée dans les messages du journal"@fr ;
+    rdfs:label "Mostrar la etiqueta de idioma preferido en los mensajes de registro"@es ;
+    rdfs:comment """Show preferred language tag (specifically in log messages)."""@en .
+
+  lit:_Preference_render_hostComponent
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show host component"@en ;
+    rdfs:label "Hostkomponente anzeigen"@de ;
+    rdfs:label "Afficher le composant hôte"@fr ;
+    rdfs:label "Mostrar componente de host"@es ;
+    rdfs:comment """Show host component."""@en .
+
+  lit:_Preference_render_parentDataset
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show parent dataset"@en ;
+    rdfs:label "Übergeordneten Datensatz anzeigen"@de ;
+    rdfs:label "Afficher l'ensemble de données parent"@fr ;
+    rdfs:label "Mostrar conjunto de datos principal"@es ;
+    rdfs:comment """Show parent dataset details."""@en .
+
+  lit:_Preference_render_logDetails
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show log details"@en ;
+    rdfs:label "Protokolldetails anzeigen"@de ;
+    rdfs:comment """Show details of logging configuration, e.g., the parent dataset, nested errors, etc."""@en .
+
+  lit:_Preference_render_rdfTypeUsingLabel
+    a owl:NamedIndividual, lit:Preference, lit:RenderRelated ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Show RDF types using a label"@en ;
+    rdfs:label "RDF-Typen mithilfe einer Beschriftung anzeigen"@de ;
+    rdfs:label "Afficher les types RDF à l'aide d'une étiquette"@fr ;
+    rdfs:label "Mostrar tipos de RDF mediante una etiqueta"@es ;
+    rdfs:comment """Show RDF types using a label if one is provided (e.g., instead of 'TYPE [lit_test:SomeClass]')."""@en .
+
+
+  lit:_Preference_collapseCollections a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Collapse collections"@en ;
+    rdfs:label "Sammlungen reduzieren"@de ;
+    rdfs:label "Réduire les collections"@fr ;
+    rdfs:label "Contraer colecciones"@es ;
+    rdfs:comment """Collapse collections (as opposed to showing each individual quad separately), making them far more human-readable."""@en .
+
+  lit:_Preference_collapseLocalReferences a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Collapse local references"@en ;
+    rdfs:label "Lokale Referenzen ausblenden"@de ;
+    rdfs:label "Réduire les références locales"@fr ;
+    rdfs:label "Contraer referencias locales"@es ;
+    rdfs:comment """Collapse local references (as opposed to showing each individual quad separately). This effectively 'in-lines' quads with Object values refering to Subjects also present in the current dataset, making them far more human-readable."""@en .
+
+  lit:_Preference_useLocalStorageIfAvailable a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Use LocalStorage if available"@en ;
+    rdfs:label "Lokale Referenzen ausblenden"@de ;
+    rdfs:comment """Use LocalStorage if available (e.g., things like a user's preferred language, or preferred timezone, etc.)."""@en .
+
+  lit:_Preference_useContextAlways a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Use Context always"@en ;
+    rdfs:label "Verwenden Sie immer den Kontext"@de ;
+    rdfs:comment """Use Context always (e.g., things like a user's preferred language, or preferred timezone, etc.)."""@en .
+
+  lit:_Preference_traverseParentsToRoot a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Traverse parent datasets all the way to the root dataset"@en ;
+    rdfs:label "Durchlaufen Sie übergeordnete Datensätze bis hin zum Stammdatensatz"@de ;
+    rdfs:comment """Traverse parent datasets all the way to the root dataset if necessary."""@en .
+
+
+  lit:_Preference_Dataset_constructEmpty a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Construct empty LIT Dataset"@en ;
+    rdfs:comment """Preference to construct an empty LIT Dataset (with no application or metadata at all - useful for parsing into)."""@en .
+
+  lit:_Preference_Dataset_getterDefaultOptional a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Dataset getter default is optional"@en ;
+    rdfs:label "Der LIT-Dataset-Getter ist standardmäßig optional"@de ;
+    rdfs:comment """Treat LIT Dataset 'getter' method behaviour as optional - i.e., won't throw an error/exception if no value exists (returns 'null' instead)."""@en .
+
+  lit:_Preference_Dataset_getterDefaultSingleValueOnly a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT Dataset getter default is to expect one-and-only-one value"@en ;
+    rdfs:label "Der LIT-Dataset-Getter erwartet standardmäßig einen einzigen Wert"@de ;
+    rdfs:comment """Treat LIT Dataset 'getter' method behaviour as expecting one-and-only-value - i.e., will throw an error/exception if no value exists, or more than one value exists."""@en .
+
+  lit:_Preference_includeDatasetDebugInErrors a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Include Dataset debug information in errors"@en ;
+    rdfs:label "Dataset-Debuginformationen in Fehler einschließen"@de ;
+    rdfs:comment """Include detailed Dataset debug information in errors, including all application data and internal metadata quads."""@en .
+
+  #
+  # Fixed Named graphs used and understood by the LIT_VOCAB.
+  #
+  # A single instance of a dataset could contain many Named Graphs, e.g., a
+  # request graph, a response graph (which might contain an error graph), multiple
+  # (possibly hierarchical) context graphs, etc. 
+  #
+
+  lit:_NamedGraph_Response a rdfs:Class, owl:NamedIndividual ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Service response Named Graph"@en ;
+    rdfs:comment """The RDF Named Graph holding the response from a service invocation (may include error response details)."""@en .
+
+
+  #
+  # LIT-specific types (or classes) used to denote specific LIT concepts,
+  # allowing us to easily locate or find these concepts in any RDF dataset.
+  #
+
+  lit:Dataset a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "The class of LIT Datasets"@en ;
+    rdfs:comment """Denotes that an entity/instance is a LIT Dataset."""@en .
+
+
+  lit:NamedGraphContainedInAppData a rdfs:Class ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Named Graph wrapped in App Data"@en ;
+      rdfs:comment "Denotes that the containing Named Graph should be contained within it's LIT Dataset App Data (and should NOT be considered part of the internal DatasetCore of it's associated LIT type (which it would be without this explicit type))."@en .
+
+
+  lit:NamedGraphMetadata a rdfs:Class ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "LIT metdata-specific Named Graph"@en ;
+      rdfs:comment "Named Graphs can't directly provide metadata about themselves (like a short label, or the date/time they were created, etc.) - so this class can be used to type quads used to describe an instance of a Named Graph."@en .
+
+  lit:NamedGraphAppData a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "Application data"@en ;
+    rdfs:comment """Denotes a Named Graph to hold Application data (which can be explicitly typed, or 'implicit' (e.g., RDF from any non-LIT-aware source, like an online RDF example)."""@en .
+
+  lit:NamedGraphProvenance a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT provenance-specific Named Graph"@en ;
+    rdfs:comment """Denotes a Named Graph to hold provenance-specific payloads."""@en .
+
+  lit:NamedGraphShape a rdfs:Class ;
+    rdfs:isDefinedBy lit: ;
+    rdfs:label "LIT shape-specific Named Graph"@en ;
+    rdfs:comment """Denotes a Named Graph to hold shape-specific payloads."""@en .
+
+  #
+  #
+  #
+
+  lit:PrefixNamespaceMapping a rdfs:Class ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Prefix namespace mapping"@en ;
+      rdfs:label "Präfix-Namespace-Zuordnung"@de ;
+      rdfs:label "Mappage de l'espace de noms des préfixes"@fr ;
+      rdfs:label "Mapeo de espacios de nombres de prefijo"@es ;
+      rdfs:comment "The class of RDF prefix to namespace IRI mappings (useful when displaying long IRIs to humans, to make then easier to read)."@en .
+
+  lit:iriGenerationPrefix a rdf:Property, owl:DatatypeProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "IRI Generation Prefix"@en ;
+      rdfs:label "Préfixe de génération IRI"@fr ;
+      rdfs:label "Prefijo de generación IRI"@es ;
+      rdfs:comment "The prefix to use (or part of the prefix) when displaying generated IRIs from an associated namespace (to help make long, ugly-looking skolems easier for humans to read)."@en ;
+      rdfs:comment "Le préfixe à utiliser (ou une partie du préfixe) lors de l'affichage des IRI générés à partir d'un espace de noms associé (pour aider à rendre les skolems longs et laids plus faciles à lire pour les humains)."@fr;
+      rdfs:comment "El prefijo a utilizar (o parte del prefijo) al mostrar IRI generados desde un espacio de nombres asociado (para ayudar a que los skolems largos y feos sean más fáciles de leer para los humanos)."@es .
+
+  lit:iriGenerationBase a rdf:Property, owl:DatatypeProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "IRI Generation Base"@en ;
+      rdfs:label "Base de génération IRI"@fr ;
+      rdfs:label "Base de Generación IRI"@es ;
+      rdfs:comment "The base IRI to use when generating IRIs (e.g., skolems, to globally uniquely identify an instance of a dataset, or a context, or an entrypoint, or anything at all)."@en ;
+      rdfs:comment "L'IRI de base à utiliser lors de la génération d'IRI (par exemple, skolems, pour identifier de manière unique et globale une instance d'un ensemble de données, ou un contexte, ou un point d'entrée, ou quoi que ce soit d'autre)."@fr;
+      rdfs:comment "La IRI base que se utilizará al generar IRI (por ejemplo, skolems, para identificar de forma única y global una instancia de un conjunto de datos, o un contexto, o un punto de entrada, o cualquier cosa)."@es .
+
+  lit:skolemUniquenessPrefixProcess a rdf:Property, owl:DatatypeProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Skolem uniqueness prefix - process"@en ;
+      rdfs:comment "A skolem prefix used to ensure uniqueness, based on the current process (e.g., a simple string that increments from 'A' to 'B' to 'C', but is maintained atomically by a centralized database)."@en .
+
+
+  lit:quadstoreEndpointSelect a rdf:Property, owl:DatatypeProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Quadstore endpoint query"@en ;
+      rdfs:comment "This should be a string representation of the endpoint URL for quadstore query requests."@en .
+
+  lit:quadstoreEndpointUpdate a rdf:Property, owl:DatatypeProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Quadstore endpoint update"@en ;
+      rdfs:label "Actualización del punto final de Quadstore"@es ;
+      rdfs:comment "This should be a string representation of the endpoint URL for quadstore update requests."@en ;
+      rdfs:comment "Debe ser una representación de cadena de la URL del punto final para las solicitudes de actualización de quadstore."@es .
+
+  lit:quadstoreNamedGraph a rdf:Property, owl:ObjectProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Quadstore Named Graph"@en ;
+      rdfs:label "Gráfico con nombre de Quadstore"@es ;
+      rdfs:comment "Named graph used to represent an individual user's dataset (e.g., multiple users can have their data within their own Named Graph in a single quadstore database instance)."@en ;
+      rdfs:comment "Gráfico con nombre que se utiliza para representar un individual (p. Ej., Varios usuarios pueden tener sus data dentro de su propio Gráfico con nombre en una única instancia de base de datos de quad almacén)."@es .
+
+  #
+  # Authentication.
+  #
+  lit:CredentialResource a rdfs:Class ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Class of User Credential Resources"@en ;
+      rdfs:label "Clase de recursos de credenciales de usuario"@es ;
+      rdfs:comment """A user credential resource contains credentials needed to access various
+  APIs, which can include APIs provided by 3rd-parties."""@en ;
+      rdfs:comment """Un recurso de credenciales de usuario contiene las credenciales necesarias para
+  acceder a varias API, que pueden incluir API proporcionadas por terceros."""@es .
+
+  lit:AuthenticationResponse a rdfs:Class ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Class of Authentication Responses"@en ;
+      rdfs:label "Clase de respuestas de autenticación"@es ;
+      rdfs:comment """Type used to denote a response from an authentication request (expected to
+  contain things like access tokens, user IDs, account IDs, etc.), when authenticating with an API."""@en ;
+      rdfs:comment """Tipo utilizado para denotar una respuesta de una solicitud de autenticación (se
+  espera que contenga elementos como tokens de acceso, ID de usuario, ID de cuenta, etc.), al
+  autenticarse con una API."""@es .
+
+
+  lit:transactionStatus a rdf:Property, owl:DatatypeProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Transaction status"@en ;
+      rdfs:comment "Current transaction status of a LIT Dataset (e.g., whether or not we're batching Quad updates for a single atomic update)."@en .
+
+  #
+  # Simple SPARQL query results can be returned as a LIT Dataset instance, with
+  # Quads expressed using these terms. 
+  #
+  lit:resultNamedGraph a rdf:Property, owl:ObjectProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Result Named Graph"@en ;
+      rdfs:comment "Named Graph component used in SPARQL query results when expressed as RDF."@en .
+
+  lit:resultSubject a rdf:Property, owl:ObjectProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Result Subject"@en ;
+      rdfs:comment "Subject component used in SPARQL query results when expressed as RDF."@en .
+
+  lit:resultPredicate a rdf:Property, owl:ObjectProperty ;
+      rdfs:isDefinedBy lit: ;
+      rdfs:label "Result Predicate"@en ;
+      rdfs:comment "Predicate component used in SPARQL query results when expressed as RDF."@en .

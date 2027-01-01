@@ -1,0 +1,208 @@
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+prefix dpv: <https://w3id.org/dpv#>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+
+prefix lit:      <https://w3id.org/lit/vocab/lit_core/>
+prefix lit_demo:  <https://w3id.org/lit/vocab/lit_demo/>
+
+prefix lit_demo_user:  <https://w3id.org/lit/vocab/lit_demo/user_state/>
+
+# A fundamental question here is how we wish to represent a single 'User'.
+# (Kurt Cagle's writings on 'Holons' is certainly timely (March '26), and
+# encouraging.)
+#
+# - What do we want the IRI to be for each User?
+#   - 'lit_demo_user:Bob', 'lit_demo_user:Amy', etc. is totally fine.
+#   - Should that IRI be the LIT Dataset Instance IRI?
+#     - Yes, seems to make sense (and could be the 'Holon IRI').
+#    
+# - Is a User represented as it's own LIT Dataset instance (complete with all
+#   the 'internals')?
+#   - Yes, seems to make sense - easy to read and write (and keyed on Dataset
+#     Instance IRI).
+#   - So made up of multiple Named Graphs, all explicitly typed as AppData,
+#     Metadata, Shape, etc.
+#   - But useful to stipulate just the minimal info per User here (rather than
+#     needing entire fully-formed LIT Dataset instances).
+#   - So being able to inherit all Metadata and App Data state from a
+#     'currently configured server Context' (which in turn can be configured
+#     via environment variables, etc.).
+#     - But this raises the question of 'Including with', 'Exlcuding from',
+#       or 'Replacing' Quads from what we inherit per User...?
+#     - So we need a form of 'LIT Dataset Merge' operation between the minimal
+#       User info from this file, and a child LIT Dataset from the server's
+#       Context.
+#     - Feels like we should initialize first from the server Context, and
+#       then 'overwrite' with what we find here - but how to overwrite
+#       existing 'gist:OrderedCollections' (like a LIT Dataset's Metadata for
+#       preferred languages)?
+#       - Or... should we read each User instance here, and check for LIT
+#         Named Graph types (like Metadata, AppData, etc.) and their
+#         respective 'lit:SubjectRoot' nodes, and if found, use them as the 'Root IRIs' passed to the constructor for the new server-Context child LIT Dataset instance...
+#
+# - It seems useful to be able to represent multiple Users in a single TriG
+#   file (like this one!).
+#   - We can take advantage of the LIT's 'lit:NamedGraphContainedInAppData'
+#     (i.e., to include Metadata Named Graphs in the AppData Named Graph) to
+#     support this - so that's good!
+#
+# - It seems useful to represent both Metadata per User here (i.e.,
+#   general Metadata like Dataset rendering preferences, preferred languages,
+#   timestamp formats, etc.).
+#
+# - Seems useful to be able to write out current state of Users too - but that
+#   would assume fully-formed LIT Dataset instances (with all attendant
+#   internal Shapes, Provenance, Metadata, Policies, etc.).
+#
+# We only need to provide the very basic data for each of our users, and all
+# within a single Named Graph for simplicity.
+#
+# On server startup, we can optionally clear out our entire storage (e.g., a
+# quadstore) and then use this data to drive the generation of unique
+# LIT Datasets per-user.
+#
+# Interesting inspiration - use Blank Nodes in the Datasets where we want the
+# Named Graph and/or Subject to be used from the source Dataset!
+#
+# But for real users, wouldn't we want the user's Named Graphs and Subjects to
+# remain consistently fixed and hard-coded 
+#
+#
+
+#
+# Here we define LIT Demo-specific instances of external user identifiers
+# (e.g., perhaps for users that have their own personal domains, or
+# work-related IDs).
+#
+# We need these because our application needs to maintain it's own state per user
+#
+lit_demo_user:ExternalUserReferences {
+
+  lit_demo_user:Pat 
+    a 
+      gist:ID,  
+      dpv:User,
+      # Tells any LIT-aware software that this instance is LIT-aware (e.g., it
+      # can return LIT-specific RDF in response to HTTP(S) GET requests). So
+      # we can expect our LIT-aware server to request further app-specific
+      # state by firing an HTTPS GET request to the referenced identifier and
+      # expect to get LIT-aware RDF back, and if we provide 'our app'-specific
+      # information in that GET request, we can expect to get
+      # 'our app'-specific RDF back (e.g., telling us this user's preferred
+      # languages when using this specific app, or when using it 'today'
+      # (maybe they prefer French only on the weekends!)).
+      lit:LitAwareResource ;
+    gist:idText "https://pmcb.me"^^xsd:anyURI ;
+    skos:scopeNode """We want to support an external identifier for this user (e.g., external
+  to our LIT Demo in the sense that this user has their own HTTPS domain). So
+  we mint a LIT Demo-specific ID instance, but we just define here the most
+  basic of information (i.e., the User's personal, external (to us) URL) but
+  also that it's LIT-aware (meaning we can request a LIT Dataset for more info
+  that we should 'include' in our internal representation of this User) and
+  then at runtime we add provenance such as what time it's minted, which LIT
+  Demo server instance minted it, etc."""@en ;
+    gist:isAllocatedBy lit_demo: . # Can the LIT Demo be considered a Person, Org, or Intellectual Property...?
+    #
+    # We expect provenance Quads to be added at runtime when our application
+    # first writes this user data to persistent storage.
+    #
+
+
+  lit_demo_user:Test_Bob 
+    a 
+      gist:ID,  
+      dpv:User ;
+    gist:idText "https://pmcb.me/dev/test/user/bob"^^xsd:anyURI ;
+    skos:scopeNode """This user has an external identifier, but our ID instance does not denote it as
+being LIT-aware, so any server code shouldn't attempt to request any RDF
+state from it's referenced identifier."""@en ;
+    gist:isAllocatedBy lit_demo: . # Can the LIT Demo be considered a Person, Org, or Intellectual Property...?
+}
+
+
+lit_demo_user:Pat_State_LitDataset_NamedGraphRoot { 
+  lit_demo_user:Pat_State_SubjectRoot 
+    a dpv:User, lit:SubjectRoot, lit:NamedGraphAppData, lit:NamedGraphContainedInAppData ;
+    gist:isIdentifiedBy lit_demo_user:Pat ;
+    lit:include lit_demo_user:Pat_RootAppData ;
+    lit:upsertMetadata lit_demo_user:Pat_RootMetadata ;
+
+  lit_demo_user:Pat_RootAppData a lit:SubjectRoot, lit:NamedGraphAppData, lit:NamedGraphContainedInAppData ;
+    dpv:hasName "Pat"@en ;
+    lit_demo:gender 'Male' ;
+    lit_demo:role 'Admin' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/1.jpg' ;
+    lit_demo:isAvailable true ;
+    gist:refersTo lit_demo_user:Pat .
+
+  lit_demo_user:Pat_RootMetadata a lit:SubjectRoot, lit:NamedGraphMetadata, lit:NamedGraphContainedInAppData ;
+    lit:delete lit:preferredLanguageCollection .
+}
+
+lit_demo_user:Bob {
+  lit_demo_user:Bob a dpv:User, lit:NamedGraphContainedInAppData ;
+    lit:includeNamedGraph 
+      lit_demo_user:Bob_Metadata_INCLUDE_1 , 
+      lit_demo_user:Bob_AppData_INCLUDE_1 ;
+
+    lit:excludeNamedGraph lit_demo_user:Bob_Metadata_EXCLUDE_2 ;
+      
+    lit:upsertNamedGraph lit_demo_user:Bob_Metadata_UPSERT_2 .
+}
+
+
+lit_demo_user:Bob_Metadata_INCLUDE_1 {
+  [] a lit:SubjectRoot, lit:NamedGraphMetadata , lit:NamedGraphContainedInAppData ;
+    lit:preferredLanguageCollection _:1 ;
+    gist:refersTo lit_demo_user:Bob_Metadata_INCLUDE_1 .
+
+
+  _:1 a gist:OrderedCollection ;
+    skos:prefLabel 'Preferred languages to INCLUDE for Bob'@en .
+
+  [] a gist:OrderedMember ;
+    gist:isFirstMemberOf _:1 ;
+    gist:isMemberOf _:1 ;
+    gist:sequence "0"^^xsd:integer ;
+    gist:providesOrderFor [ a gist:Text ; gist:containedText "ga" ] ;
+    gist:precedesDirectly [
+      a gist:OrderedMember ;
+      gist:isMemberOf _:1 ;
+      gist:sequence "1"^^xsd:integer ;
+      gist:providesOrderFor [ a gist:Text ; gist:containedText "it" ] 
+    ] .
+}
+
+lit_demo_user:Bob_Metadata_EXCLUDE_2 {
+  [] a lit:NamedGraphContainedInAppData ;
+    lit:preferredLanguageCollection _:1 .
+
+  _:2 a gist:OrderedCollection ;
+    skos:prefLabel 'Preferred languages to EXCLUDE for Bob'@en .
+
+  [] a gist:OrderedMember ;
+    gist:isFirstMemberOf _:2 ;
+    gist:isMemberOf _:2 ;
+    gist:sequence "0"^^xsd:integer ;
+    gist:providesOrderFor [ a gist:Text ; gist:containedText "en" ] .
+
+  # Option: Explicitly 'type' the Metadata to be merged, but how to know it's for user 'Bob'...?
+  [] a lit:MetadataInclude ;
+    lit:preference lit:_Preference_collapseCollections ;
+    lit:preferredLanguageCollection _:1 .
+
+  [] a lit:MetadataExclude ;
+    lit:preference lit:_Preference_attemptToCurie ;
+    lit:preferredLanguageCollection _:2 .
+
+  lit_demo_user:Bob_AppData a dpv:User, lit:SubjectRoot, lit:NamedGraphAppData, lit:NamedGraphContainedInAppData ;
+    # Option: Inside the 'dpv:User' instance, refer to the Metadata to be merged, but then does this triple get included in Bob's App Data too...?
+    lit:mergeWithMetadata lit_demo_user:Bob_Metadata ;
+
+    dpv:hasName "Bob"@en ;
+    lit_demo:gender 'Male' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/2.jpg' ;
+    lit_demo:isAvailable true ;
+    gist:refersTo lit_demo_user:Bob .
+}

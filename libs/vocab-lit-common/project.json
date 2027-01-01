@@ -1,0 +1,13 @@
+{
+  "name": "vocab-lit-common",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/vocab-lit-common/src",
+  "projectType": "library",
+  "tags": [],
+  "// targets": "to see all targets run: nx show project vocab-lit-common --web",
+  "targets": {
+    "build": {},
+    "build-declarations": {},
+    "bundle-types": {}
+  }
+}

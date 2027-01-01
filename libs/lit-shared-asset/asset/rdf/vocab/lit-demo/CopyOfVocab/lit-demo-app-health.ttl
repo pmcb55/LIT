@@ -1,0 +1,59 @@
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix sh: <http://www.w3.org/ns/shacl#>
+
+prefix lit: <https://w3id.org/lit/vocab/lit_core/>
+prefix lit_demo: <https://w3id.org/lit/vocab/lit_demo/>
+#
+# TODO: Update this namespace when new Artifact Generator released...
+#
+#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+
+
+lit_demo:
+	a owl:Ontology, inrupt_gen:Ontology ;
+	owl:versionInfo "1" ;
+ 	dcterms:title "LIT Demo Ontology"@en ;
+	dcterms:description """The LIT Demo Ontology. The LIT is intended to be a toolkit of utility libraries to ease the
+ adoption of RDF for developers."""@en ;
+	dcterms:creator <https://pmcb.me> ;
+	dcterms:date "2025/01/01" ;
+	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
+	sh:declare lit_demo:_PrefixDeclaration_lit_demo .
+
+  # We could use a Blank Node for this prefix declaration, but if multiple
+  # vocabs share a declaration (which could be common) and we merge those
+  # vocabs (also common), then we'd have multiple declaration instances (i.e.,
+  # each with differing BNode Subjects), and that could confuse tooling (and
+  # users!) - so yet another example of BNodes caused issues.
+	lit_demo:_PrefixDeclaration_lit_demo a sh:PrefixDeclaration ;
+    sh:prefix "lit_demo" ;
+	  sh:namespace "https://w3id.org/lit/vocab/lit_demo/"^^xsd:anyURI ;
+  .
+
+  #
+  # Host Components (applications, servers, libraries, modules - anything that can host a LIT Dataset).
+  #
+
+  lit_demo:_HC_DemoReactHealthApp a rdfs:Class, lit:HostComponent ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "LIT Demo - React Health App"@en ;
+    rdfs:label "Démo LIT – Application React Health"@fr ;
+    rdfs:label "Demostración de LIT: aplicación React Health"@es ;
+    rdfs:comment "This LIT demo application emulates a simple health app using React."@en ;
+    rdfs:comment "Esta aplicación de demostración LIT emula una aplicación de salud simple usando React."@es ;
+    rdfs:comment "Cette application de démonstration LIT émule une application de santé simple utilisant React."@fr .
+
+  #
+  # Host Component Entrypoints (a single Host Component can support multiple
+  # entrypoint, e.g., even for a single 'service', there might be test, Production).
+  #
+
+  #
+  # Messages.
+  #

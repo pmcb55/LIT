@@ -1,0 +1,95 @@
+{
+  "name": "@org/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "release:patch": "bash release.sh patch",
+    "release:patch:npm": "bash release.sh patch --npm",
+    "release:minor": "bash release.sh minor",
+    "release:minor:npm": "bash release.sh minor --npm",
+    "release:major": "bash release.sh major",
+    "release:major:npm": "bash release.sh major --npm",
+    "madge": "mkdir -p /tmp/madge-runner && npm install madge --prefix /tmp/madge-runner --quiet && NODE_PATH=/tmp/madge-runner/node_modules node madge-debug.cjs",
+    "start:prod": "EXPRESS_PORT=3001 LANG=\"en, es, fr\" QUADSTORE_REPO=\"http://localhost:7200/repositories/LIT_Demo\" QUADSTORE_UPDATE=\"/statements\" QUADSTORE_CLEAR_ALL=\"true\" SKOLEM_RESOLVABLE=\"false\" SKOLEM_UUID=\"false\" nx run lit-demo-node-server:serve_prod --configuration=production",
+    "start:dev": "LANG=\"en, es, fr\" QUADSTORE_REPO=\"http://localhost:7200/repositories/LIT_Demo\" QUADSTORE_UPDATE=\"/statements\" QUADSTORE_CLEAR_ALL=\"true\" SKOLEM_RESOLVABLE=\"false\" SKOLEM_UUID=\"false\" nx run lit-demo-node-server:serve_dev --configuration=development",
+    "start:stub": "LANG=\"en, es, fr\" QUADSTORE_REPO=\"http://localhost:7200/repositories/LIT_Demo\" QUADSTORE_UPDATE=\"/statements\" QUADSTORE_CLEAR_ALL=\"true\" SKOLEM_RESOLVABLE=\"false\" SKOLEM_UUID=\"false\" nx run lit-demo-node-server:serve_stub",
+    "continue:dev": "LANG=\"de, es\" QUADSTORE_REPO=\"http://localhost:7200/repositories/LIT_Demo\" QUADSTORE_UPDATE=\"/statements\" QUADSTORE_CLEAR_ALL=\"false\" SKOLEM_RESOLVABLE=\"false\" SKOLEM_UUID=\"false\" nx run lit-demo-node-server:serve_dev --configuration=development",
+    "test": "npx nx run-many --all --target=test --output-style=static --exclude=lit-demo-html-widget -- --silent --slowTestThreshold=30",
+    "clean": "find . \\( -name 'dist' -o -name 'node_modules' -o -name 'coverage' -o -name 'tmp' -o -name '.nx' \\) -prune -exec rm -rf {} +",
+    "vocab:local": "node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force && node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force",
+    "vocab:all": "npm run build:timestamp && npm run vocab:local && node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force",
+    "build:timestamp": "node apps/node/lit-demo-node-server/scripts/write-build-timestamp.mjs",
+    "build:dev": "npm run build:timestamp && nx run-many --target=build --configuration=development",
+    "build:prod": "npm run build:timestamp && nx run-many --target=build --configuration=production --projects=lit-shared-asset,lit-demo-html-widget,vocab-lit-core,vocab-lit-common,vocab-lit-demo,lit-vocab-util,lit-datasetcore-util,lit-dataset,lit-dataset-n3,lit-demo-node-server",
+    "deploy:remote": "nx deploy lit-demo-node-server",
+    "deploy:remote_FULL_OLD": "export RASPBERRY_PI_IP=\"109.255.121.236\" && npm run build:prod && rsync -av --include='dist/***' --include='package.json' libs/*/dist/ pi@$RASPBERRY_PI_IP:/home/pi/lit-demo/libs/ && rsync -av dist/apps/node/lit-demo-node-server/ pi@$RASPBERRY_PI_IP:/home/pi/lit-demo/app/",
+    "prod:local": "EXPRESS_PORT=3003 LANG=\"de, fr, es, en\" DEMO_NODE_SERVER_ENV=\"dev\" QUADSTORE_REPO=\"http://localhost:7200/repositories/LIT_Demo\" QUADSTORE_UPDATE=\"/statements\" QUADSTORE_CLEAR_ALL=\"true\" SKOLEM_RESOLVABLE=\"true\" SKOLEM_UUID=\"true\" nx serve lit-demo-node-server"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@nx/docker": "24.2.1",
+    "@nx/esbuild": "24.2.1",
+    "@nx/eslint": "24.2.1",
+    "@nx/eslint-plugin": "24.2.1",
+    "@nx/jest": "24.2.1",
+    "@nx/js": "24.2.1",
+    "@nx/node": "24.2.1",
+    "@rdfjs/types": "^2.0.1",
+    "@swc-node/register": "1.12.1",
+    "@swc/core": "1.16.32",
+    "@swc/helpers": "0.5.24",
+    "@swc/jest": "~0.2.38",
+    "@types/d3": "^7.4.3",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^30.0.0",
+    "@types/n3": "^1.26.1",
+    "@types/node": "20.19.9",
+    "@types/ws": "^8.18.1",
+    "dts-bundle-generator": "^9.5.1",
+    "esbuild": "^0.19.2",
+    "eslint": "10.9.1",
+    "eslint-config-prettier": "^10.0.0",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "jest-environment-node": "30.5.2",
+    "jest-util": "30.5.1",
+    "jsonc-eslint-parser": "^2.1.0",
+    "nx": "24.2.1",
+    "prettier": "~3.6.2",
+    "ts-jest": "29.4.9",
+    "ts-node": "10.9.1",
+    "tslib": "^2.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.78.0",
+    "verdaccio": "6.9.3"
+  },
+  "workspaces": [
+    "packages/*",
+    "libs/*"
+  ],
+  "nx": {
+    "includedScripts": [],
+    "targets": {
+      "local-registry": {
+        "executor": "@nx/js:verdaccio",
+        "options": {
+          "port": 4873,
+          "config": ".verdaccio/config.yml",
+          "storage": "tmp/local-registry/storage"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "d3": "^7.9.0",
+    "event-emitter-promisify": "^1.1.0",
+    "express": "^4.21.2",
+    "jsonld-streaming-parser": "^5.0.1",
+    "n3": "^2.0.1",
+    "uuid": "^13.0.0"
+  }
+}

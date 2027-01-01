@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "importHelpers": true,
+    "isolatedModules": true,
+    "lib": ["es2022"],
+    "noEmitOnError": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2022",
+    "customConditions": ["@org/source"],
+    "paths": {
+      "@pmcb55/lit-shared-asset": ["./libs/lit-shared-asset/src/index.ts"],
+      "@pmcb55/lit-vocab-util": ["./libs/lit-vocab-util/src/index.ts"],
+      "@pmcb55/vocab-lit-common": ["./libs/vocab-lit-common/src/index.ts"],
+      "@pmcb55/vocab-lit-core": ["./libs/vocab-lit-core/src/index.ts"],
+      "@pmcb55/vocab-lit-demo": ["./libs/vocab-lit-demo/src/index.ts"],
+      "@pmcb55/lit-demo-html-widget": [
+        "./libs/lit-demo-html-widget/src/index.ts"
+      ],
+      "@pmcb55/lit-datasetcore-util": [
+        "./libs/lit-datasetcore-util/src/index.ts"
+      ],
+      "@pmcb55/lit-dataset": ["./libs/lit-dataset/src/index.ts"],
+      "@pmcb55/lit-dataset-n3": ["./libs/lit-dataset-n3/src/index.ts"]
+    },
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
+  }
+}

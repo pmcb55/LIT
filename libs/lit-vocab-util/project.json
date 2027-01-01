@@ -1,0 +1,13 @@
+{
+  "name": "lit-vocab-util",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/lit-vocab-util/src",
+  "projectType": "library",
+  "tags": [],
+  "// targets": "to see all targets run: nx show project lit-vocab-util --web",
+  "targets": {
+    "build": {},
+    "build-declarations": {},
+    "bundle-types": {}
+  }
+}

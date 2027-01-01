@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Minimal N3 in Browser</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 1em;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 0.5em;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>N3.js Minimal Example</h1>
+
+    <p><strong>Input Turtle:</strong></p>
+    <pre id="input"></pre>
+
+    <p><strong>Queried Triples (subject = ex:s):</strong></p>
+    <pre id="queried"></pre>
+
+    <p><strong>Serialized back to Turtle:</strong></p>
+    <pre id="output"></pre>
+
+    <!-- ✅ Correct CDN build with global `N3` -->
+    <script src="https://cdn.jsdelivr.net/npm/n3@1.17.3/browser/n3.min.js"></script>
+    <script
+      type="module"
+      src="/home/pmcb/Work/Projects/Dev/nx/pmcb55/dist/apps/node/lit-node-demo-server/main.js"
+    ></script>
+
+    <script type='module'>
+      import { LitDatasetN3 } from '@pmcb55/lit-dataset-n3';
+
+      const d = new LitDatasetN3();
+      console.log(d.toString());
+
+      console.log(
+        'src="../../../../dist/apps/node/lit-node-demo-server/main.js"'
+      );
+    </script>
+
+    <script>
+      const rdfData = `
+      @prefix ex: <http://example.org/> .
+      ex:s ex:p "Hello" .
+      ex:s ex:year 2025 .
+      ex:other ex:related ex:s .
+    `;
+
+      document.getElementById('input').textContent = turtle.trim();
+
+      const parser = new N3.Parser();
+      const quads = parser.parse(rdfData);
+
+      const store = new N3.Store(quads);
+      const ex = 'http://example.org/';
+      const subject = N3.DataFactory.namedNode(ex + 's');
+      const found = store.getQuads(subject, null, null, null);
+
+      document.getElementById('queried').textContent = found
+        .map((q) => `${q.subject.value} ${q.predicate.value} ${q.object.value}`)
+        .join('\n');
+
+      const writer = new N3.Writer({ prefixes: { ex } });
+      writer.addQuads(store.getQuads(null, null, null, null));
+      writer.end((error, result) => {
+        document.getElementById('output').textContent = result;
+      });
+    </script>
+  </body>
+</html>

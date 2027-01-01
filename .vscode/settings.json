@@ -1,0 +1,5 @@
+{
+  "jestrunner.jestCommand": "npx jest --runInBand --coverage",
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreviewFromQuickOpen": false
+}

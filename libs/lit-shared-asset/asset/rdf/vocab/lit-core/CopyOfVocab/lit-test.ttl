@@ -1,0 +1,237 @@
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix status: <http://www.w3.org/2003/06/sw-vocab-status/ns#>
+prefix dalicc: <http://dalicc.net/licenselibrary/>
+
+#
+# TODO: Update this namespace when new Artifact Generator released...
+#
+#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+
+prefix lit: <https://w3id.org/lit/vocab/lit_core/>
+prefix lit_test: <https://w3id.org/lit/vocab/lit_test/>
+
+#
+# Describe our vocabulary - i.e., an English description, its version, who created it, its
+# suggested prefix, its license, etc.
+#
+lit_test: a owl:Ontology , inrupt_gen:Ontology;
+	owl:versionInfo "0.0.1" ;
+	owl:versionIRI <https://w3id.org/LIT/namespace/vocab/test/0.0.1> ;
+ 	dcterms:title 
+		"LIT Test vocabulary"@en ,
+		"Vocabulario para la Prueba LIT"@es ,
+		"Vocabulaire du Test LIT"@fr ,
+		"Wortschatz für den LIT-Test"@de ;
+	dcterms:description 
+		"""The LIT Test vocabulary - commonly used terms across all LIT tests."""@en ,
+		"""Das Vokabular des LIT-Tests – häufig verwendete Begriffe aus allen LIT-Tests."""@de ,
+		"""Le vocabulaire du Test LIT - termes couramment utilisés dans tous les Tests LIT."""@fr ,
+		"""Vocabulario de la Prueba LIT: términos de uso común en todas las pruebas LIT."""@es ;
+	dcterms:creator <https://pmcb.me> ;
+	dcterms:issued "2024-11-30"^^xsd:date ;
+	dcterms:license dalicc:MIT ;
+	sh:declare lit:_PrefixDeclaration_lit_test .
+
+  # We could use a Blank Node for this prefix declaration, but if multiple
+  # vocabs share a declaration (which could be common) and we merge those
+  # vocabs (also common), then we'd have multiple declaration instances (i.e.,
+  # each with differing BNode Subjects), and that could confuse tooling (and
+  # users!) - so yet another example of BNodes caused issues.
+	lit:_PrefixDeclaration_lit_test a sh:PrefixDeclaration ;
+		sh:prefix "lit_test" ;
+		sh:namespace "https://w3id.org/lit/vocab/lit_test/"^^xsd:anyURI ;
+	.
+
+
+lit_test:termWithNoMetadata a rdf:Property .
+
+lit_test:someNamedGraph a owl:NamedIndividual ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some Named Graph"@en ;
+	rdfs:comment "Some Named Graph (used in LIT testing)."@en .
+
+lit_test:someOtherNamedGraph a owl:NamedIndividual ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some *other* Named Graph"@en ;
+	rdfs:comment "Some *other* Named Graph (used in LIT testing)."@en .
+
+
+lit_test:SomeClass a rdfs:Class ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some class"@en ;
+	rdfs:comment "Some class (used in LIT testing)."@en .
+
+lit_test:SomeOtherClass a rdfs:Class ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some *other* class"@en ;
+	rdfs:comment "Some *other* class (used in LIT testing)."@en .
+
+
+lit_test:someSubject a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some subject"@en ;
+	rdfs:comment "Some subject (used in LIT testing)."@en .
+
+lit_test:someOtherSubject a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some *other* subject"@en ;
+	rdfs:comment "Some *other* subject (used in LIT testing)."@en .
+
+
+lit_test:somePredicate a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some predicate"@en ;
+	rdfs:comment "Some predicate (used in LIT testing)."@en .
+
+lit_test:someOtherPredicate a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+    status:term_status "testing" ;
+	rdfs:label "Some *other* predicate"@en ;
+	rdfs:comment "Some *other* predicate (used in LIT testing)."@en .
+
+
+lit_test:someObjectIri a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some Object as an IRI"@en ;
+	rdfs:comment "Some Object as an IRI (used in LIT testing)."@en .
+
+lit_test:someOtherObjectIri a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some *other* Object value as an IRI"@en ;
+	rdfs:comment "Some *other* Object value as an IRI (used in LIT testing)."@en .
+
+
+lit_test:_Constant_someObjectString a inrupt_gen:ConstantString ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some Object value as a string"@en ;
+	rdfs:comment "Some Object value as a string (used in LIT testing)."@en ;
+	skos:definition "Some value, but as a string (used in LIT testing)." .
+
+lit_test:_Constant_someOtherObjectString a inrupt_gen:ConstantString ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some *other* Object value as a string"@en ;
+	rdfs:comment "Some *other* Object value as a string (used in LIT testing)."@en ;
+	skos:definition "Some *other* value, but as a string (used in LIT testing)." .
+
+
+lit_test:SomeDataType a rdfs:Class ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some datatype"@en ;
+	rdfs:comment "Some datatype (used in LIT testing)."@en .
+
+
+lit_test:_Host_SomeHost a owl:NamedIndividual, lit:HostComponent ;
+    rdfs:isDefinedBy lit_test: ;
+    rdfs:label "Some Host Component."@en ;
+    rdfs:comment "Some Host Component."@en .
+
+lit_test:_Host_SomeOtherHost a owl:NamedIndividual, lit:HostComponent ;
+    rdfs:isDefinedBy lit_test: ;
+    rdfs:label "Some *other* Host Component."@en ;
+    rdfs:comment "Some *other* Host Component."@en .
+
+#
+# TODO: PMcB55: Seems like an Artifact Generator bug here - if we include
+# 'owl:NamedIndividual' as an 'rdf:type', then we don't get the
+# 'skos:definition'!
+#
+#lit_test:_Entrypoint_SomeHostSomeEntrypoint a owl:NamedIndividual, lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+lit_test:_Entrypoint_SomeHostSomeEntrypoint a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_test: ;
+    rdfs:comment "Some entrypoint for some host."@en ;
+    lit:hostComponentEntrypointScheme "test" ;
+    lit:hostComponentEntrypointHost "not-resolvable.com" ;
+    lit:hostComponentEntrypointPort 9999 ;
+    lit:hostComponentEntrypointPath "SomeHost/SomeEntrypoint" ;
+    rdfs:seeAlso "test://not-resolvable.com:9999/SomeHost/SomeEntrypoint" ;
+	#
+	# As a 'Constant String', we need a 'skos:definition' (with no locale) quad too.
+	#
+    skos:definition "test://not-resolvable.com:9999/SomeHost/SomeEntrypoint" ;
+	#
+	# TODO: PMcB55: We need the Artifact Generator to be extended to provide
+	# access to all vocab term metadata...
+	#
+	lit:iriGenerationPrefix "TestOrg_SomeHost_SomeEntrypoint" .
+
+lit_test:_Entrypoint_SomeHostSomeOtherEntrypoint a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_test: ;
+    rdfs:comment "Some *other* entrypoint for some host."@en ;
+    lit:hostComponentEntrypointScheme "test" ;
+    lit:hostComponentEntrypointHost "not-resolvable.com" ;
+    lit:hostComponentEntrypointPort 9999 ;
+    lit:hostComponentEntrypointPath "SomeHost/SomeOtherEntrypoint" ;
+    rdfs:seeAlso "test://not-resolvable.com:9999/SomeHost/SomeOtherEntrypoint" ;
+	#
+	# As a 'Constant String', we need a 'skos:definition' (with no locale) quad too.
+	#
+    skos:definition "test://not-resolvable.com:9999/SomeHost/SomeOtherEntrypoint" ;
+	lit:iriGenerationPrefix "TestOrg_SomeHost_SomeOtherEntrypoint" .
+
+
+#
+lit_test:_Entrypoint_SomeOtherHostComponentSomeEntrypoint a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_test: ;
+    rdfs:comment "Some *other* Host Component entrypoint."@en ;
+    lit:hostComponentEntrypointScheme "test" ;
+    lit:hostComponentEntrypointHost "other-not-resolvable.com" ;
+    lit:hostComponentEntrypointPort 0000 ;
+    lit:hostComponentEntrypointPath "SomeOtherHost/SomeEntrypoint" ;
+    rdfs:seeAlso "test://not-resolvable.com:9999/SomeOtherHost/SomeEntrypoint" ;
+	#
+	# As a 'Constant String', we need a 'skos:definition' (with no locale) quad too.
+	#
+    skos:definition "test://not-resolvable.com:9999/SomeOtherHost/SomeEntrypoint" ;
+	lit:iriGenerationPrefix "TestOrg_SomeOtherHost_SomeEntrypoint" .
+
+
+
+lit_test:someCollection a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some collection of things"@en ;
+	rdfs:comment "Some collection of things (used in LIT testing)."@en .
+
+lit_test:someOtherCollection a rdf:Property ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Some *other* collection of things"@en ;
+	rdfs:comment "Some *other* collection of things (used in LIT testing)."@en .
+
+#
+# Test users (can help make some tests more readable).
+#
+
+lit_test:Alice a owl:NamedIndividual ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Alice"@en ;
+	rdfs:comment "The canonical test user Alice."@en ;
+	rdfs:comment "Die kanonische Testnutzerin Alice."@de ;
+	rdfs:comment "L'utilisatrice de test canonique Alice."@fr ;
+	rdfs:comment "La usuaria de prueba canónica, Alice."@es .
+
+lit_test:Bob a owl:NamedIndividual ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Bob"@en ;
+	rdfs:comment "The canonical test user Bob."@en ;
+	rdfs:comment "Die kanonische Testnutzerin Bob."@de ;
+	rdfs:comment "L'utilisatrice de test canonique Bob."@fr ;
+	rdfs:comment "La usuaria de prueba canónica, Bob."@es .
+
+lit_test:Charlie a owl:NamedIndividual ;
+	rdfs:isDefinedBy lit_test: ;
+	rdfs:label "Charlie"@en ;
+	rdfs:comment "The canonical test user Charlie."@en ;
+	rdfs:comment "Die kanonische Testnutzerin Charlie."@de ;
+	rdfs:comment "L'utilisatrice de test canonique Charlie."@fr ;
+	rdfs:comment "La usuaria de prueba canónica, Charlie."@es .
+
+#
+# Test messages.
+#
+

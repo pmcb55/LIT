@@ -1,0 +1,8 @@
+{
+  "name": "lit-shared-asset",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/lit-shared-asset/asset",
+  "projectType": "library",
+  "tags": ["npm:public"],
+  "targets": {}
+}

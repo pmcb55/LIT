@@ -1,0 +1,221 @@
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix ldp: <http://www.w3.org/ns/ldp#>
+prefix schema: <http://schema.org/>
+
+prefix bibo: <http://purl.org/ontology/bibo/>
+prefix prov: <http://www.w3.org/ns/prov#>
+
+prefix lit: <https://w3id.org/lit/vocab/lit_core/>
+
+
+lit:
+	a owl:Ontology, lit:Ontology ;
+	owl:versionInfo "1" ;
+ 	dcterms:title "LIT Message Ontology"@en ;
+	dcterms:description """The LIT Message Ontology - all the messages (e.g., errors, warnings, info messages, etc.) used across the LIT."""@en ;
+	dcterms:creator <https://pmcb.me> ;
+	dcterms:date "2024/11/24" ;
+	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
+	sh:declare lit:_PrefixDeclaration_lit .
+
+  # We could use a Blank Node for this prefix declaration, but if multiple
+  # vocabs share a declaration (which could be common) and we merge those
+  # vocabs (also common), then we'd have multiple declaration instances (i.e.,
+  # each with differing BNode Subjects), and that could confuse tooling (and
+  # users!) - so yet another example of BNodes caused issues.
+  lit:_PrefixDeclaration_lit a sh:PrefixDeclaration ;
+    sh:prefix "lit" ;
+	  sh:namespace "https://w3id.org/lit/vocab/lit_core/"^^xsd:anyURI ;
+  .
+
+
+  #
+  # LIT messages...
+  #
+  # Note: Messages don't *require* labels or comments - it's assumed the
+  # definition is sufficiently informative, but it is expected that messages
+  # can provide those definitions in multiple human languages.
+  #
+  lit:msgWelcomeToTheLit a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Welcome to the LIT!"""@en ;
+    skos:definition """Willkommen beim LIT!"""@de ;
+    skos:definition """¡Bienvenido al LIT!"""@es ;
+    skos:definition """Bienvenue au LIT !"""@fr .
+
+  lit:msgHome a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Home"""@en ;
+    skos:definition """Heim"""@de ;
+    skos:definition """Hogar"""@es ;
+    skos:definition """Maison"""@fr .
+
+  lit:msgWelcome a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Welcome"""@en ;
+    skos:definition """Willkommen"""@de ;
+    skos:definition """Bienvenido"""@es ;
+    skos:definition """Bienvenu"""@fr .
+
+  lit:msgDescribeContext a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Context ID [{{3}}] for host{{5}} (IRI [{{0}}]), created at [{{1}}] - preferred languages [{{2}}], preferred timestamp format [{{4}}]."""@en ;
+    skos:definition """Kontext-ID [{{3}}] für Host{{5}} (IRI [{{0}}]), erstellt am [{{1}}] – bevorzugte Sprachen [{{2}}], bevorzugtes Zeitstempelformat [{{4}}]."""@de ;
+    skos:definition """ID de contexto [{{3}}] para el host{{5}} (IRI [{{0}}]), creado en [{{1}}] - idiomas preferidos [{{2}}], formato de marca de tiempo preferido [{{4}}]."""@es ;
+    skos:definition """ID de contexte [{{3}}] pour l'IRI de l'hôte{{5}} (IRI [{{0}}]), créé à [{{1}}] - langues préférées [{{2}}], format d'horodatage préférée [{{4}}]."""@fr .
+
+  lit:msgDevNote_DontUseBaseContextLoggingImpl a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """(Note for developers: We don't recommend using this Base LitDataset implementation as a logger (it's intended to be extended with a 'proper' logging library, like Winston or LogLevel), but continuing rather than throwing an error)"""@en ;
+    skos:definition """(Hinweis für Entwickler: Wir empfehlen, diese Base-LitDataset-Implementierung nicht als Logger zu verwenden (sie soll mit einer „richtigen“ Protokollierungsbibliothek wie Winston oder LogLevel erweitert werden), sondern fortzufahren, anstatt einen Fehler zu werfen.)"""@de ;
+    skos:definition """(Nota para los desarrolladores: no recomendamos usar esta implementación de Base LitDataset como registrador (debe ampliarse con una biblioteca de registro 'adecuada', como Winston o LogLevel), pero continuar (en lugar de generar un error))"""@es ;
+    skos:definition """(Remarque pour les développeurs : nous ne recommandons pas d'utiliser cette implémentation de Base LitDataset comme enregistreur (elle est destinée à être étendue avec une bibliothèque de journalisation « appropriée », comme Winston ou LogLevel), mais de continuer (au lieu de générer une erreur))"""@fr .
+    
+  lit:msgParentContext a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """(with parent dataset [{{0}}])"""@en ;
+    skos:definition """(mit übergeordnetem Datensatz [{{0}}])"""@de ;
+    skos:definition """(con contexto principal [{{0}}])"""@es ;
+    skos:definition """(avec contexte parent [{{0}}])"""@fr .
+
+  lit:msgParentContextNone a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """(with no parent dataset)"""@en ;
+    skos:definition """(ohne übergeordneten Datensatz)"""@de ;
+    skos:definition """(sin contexto principal)"""@es ;
+    skos:definition """(sans contexte parent)"""@fr .
+
+
+  lit:msgFromNamedNodeMessageWithIri a rdfs:Literal ;
+	  rdfs:isDefinedBy lit: ;
+    rdfs:comment "For displaying IRI info on log or error messages identified by NamedNode, but not from a vocabulary."@en ;
+	  skos:definition """Message with IRI [{{0}}]"""@en ;
+	  skos:definition """Mensaje con IRI [{{0}}]"""@es ;
+  	skos:definition """Message avec IRI [{{0}}]"""@fr .
+
+  lit:msgFromNamedNodeWithParams a rdfs:Literal ;
+	  rdfs:isDefinedBy lit: ;
+    rdfs:comment "For displaying parameter info with log or error messages (with parameters) that are identified by NamedNode, but not from a vocabulary."@en ;
+	  skos:definition """with params [{{0}}]"""@en ;
+	  skos:definition """con parámetros [{{0}}]"""@es ;
+	  skos:definition """avec les paramètres [{{0}}]"""@fr .
+
+  lit:msgFromNamedNodeWithoutParams a rdfs:Literal ;
+	  rdfs:isDefinedBy lit: ;
+    rdfs:comment "For displaying parameter info on log or error messages (without parameters) identified by NamedNode, but not from a vocabulary."@en ;
+	  skos:definition """with no parameters"""@en ;
+	  skos:definition """sin parametros"""@es ;
+  	skos:definition """sans paramètres"""@fr .
+
+
+  lit:msgLogLevel a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """ level [{{0}}]"""@en ;
+    skos:definition """ Ebene [{{0}}]"""@de ;
+    skos:definition """ nivel [{{0}}]"""@es ;
+    skos:definition """ niveau [{{0}}]"""@fr .
+
+  lit:msgNestedError a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Nested error: [{{0}}]"""@en ;
+    skos:definition """Verschachtelter Fehler: [{{0}}]"""@de ;
+    skos:definition """Error anidado: [{{0}}]"""@es ;
+    skos:definition """Erreur imbriquée : [{{0}}]"""@fr .
+
+
+  lit:msgRenderInternalDatasetCount a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Internally has [{{0}}] unique RDF/JS dataset{{1}}:"@en ;
+    skos:definition "Intern verfügt [{{0}}] eindeutige RDF/JS Datensätze{{1}}"@de ;
+    skos:definition "Internamente tiene [{{0}}] conjuntos de datos RDF/JS únicos{{1}}:"@es ;
+    skos:definition "En interne, il possède [{{0}}] jeu de données RDF/JS unique{{1}} :"@fr .
+
+  lit:msgRenderDatasetCoreComponentCounts a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "DatasetCore has [{{0}}] quad{{1}}, [{{2}}] unique Named Graph{{3}}, and [{{4}}] unique Subject{{5}}."@en ;
+    skos:definition "DatasetCore hat [{{0}}] Quad{{1}}, [{{2}}] eindeutigen benannten Graph{{3}} und [{{4}}] eindeutiges Subjekt{{5}}."@de ;
+    skos:definition "DatasetCore tiene [{{0}}] cuadrantes{{1}}, [{{2}}] gráficos con nombre únicos{{3}} y [{{4}}] sujetos únicos{{5}}."@es ;
+    skos:definition "DatasetCore possède [{{0}}] quad{{1}}, [{{2}}] graphique nommé unique{{3}} et [{{4}}] sujet unique{{5}}."@fr .
+
+  lit:msgRenderDatasetInstanceIri a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Instance IRI: "@en ;
+    skos:definition "Instanz IRI: "@de ;
+    skos:definition "Instancia IRI: "@es ;
+    skos:definition "Instance IRI: "@fr .
+
+
+  lit:msgSkolemLookup a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Skolem lookup"@en ;
+    skos:definition "Skolem-Suche"@de ;
+    skos:definition "Recherche Skolem"@fr ;
+    skos:definition "Búsqueda de Skolem"@es .
+
+  lit:msgVocabLookup a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Vocab lookup"@en ;
+    skos:definition "Vokabelsuche"@de ;
+    skos:definition "Recherche de vocabulaire"@fr ;
+    skos:definition "Búsqueda de vocabulario"@es .
+
+  lit:msgVocabTermLookup a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Vocab term lookup"@en ;
+    skos:definition "Vokabelsuche"@de ;
+    skos:definition "Recherche de termes de vocabulaire"@fr ;
+    skos:definition "Búsqueda de términos de vocabulario"@es .
+
+  # lit:msg a rdfs:Literal ;
+  #   rdfs:isDefinedBy lit: ;
+  #   skos:definition ""@en ;
+  #   skos:definition ""@de ;
+  #   skos:definition ""@es ;
+  #   skos:definition ""@fr .
+  
+  #
+  # LIT error messages...
+  #
+  lit:errFocusSubjectRelativeToBlankNode a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Cannot create a builder with a focus subject relative to a blank node: [{{0}}] (relative part was [{{1}}])."""@en ;
+    skos:definition """SPANISH text - Cannot create a builder with a focus subject relative to a blank node: [{{0}}] (relative part was [{{1}}])."""@es ;
+    skos:definition """FRENCH - Cannot create a builder with a focus subject relative to a blank node: [{{0}}] (relative part was [{{1}}])."""@fr .
+
+  lit:errDifferentSubjectsPreventsConversionToObject a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Cannot convert dataset to a simple object, as it contains at least two triples with different subjects: [{{0}}] and [{{1}}]"@en .
+
+  lit:errWrappingErrorNeedsErrorAndMessage a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Must provide both an error to wrap and a message - but one (or both) were missing (error: [{{0}}], message: [{{1}}]."@en ;
+    skos:definition "Debe proporcionar tanto un error para envolver como un mensaje, pero faltaba uno (o ambos) (error: [{{0}}], mensaje: [{{1}}]."@es .
+
+  lit:errFailedToParseRdf a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Failed to parse RDF [{{0}}]."""@en ;
+    skos:definition """RDF [{{0}}] konnte nicht analysiert werden."""@de ;
+    skos:definition """No se pudo analizar RDF [{{0}}]."""@es ;
+    skos:definition """Échec de l'analyse de RDF [{{0}}]."""@fr .
+
+  lit:errFailedToSerializeRdf a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Failed to serialize RDF [{{0}}]."""@en .
+
+  lit:msgSerializedRdf a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Successfully serialized RDF:\n{{0}}"""@en .
+
+  lit:errNavigatorMustFirstStipulateNamedGraph a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Attempting to navigate within a dataset (to [{{0}}]) without first stipulating a NamedGraph."""@en .
+
+  lit:errLitDatasetNoSubjectNode a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition """Attempting to work with quads to a LIT Dataset (for predicate [{{0}}]) without first setting a Subject."""@en .

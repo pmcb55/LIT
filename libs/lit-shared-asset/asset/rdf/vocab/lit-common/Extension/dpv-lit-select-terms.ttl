@@ -1,0 +1,14 @@
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+
+prefix dpv: <https://w3id.org/dpv#>
+
+#
+# The DPV terms specifically selected for use within the LIT.
+#
+# Note: The main reason we define this list is to hugely reduce the size of
+# our generated TypeScript vocab code, since we only use a tiny fraction of
+# the (currently, as April 2026, 1,100+) terms defined in all of DPV.
+#
+
+dpv:hasName skos:scopeNote "Specifically selected by the LIT."@en .
+dpv:User skos:scopeNote "Specifically selected by the LIT."@en .

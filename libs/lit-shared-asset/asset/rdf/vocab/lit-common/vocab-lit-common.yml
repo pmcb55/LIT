@@ -1,0 +1,221 @@
+#
+# This file contains a simple list of vocabularies that we bundle together to
+# form the collective set of what we consider 'Common' RDF vocabularies.
+#
+# These are the vocabs that we feel will be the most commonly used across
+# general RDF development efforts, and so we list them here to allow the
+# Artifact Generator to create programming-language-specific bundles
+# providing convenient constants representing the terms from these
+# vocabularies.
+#
+# For example, for Java developers we can generate a single JAR, or for
+# JavaScript we can generate a single npm module, that developers can depend
+# on directly and easily get immediate access to source-code constants for all
+# the terms in all of these vocabularies.
+#
+# Local vocabularies can be provided relative to the location of this resource
+# list file.
+#
+
+artifactName: vocab_lit_common
+artifactGeneratorVersion: 4.0.0
+
+versioning:
+  type: git
+  url: https://github.com/pmcb55/lit/core.git
+  versioningTemplates:
+    - templateInternal: '.gitignore.hbs'
+      fileName: '.gitignore'
+
+license:
+  path: './LICENSE'
+  fileName: 'LICENSE'
+  header: './LICENSE_HEADER.ts'
+  name: 'MIT'
+
+artifactToGenerate:
+  - programmingLanguage: TypeScript
+    artifactVersion: '0.0.1'
+    artifactNamePrefix: ''
+    artifactNameSuffix: -json-dependency
+    artifactDirectoryName: TypeScript-JSON
+    sourceFileExtension: ts
+
+    templateCustom: ../../template/litVocabTermJson/typescript/vocab-class-dependency.hbs
+
+    packaging:
+      - packagingTemplates:
+          # - templateInternal: generic/typescript/index.hbs  (Currently using 'export { default as...' - d'oh!)
+          - templateCustom: ../../template/litVocabTermJson/typescript/index.hbs
+            fileName: index.ts
+
+vocabList:
+  - inputResources:
+      - http://www.w3.org/1999/02/22-rdf-syntax-ns#
+
+  - inputResources:
+      - http://www.w3.org/2000/01/rdf-schema#
+
+  # XML Schema vocab needs to provided manually (because it's namespace IRI
+  # only resolves to HTML that contains no RDF representation).
+  - inputResources:
+      - ./CopyOfVocab/lit-xml-schema.ttl
+
+  - inputResources:
+      - http://www.w3.org/2002/07/owl#
+
+  - nameAndPrefixOverride: skos
+    inputResources:
+      - http://www.w3.org/2004/02/skos/core#
+
+  - descriptionFallback: Simple Knowledge Organisation System (SKOS) eXtension for Labels
+    nameAndPrefixOverride: skosxl
+    inputResources:
+      - http://www.w3.org/2008/05/skos-xl#
+    # Unfortunately, the SKOS-XL vocab doesn't support content negotiation
+    # properly at all. It basically ignores all content types and just returns
+    # RDF/XML *unless* the content-type contains 'text/html' (regardless of
+    # any 'q' values provided at all), in which case it returns HTML
+    # containing two RDFa triples. So unfortunately we need to work around
+    # this exception, and make sure we don't request 'text/html' at all for
+    # just this vocab (and since it only returns RDF/XML otherwise, we might
+    # as well explicitly ask for that).
+    vocabAcceptHeaderOverride: application/rdf+xml
+
+  - nameAndPrefixOverride: dcterms
+    inputResources:
+      #      - http://purl.org/dc/terms/
+      # Alternative URL for this vocab (above IRI given errors as of 2025-02-20)...
+      # - http://dublincore.org/2012/06/14/dcterms.ttl
+      # If the above times out, just use a local copy...
+      - ./CopyOfVocab/lit-dcterms.ttl
+
+  - descriptionFallback: RLOG - RDF Logging Ontology
+    nameAndPrefixOverride: rlog
+    inputResources:
+      # Was getting server 500 errors when trying to dereference this
+      # vocabulary's namespace IRI (2020). So use a local copy (which also
+      # allows us more easily extend it).
+      #  - https://persistence.uni-leipzig.org/nlp2rdf/ontologies/rlog/rlog.owl
+      - ./CopyOfVocab/lit-rlog.ttl
+
+  - inputResources:
+      # As of Dec 2024 the gist namespace IRI gives back a 404 Not Found.
+      # - https://w3id.org/semanticarts/ns/ontology/gistCore/
+      # So use the GitHub 'raw' link to the Turtle itself.
+      - https://raw.githubusercontent.com/semanticarts/gist/refs/heads/develop/ontologies/gistCore.ttl
+      # Include the prefix declaration for gist too (although it's not yet
+      # (Dec '24) wired up to the ontology itself!).
+      - https://raw.githubusercontent.com/semanticarts/gist/refs/heads/develop/ontologies/gistPrefixDeclarations.ttl
+      # Add our own manual fix for gist not yet wiring up it's prefix
+      # declaration...
+      - ./CopyOfVocab/gist-fix-missing-prefix-declaration.ttl
+    # Because we load multiple vocabs (gist and it's prefixes), we need to
+    # explicitly tell the generator which one of them is our intended vocab.
+    vocabularyIriOverride: https://w3id.org/semanticarts/ns/ontology/gist/
+    ignoreNonVocabTerms: true
+    termSelectionResource: ./Extension/gist-lit-select-terms.ttl
+
+  - nameAndPrefixOverride: cred
+    # vocabAcceptHeaderOverride: text/turtle
+    inputResources:
+      # The Namespace IRI for this vocab doesn't resolve to RDF, so we need to
+      # provide the explicit URL of the Turtle!
+      # - https://www.w3.org/2018/credentials#
+      # Bug on line 14 (the '@' symbol on the datatype IRI) of this Turtle! (2025-04-22)
+      # - https://www.w3.org/2018/credentials/vocabulary.ttl
+      - https://www.w3.org/2018/credentials/vocabulary.jsonld
+    # Because we can't use the vocab's proper namespace IRI (see above), we
+    # need to also explicitly provide it here too, just in case we need to
+    # fallback to reading it from our local vocab cache (e.g., if we're
+    # offline or it's temporarily unavailable), because that cached file will
+    # use the proper namespace IRI in it's filename.
+    vocabularyIriOverride: https://www.w3.org/2018/credentials#
+
+  - nameAndPrefixOverride: sec
+    inputResources:
+      - https://w3id.org/security#
+
+  - descriptionFallback: LIT selection of Schema.org terms
+    nameAndPrefixOverride: schema
+    inputResources:
+      - https://schema.org/version/latest/schemaorg-current-https.ttl
+    termSelectionResource: ./Extension/schema-lit-ext.ttl
+    # Because we can't use the vocab's proper namespace IRI (see above), we
+    # need to also explicitly provide it here too, just in case we need to
+    # fallback to reading it from our local vocab cache (e.g., if we're
+    # offline or it's temporarily unavailable), because that cached file will
+    # use the proper namespace IRI in it's filename.
+    vocabularyIriOverride: https://schema.org/
+    # We also need to now provide this Namespace IRI override, as our simple
+    # heuristic (of longest term name) otherwise picks up a FIBO-defined term!
+    namespaceIriOverride: https://schema.org/
+    # Schema.org seem to have recently (Apr '26) added terms from lots of
+    # other vocabs (snomed, foaf, dcat, etc.)...
+    ignoreNonVocabTerms: true
+
+  - nameAndPrefixOverride: http
+    inputResources:
+      - http://www.w3.org/2011/http#
+
+  - descriptionFallback: HTTPH Ontology - for describing the common HTTP headers. Namespace document is extremely sparse (as of Aug 2019), so extended.
+    nameAndPrefixOverride: httph_lit
+    namespaceIriOverride: https://www.w3.org/2007/ont/httph#
+    inputResources:
+      # This vocab never provided an explicit vocab IRI (i.e., it defines it
+      # as a relative IRI using `<> a owl:Ontology`), which was a bad idea, as
+      # it would have originally been a `http://...` IRI, but subsequent
+      # automatic redirects from `http:` to `https:` causes RDF parsers to now
+      # treat it as `https:`. So for consistency going forward, we need to
+      # explicitly use the `https:` scheme (which will break anyone using the
+      # original IRIs!).
+      - https://www.w3.org/2007/ont/httph#
+      - ./Extension/http-header-lit-ext.ttl
+
+  - nameAndPrefixOverride: foaf
+    inputResources:
+      # In Oct 2021, the FOAF namespace URI was consistently timing out,
+      # so we needed to pull from a local copy. But then (in early Nov 2021)
+      # it came back online.
+      # It went offline again in mid-2022, before coming back again, and then
+      # disappearing yet agan (in early 2023).
+      # - http://xmlns.com/foaf/0.1/
+      #
+      # Using this local reference until availability issues seem to be
+      # resolved properly...
+      - ./CopyOfVocab/lit-foaf.ttl
+    suffixTermNames:
+      - name
+    suffixTermNamesWith: '_'
+
+  - nameAndPrefixOverride: geo
+    inputResources:
+      - http://www.w3.org/2003/01/geo/wgs84_pos#
+
+  - inputResources:
+      - https://w3id.org/dpv#
+    termSelectionResource: ./Extension/dpv-lit-select-terms.ttl
+    ignoreNonVocabTerms: true
+
+  - inputResources:
+      - https://raw.githubusercontent.com/EKGF/dprod/refs/heads/develop/ontology/dprod/dprod-ontology.ttl
+      # As for July 20226, this URL does not resolve...
+      # - https://ekgf.github.io/dprod/dprod.ttl
+    nameAndPrefixOverride: dprod
+    ignoreNonVocabTerms: true
+
+  #
+  # Interesting-looking effort, but nothing except prefixes there at the moment (March, 2026)!
+  #
+  # - inputResources:
+  #     - https://w3id.org/aerospace-x/data-product-model/identification/1.0.0
+  #   nameAndPrefixOverride: ax
+  #   namespaceIriOverride: https://w3id.org/aerospace-x/
+  #   descriptionFallback: Aerospace-X from European aviation industry
+
+  - inputResources:
+      - http://www.w3.org/ns/shacl#
+    nameAndPrefixOverride: sh
+
+  - inputResources:
+      - https://www.w3.org/archive/purl.org/vocab/vann/

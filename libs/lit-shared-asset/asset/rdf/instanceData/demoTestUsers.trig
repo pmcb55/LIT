@@ -1,0 +1,233 @@
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix dpv: <https://w3id.org/dpv#>
+
+prefix lit:      <https://w3id.org/lit/vocab/lit_core/>
+prefix lit_demo:  <https://w3id.org/lit/vocab/lit_demo/>
+
+prefix lit_demo_user:  <https://w3id.org/lit/vocab/lit_demo/user_state/>
+
+#
+# We only need to provide the very basic data for each of our users, and all
+# users within a single Named Graph for simplicity.
+#
+# On server startup, we can optionally clear out our entire storage (e.g., a
+# quadstore) and then use this data to drive the generation of unique
+# LIT Datasets per-user.
+#
+# We implement the notion that each user's state is represented internally
+# using a single LIT Dataset (effectively a Holon representing that user in
+# the Context of a particular application/component/service/etc.).
+#
+# But generally, we don't think of a 'User' as being the actual human being.
+# So if a human has their own IRI (such as 'https://pmcb.me'), what does that represent (what does it identify)?
+#
+# What should we expect to get back if we perform a simple HTTP GET on that IRI?
+#
+# Since it's a Holon, it should produce of projection of itself, based on Context (e.g., who is asking?, what are they asking for?, where are they located?, what day/time is it?)
+# 
+# Without relying on heavy out-of-band Context (e.g., a lot of HTTP headers, query params, a request payload body of RDF).
+#
+# So without any explicit Context (e.g., just a raw HTTP GET, maybe just
+# clicking on it as a link), then it should return HTML based on the 'default
+# Context', i.e., the current day and time, anonymous requester, 'null'
+# location, etc., which we assume should just be whatever 'state' that user chooses to expose based on that particular Context.
+#
+# But how do we represent sub-Holons for that User, e.g., their medical data perhaps?
+
+#
+# Instead we think of them as actually being the 'Persona of the
+# human presenting when using this application (or when acting with the
+# organization owning/running/hosting this application)'
+#
+
+# But the modelling here doesn't define complete LIT Datasets per user - 
+# instead we just define the App Data (e.g., name, gender, etc.)
+#
+
+lit_demo_user:LitDemo_ConfigureAllUsers {
+  #
+  # We need a single Subject Root for this Named Graph to treat this entire
+  # resource as a single LIT Dataset.
+  #
+  # Also denote this Subject as being App Data too, since it does require
+  # specific application code logic to pick out the individual users and
+  # potentially their associated Metadata.
+  #
+  lit_demo_user:xxx a lit:SubjectRoot, lit:NamedGraphAppData ;
+    skos:scopeNode "Define this entire Named Graph as being LIT App Data, with this Subject as the single LIT Subject Root."@en ;
+    gist:refersTo lit_demo_user:LitDemo_ConfigureAllUsers .
+
+  <https://pmcb.me> a dpv:User, gist:Person, gist:ID ;
+    dpv:hasName "Pat"@en ;
+    gist:isIdentifiedBy <https://pmcb.me> ;
+    lit:METADATA___datasetInstance <https://pmcb.me> ; # Needs to be in Metadata...!
+    gist:isAllocatedBy <https://pmcb.me> ;
+    lit_demo:gender 'Male' ;
+    lit_demo:role 'Admin' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/1.jpg' ;
+    lit_demo:isAvailable true .
+
+  # So, how would we stipulate this user's preferred languages...?
+
+
+
+
+  lit_demo_user:Amy a dpv:User ;
+    dpv:hasName "Amy"@en ;
+    lit_demo:gender 'Female' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/4.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Jim a dpv:User ;
+    dpv:hasName "Jim"@en ;
+    lit_demo:gender 'Male' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/3.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Bob a dpv:User ;
+    dpv:hasName "Bob"@en , "Bobert"@fr ;
+    lit_demo:gender 'Male' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/2.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Eve a dpv:User ;
+    dpv:hasName "Eve"@en ;
+    lit_demo:gender 'Female' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/1.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Jon a dpv:User ;
+    dpv:hasName "Jon"@en ;
+    lit_demo:gender 'Male' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/5.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Sam a dpv:User ;
+    dpv:hasName "Sam"@en ;
+    lit_demo:gender 'Female' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/2.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Liz a dpv:User ;
+    dpv:hasName "Liz"@en ;
+    lit_demo:gender 'Female' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/7.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Tom a dpv:User ;
+    dpv:hasName "Tom"@en ;
+    lit_demo:gender 'Male' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/6.jpg' ;
+    lit_demo:isAvailable true .
+
+  lit_demo_user:Zoe a dpv:User ;
+    dpv:hasName "Zoe"@en ;
+    lit_demo:gender 'Female' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/8.jpg' ;
+    lit_demo:isAvailable true .
+
+  # lit_demo_user:Eli a dpv:User ;
+  #   dpv:hasName "Eli"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/5.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Joe a dpv:User ;
+  #   dpv:hasName "Joe"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/4.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Max a dpv:User ;
+  #   dpv:hasName "Max"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/7.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ben a dpv:User ;
+  #   dpv:hasName "Ben"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/8.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Leo a dpv:User ;
+  #   dpv:hasName "Leo"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/9.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ray a dpv:User ;
+  #   dpv:hasName "Ray"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/10.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Kai a dpv:User ;
+  #   dpv:hasName "Kai"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/3.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ian a dpv:User ;
+  #   dpv:hasName "Ian"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/11.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Mia a dpv:User ;
+  #   dpv:hasName "Mia"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/6.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ned a dpv:User ;
+  #   dpv:hasName "Ned"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/12.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Dan a dpv:User ;
+  #   dpv:hasName "Dan"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/13.jpg' ;
+  #   lit_demo:isAvailable true .
+}
+
+#
+# These Named Graphs are user-specific and define Metadata or Shape data or whatever...
+#
+
+lit_demo_user:User_Pat_Metadata {
+  #
+  lit_demo_user:yyy a lit:SubjectRoot, lit:NamedGraphMetadata ;
+    skos:scopeNode "This Named Graph is for a specific user."@en ;
+    gist:refersTo lit_demo_user:User_Pat_Metadata .
+
+  <skolem://uuid_A_dev_000006_>
+    a gist:OrderedCollection ;
+    skos:prefLabel "Preferred languages, in order"@en .
+  
+  <skolem://uuid_A_dev_000007_>
+    a gist:OrderedMember ;
+    gist:isFirstMemberOf <skolem://uuid_A_dev_000006_> ;
+    gist:isMemberOf <skolem://uuid_A_dev_000006_> ;
+    gist:precedesDirectly <skolem://uuid_A_dev_000009_> ;
+    gist:providesOrderFor <skolem://uuid_A_dev_000008_> ;
+    gist:sequence "0"^^xsd:integer .
+  
+  <skolem://uuid_A_dev_000008_>
+    a gist:Text ;
+    gist:containedText "en" .
+
+  <skolem://uuid_A_dev_000009_>
+    a gist:OrderedMember ;
+    gist:isMemberOf <skolem://uuid_A_dev_000006_> ;
+    gist:providesOrderFor <skolem://uuid_A_dev_000010_> ;
+    gist:sequence "1"^^xsd:integer .
+  
+  <skolem://uuid_A_dev_000010_>
+    a gist:Text ;
+    gist:containedText "fr" .
+}

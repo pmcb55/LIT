@@ -1,0 +1,220 @@
+prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/>
+prefix dpv: <https://w3id.org/dpv#>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+
+prefix lit:      <https://w3id.org/lit/vocab/lit_core/>
+prefix lit_demo:  <https://w3id.org/lit/vocab/lit_demo/>
+
+prefix lit_demo_user:  <https://w3id.org/lit/vocab/lit_demo/user_state/>
+
+#
+# BACKGROUND NOT HERE ANYMORE - MOVED TO MORE RECENT EXPERIMENT...
+#
+
+lit_demo_user:Pat { 
+  lit_demo_user:Pat a dpv:User ;
+    lit:include lit_demo_user:Pat_RootAppData ;
+    lit:include lit_demo_user:Pat_RootMetadata ;
+
+  lit_demo_user:Pat_RootAppData a lit:SubjectRoot, lit:NamedGraphAppData, lit:NamedGraphContainedInAppData ;
+    dpv:hasName "Pat"@en ;
+    lit_demo:gender 'Male' ;
+    lit_demo:role 'Admin' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/1.jpg' ;
+    lit_demo:isAvailable true ;
+    gist:refersTo lit_demo_user:Pat .
+
+  lit_demo_user:Pat_RootMetadata a lit:SubjectRoot, lit:NamedGraphMetadata, lit:NamedGraphContainedInAppData ;
+    lit:delete lit:preferredLanguageCollection .
+}
+
+# lit_demo_user:Amy {
+#   lit_demo_user:Amy a dpv:User ;
+#     dpv:hasName "Amy"@en ;
+#     lit_demo:gender 'Female' ;
+#     lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/4.jpg' ;
+#     lit_demo:isAvailable true .
+# }
+
+# lit_demo_user:Jim {
+#   lit_demo_user:Jim a dpv:User  ;
+#     dpv:hasName "Jim"@en ;
+#     lit_demo:gender 'Male' ;
+#     lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/3.jpg' ;
+#     lit_demo:isAvailable true .
+# }
+
+lit_demo_user:Bob {
+  lit_demo_user:Bob a dpv:User, lit:NamedGraphContainedInAppData ;
+    lit:includeNamedGraph 
+      lit_demo_user:Bob_Metadata_INCLUDE_1 , 
+      lit_demo_user:Bob_AppData_INCLUDE_1 ;
+
+    lit:excludeNamedGraph lit_demo_user:Bob_Metadata_EXCLUDE_2 ;
+      
+    lit:upsertNamedGraph lit_demo_user:Bob_Metadata_UPSERT_2 .
+}
+
+
+lit_demo_user:Bob_Metadata_INCLUDE_1 {
+  [] a lit:SubjectRoot, lit:NamedGraphMetadata , lit:NamedGraphContainedInAppData ;
+    lit:preferredLanguageCollection _:1 ;
+    gist:refersTo lit_demo_user:Bob_Metadata_INCLUDE_1 .
+
+
+  _:1 a gist:OrderedCollection ;
+    skos:prefLabel 'Preferred languages to INCLUDE for Bob'@en .
+
+  [] a gist:OrderedMember ;
+    gist:isFirstMemberOf _:1 ;
+    gist:isMemberOf _:1 ;
+    gist:sequence "0"^^xsd:integer ;
+    gist:providesOrderFor [ a gist:Text ; gist:containedText "ga" ] ;
+    gist:precedesDirectly [
+      a gist:OrderedMember ;
+      gist:isMemberOf _:1 ;
+      gist:sequence "1"^^xsd:integer ;
+      gist:providesOrderFor [ a gist:Text ; gist:containedText "it" ] 
+    ] .
+}
+
+lit_demo_user:Bob_Metadata_EXCLUDE_2 {
+  [] a lit:NamedGraphContainedInAppData ;
+    lit:preferredLanguageCollection _:1 .
+
+  _:2 a gist:OrderedCollection ;
+    skos:prefLabel 'Preferred languages to EXCLUDE for Bob'@en .
+
+  [] a gist:OrderedMember ;
+    gist:isFirstMemberOf _:2 ;
+    gist:isMemberOf _:2 ;
+    gist:sequence "0"^^xsd:integer ;
+    gist:providesOrderFor [ a gist:Text ; gist:containedText "en" ] .
+
+  # Option: Explicitly 'type' the Metadata to be merged, but how to know it's for user 'Bob'...?
+  [] a lit:MetadataInclude ;
+    lit:preference lit:_Preference_collapseCollections ;
+    lit:preferredLanguageCollection _:1 .
+
+  [] a lit:MetadataExclude ;
+    lit:preference lit:_Preference_attemptToCurie ;
+    lit:preferredLanguageCollection _:2 .
+
+  lit_demo_user:Bob_AppData a dpv:User, lit:SubjectRoot, lit:NamedGraphAppData, lit:NamedGraphContainedInAppData ;
+    # Option: Inside the 'dpv:User' instance, refer to the Metadata to be merged, but then does this triple get included in Bob's App Data too...?
+    lit:mergeWithMetadata lit_demo_user:Bob_Metadata ;
+
+    dpv:hasName "Bob"@en ;
+    lit_demo:gender 'Male' ;
+    lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/2.jpg' ;
+    lit_demo:isAvailable true ;
+    gist:refersTo lit_demo_user:Bob .
+}
+
+  # lit_demo_user:Eve a dpv:User ;
+  #   dpv:hasName "Eve"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/1.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Jon a dpv:User ;
+  #   dpv:hasName "Jon"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/5.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Sam a dpv:User ;
+  #   dpv:hasName "Sam"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/2.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Liz a dpv:User ;
+  #   dpv:hasName "Liz"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/7.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Tom a dpv:User ;
+  #   dpv:hasName "Tom"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/6.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Zoe a dpv:User ;
+  #   dpv:hasName "Zoe"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/8.jpg' ;
+  #   lit_demo:isAvailable true .
+
+
+
+
+
+  # lit_demo_user:Eli a dpv:User ;
+  #   dpv:hasName "Eli"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/5.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Joe a dpv:User ;
+  #   dpv:hasName "Joe"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/4.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Max a dpv:User ;
+  #   dpv:hasName "Max"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/7.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ben a dpv:User ;
+  #   dpv:hasName "Ben"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/8.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Leo a dpv:User ;
+  #   dpv:hasName "Leo"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/9.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ray a dpv:User ;
+  #   dpv:hasName "Ray"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/10.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Kai a dpv:User ;
+  #   dpv:hasName "Kai"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/3.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ian a dpv:User ;
+  #   dpv:hasName "Ian"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/11.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Mia a dpv:User ;
+  #   dpv:hasName "Mia"@en ;
+  #   lit_demo:gender 'Female' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/women/6.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Ned a dpv:User ;
+  #   dpv:hasName "Ned"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/12.jpg' ;
+  #   lit_demo:isAvailable true .
+
+  # lit_demo_user:Dan a dpv:User ;
+  #   dpv:hasName "Dan"@en ;
+  #   lit_demo:gender 'Male' ;
+  #   lit_demo:thumbnail 'https://randomuser.me/api/portraits/thumb/men/13.jpg' ;
+  #   lit_demo:isAvailable true .
+# }

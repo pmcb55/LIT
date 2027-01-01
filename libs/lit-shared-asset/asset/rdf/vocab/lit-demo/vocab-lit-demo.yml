@@ -1,0 +1,80 @@
+#
+# This file contains a simple list of vocabularies that we bundle together to
+# form the collective set of what we consider 'Common' RDF vocabularies.
+#
+# These are the vocabs that we feel will be the most commonly used across
+# general RDF development efforts, and so we list them here to allow our
+# artifact generators to create programming-language-specific bundles
+# providing convenient constants representing the terms from these
+# vocabularies.
+#
+# For example, for Java developers we can generate a single JAR, or for
+# JavaScript we can generate a single npm module, that developers can depend
+# on directly and easily get immediate access to source-code constants for all
+# the terms in all of these vocabularies.
+#
+# Local vocabularies can be provided relative to the location of this resource
+# list file.
+#
+
+artifactName: vocab_lit_demo
+artifactGeneratorVersion: 4.0.0
+
+# versioning:
+#   type: git
+#   url: https://github.com/pmcb55/lit/core.git
+#   versioningTemplates:
+#     - templateInternal: '.gitignore.hbs'
+#       fileName: '.gitignore'
+
+license:
+  path: './LICENSE'
+  fileName: 'LICENSE'
+  header: './LICENSE_HEADER.ts'
+  name: 'MIT'
+
+artifactToGenerate:
+  - programmingLanguage: TypeScript
+    artifactVersion: '0.0.1'
+    artifactNamePrefix: ''
+    artifactNameSuffix: -json
+    artifactDirectoryName: TypeScript-JSON
+    sourceFileExtension: ts
+
+    # Custom template until added to released Artifact Generator...
+    templateCustom: ../../template/litVocabTermJson/typescript/vocab-class-dependency.hbs
+
+    packaging:
+      - packagingTemplates:
+          # - templateInternal: generic/typescript/index.hbs  (Currently using 'export { default as...' - d'oh!)
+          - templateCustom: ../../template/litVocabTermJson/typescript/index.hbs
+            fileName: index.ts
+
+vocabList:
+  - inputResources:
+      - ./CopyOfVocab/lit-demo-node-server.ttl
+      - ./CopyOfVocab/lit-demo-app-health.ttl
+
+  - inputResources:
+      - /home/pmcb/Work/Contracting/BETATechnologies/SemanticArts/2026-07-14-models.zip/models/ontologies/BetaCore.ttl
+    nameAndPrefixOverride: betaCore
+    ignoreNonVocabTerms: true
+
+  #
+  # This Turtle is just SHACL shapes, so has instances of 'sh:NodeShape' and
+  # 'sh:PropertyShape', but no Classes or Properties!
+  #
+  # - inputResources:
+  #     - /home/pmcb/Work/Contracting/BETA Technologies/SemanticArts/2026-07-14-models.zip/models/validation/shapes/ontologyShapes.ttl
+  #   nameAndPrefixOverride: betaShape
+  #   ignoreNonVocabTerms: true
+
+  - inputResources:
+      - /home/pmcb/Work/Contracting/BETATechnologies/BetaModels/glossary-export.ttl
+    nameAndPrefixOverride: betaGlossary
+    descriptionFallback: SHOULD PROVIDE IT'S OWN!   
+
+
+  - inputResources:
+    - http://www.w3.org/ns/shacl#
+    nameAndPrefixOverride: sh

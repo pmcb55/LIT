@@ -1,0 +1,930 @@
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix dcterms: <http://purl.org/dc/terms/>
+prefix skos: <http://www.w3.org/2004/02/skos/core#>
+
+prefix lit: <https://w3id.org/lit/vocab/lit_core/>
+prefix lit_demo: <https://w3id.org/lit/vocab/lit_demo/>
+
+#
+# TODO: Update this namespace when new Artifact Generator released...
+#
+#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+
+
+lit_demo:
+	a owl:Ontology, inrupt_gen:Ontology ;
+	owl:versionInfo "1" ;
+ 	dcterms:title 
+    "LIT Demo Ontology"@en ,
+    "LIT-Demo-Ontologie"@de ,
+    "Ontologie de démonstration LIT"@fr ,
+    "Ontología de demostración de LIT"@es ;
+	dcterms:description
+    """The LIT Demo Ontology. The LIT is intended to be a toolkit of utility libraries to ease the adoption of RDF for developers."""@en ,
+	  """L'ontologie de démonstration LIT. LIT se veut une boîte à outils de bibliothèques utilitaires pour faciliter l'adoption de RDF par les développeurs."""@fr ,
+	  """La Ontología de Demostración LIT. LIT está diseñada para ser un conjunto de herramientas de bibliotecas de utilidad que faciliten la adopción de RDF por parte de los desarrolladores."""@es ,
+	  """Die LIT-Demo-Ontologie. Die LIT ist als Toolkit mit Hilfsbibliotheken gedacht, um Entwicklern die Einführung von RDF zu erleichtern."""@de ;
+	dcterms:creator <https://pmcb.me> ;
+	dcterms:date "2025/01/01" ;
+	dcterms:license "http://purl.org/NET/rdflicense/MIT1.0.ttl" ;
+	sh:declare lit_demo:_PrefixDeclaration_lit_demo .
+
+  # We could use a Blank Node for this prefix declaration, but if multiple
+  # vocabs share a declaration (which could be common) and we merge those
+  # vocabs (also common), then we'd have multiple declaration instances (i.e.,
+  # each with differing BNode Subjects), and that could confuse tooling (and
+  # users!) - so yet another example of BNodes caused issues.
+	lit_demo:_PrefixDeclaration_lit_demo a sh:PrefixDeclaration ;
+    sh:prefix "lit_demo" ;
+	  sh:namespace "https://w3id.org/lit/vocab/lit_demo/"^^xsd:anyURI ;
+  .
+
+
+  lit_demo:user_id_LOGOUT a owl:NamedIndividual ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "Logout current user"@en ;
+    rdfs:comment """User placeholder representing the option to logout the currently logged-in user."""@en .
+
+  #
+  # Host Components (applications, servers, libraries, modules - anything that can host a LIT Dataset).
+  #
+
+  lit_demo:_HC_Demo_Node_Server a rdfs:Class, lit:HostComponent ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "LIT Demo Node Server"@en ;
+    rdfs:label "LIT Demo Node Server"@de ;
+    rdfs:label "Serveur Node de démonstration LIT"@fr ;
+    rdfs:label "Servidor de nodo de demostración LIT"@es ;
+    rdfs:comment "It's time to LIT-up your data - <strong><i>finally</i></strong>&nbsp;unleasing the power of Linked Data."@en ;
+    rdfs:comment "Es ist Zeit, Ihre Daten aufzuwerten – <strong><i>endlich</i></strong> die Leistungsfähigkeit von Linked Data freizusetzen."@de ;
+    rdfs:comment "Es hora de darle vida a sus datos: <strong><i>finalmente</i></strong>desbloquear el poder de los datos vinculados."@es ;
+    rdfs:comment "Il est temps d'éclairer vos données - <strong><i>enfin</i></strong>&nbsp;en libérant la puissance des données liées."@fr ;
+
+    #
+    # The Artifact Generator doesn't support getting access to generic
+    # metadata, so we use 'rdfs:seeAlso' as our get-out-of-jail card for
+    # now...!
+    lit:hostComponentEntrypoint 
+      lit_demo:_Entrypoint_DemoNodeServer_Dev, 
+      lit_demo:_Entrypoint_DemoNodeServer_Prod ;
+    rdfs:seeAlso 
+      lit_demo:_Entrypoint_DemoNodeServer_Dev, 
+      lit_demo:_Entrypoint_DemoNodeServer_Prod .
+
+  lit_demo:_HC_Demo_browser a rdfs:Class, lit:HostComponent ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "LIT Demo (browser)"@en ;
+    rdfs:label "Démo LIT (browser)"@fr ;
+    rdfs:label "Demostración de LIT (browser)"@es ;
+    rdfs:comment "Browser hosting component (no Entrypoint, as browsers cannot receive incoming requests)."@en .
+
+
+  #
+  # Internal Demo Application state (as properties).
+  #
+
+  lit_demo:stateLanguageFallbackDemoClosed a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "State - language fallback demo collapsed"@en ;
+    rdfs:label "État - démonstration de repli linguistique effondrée"@fr ;
+    rdfs:label "Estado: la demostración de respaldo de idioma se ha colapsado"@es ;
+    rdfs:comment "Application state - flag to tell us whether the language fallback demo accordion should be collapsed or not (defaults to collapsed (i.e., if not specified, or 'true'))."@en ;
+    rdfs:comment "Anwendungsstatus – Flag, das uns mitteilt, ob das Demo-Akkordeon für die Sprachrückfallfunktion reduziert werden soll oder nicht (der Standardwert ist reduziert (d. h., wenn nicht angegeben, oder „true“))."@de ;
+    rdfs:comment "État de l'application - indicateur pour nous indiquer si la démonstration de langue de secours accordéon doit être réduite ou non (la valeur par défaut est réduite (c'est-à-dire si elle n'est pas spécifiée, ou « vrai »))."@fr;
+    rdfs:comment "Estado de la aplicación: indicador que nos indica si el acordeón de demostración de respaldo de idioma debe contraerse o no (el valor predeterminado es colapsado (es decir, si no se especifica, o 'verdadero'))."@es .
+  
+  lit_demo:stateWarningDismissed a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "State - warning message dismissed"@en ;
+    rdfs:comment "Has the warning (if any) been dismissed."@en ;
+    rdfs:comment "Wurde die Warnung (falls vorhanden) zurückgewiesen?"@de .
+  
+
+  lit_demo:stateHomePageDatasetFormatLeft a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "State - dataset format left"@en ;
+    rdfs:comment "Which dataset format is selected (on the left)."@en ;
+    rdfs:comment "Welches Datensatzformat ausgewählt ist (links)."@de .
+  
+  lit_demo:stateHomePageDatasetFormatRight a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "State - dataset format right"@en ;
+    rdfs:comment "Which dataset format is selected (on the right)."@en ;
+    rdfs:comment "Welches Datensatzformat ausgewählt ist (rechts)."@de .
+
+  
+  lit_demo:stateVocabPageDatasetFormat a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "State - vocab page dataset format"@en ;
+    rdfs:comment "Which dataset format is selected on the vocab page."@en ;
+    rdfs:comment "Welches Datensatzformat wird auf der Vokabelseite ausgewählt?"@de .
+  
+  lit_demo:stateUserSelection a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "State - user selection"@en ;
+    rdfs:comment "Whether user selection is enabled or not."@en ;
+    rdfs:comment "Ob die Benutzerauswahl aktiviert ist oder nicht."@de .
+  
+  lit_demo:stateSelectedContextAppOrUser a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "State - selected Context, app or user"@en ;
+    rdfs:label "Status – ausgewählter Kontext, App oder Benutzer"@de ;
+    rdfs:label "Estado - Contexto, aplicación o usuario seleccionado"@es ;
+    rdfs:label "État - contexte sélectionné, application ou utilisateur"@fr ;
+    rdfs:comment "Whether the currently selected Context is the entire app's Context, or the currently logged-in user's Context (if anyone logged-in at all)."@en ;
+    rdfs:comment "Ob der aktuell ausgewählte Kontext der Kontext der gesamten App oder der Kontext des aktuell angemeldeten Benutzers ist (sofern überhaupt jemand angemeldet ist)."@de .
+
+
+  #
+  # Terms for code snippet examples...
+  #
+  lit_demo:shoppingList a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "Shopping list"@en ;
+    rdfs:comment "Shopping list - the list of things needed from the shops."@en ;
+    rdfs:comment "Einkaufsliste – die Liste der Dinge, die man in den Geschäften braucht."@de .
+
+  lit_demo:todoList a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "To-do list"@en ;
+    rdfs:comment "To-do list - the list of things that need to be done."@en ;
+    rdfs:comment "To-Do-Liste – die Liste der Dinge, die erledigt werden müssen."@de .
+
+
+  lit_demo:howImportant a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "How important"@en ;
+    rdfs:comment "How important something is (like 'Extremely', 'Very', 'Not very', etc.)."@en ;
+    rdfs:comment "Wie wichtig etwas ist (z. B. „Extrem“, „Sehr“, „Nicht sehr“ usw.)."@de .
+
+
+  #
+  # Host Component Entrypoints (a single Host Component can support multiple
+  # entrypoint, e.g., even for a single 'service', there might be test, Production).
+  #
+
+#  lit_demo:_Entrypoint_DemoNodeServer_Dev a owl:NamedIndividual, lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+  lit_demo:_Entrypoint_DemoNodeServer_Dev a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:comment "LIT Demo Node Server - Entrypoint for Development environments (e.g., running locally)."@en ;
+    lit:hostComponentEntrypointScheme "http" ;
+    lit:hostComponentEntrypointHost "localhost" ;
+    lit:hostComponentEntrypointPort 3000 ;
+    lit:hostComponentEntrypointPath "demo" ;
+    rdfs:seeAlso "http://localhost:3000/demo" ;
+    skos:definition "http://localhost:3000/demo" .
+
+#  lit_demo:_Entrypoint_DemoNodeServer_Prod a owl:NamedIndividual, lit:HostComponentEntrypoint ;
+  lit_demo:_Entrypoint_DemoNodeServer_Prod a lit:HostComponentEntrypoint, inrupt_gen:ConstantString  ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:comment "LIT Demo Node Server - Entrypoint for Production."@en ;
+    lit:hostComponentEntrypointScheme "https" ;
+    lit:hostComponentEntrypointHost "pmcb.me" ;
+    # No need for any port value with 'Prod'!
+    lit:hostComponentEntrypointPath "public/lit/demo/nodejs/demo-server" ;
+    skos:definition "https://pmcb.me/public/lit/demo/nodejs/demo-server" .
+
+  #
+  # Routes (typically local paths from an entrypoint, which need to be shared
+  # between the component hosting the service and any clients that may wish to
+  # consume that service).
+  #
+
+  lit_demo:_Route_AppRoot_Dev a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:comment """The application's root route (for the Development environment, e.g., running locally)."""@en ;
+    skos:definition "/demo" .
+
+  lit_demo:_Route_AppRoot_Prod a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:comment """The application's root route (for the PRODUCTION environment)."""@en ;
+    skos:definition "/public/lit/demo/nodejs/demo-server" .
+
+
+  lit_demo:_Route_ShowNewEmptyDataset a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/show-new-empty-dataset" .
+
+  lit_demo:_Route_ShowEmptyChildDataset a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/show-empty-child-dataset" .
+
+  lit_demo:_Route_ShowDatasetOfCollections a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/show-dataset-of-collections" .
+
+  lit_demo:_Route_ShowPropagatedDataset a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/show-propagated-dataset" .
+
+  lit_demo:_Route_ShowDatasetSingleQuad a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/show-dataset-single-quad" .
+
+  lit_demo:_Route_ShowAppRootDataset a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/show-app-root-dataset" .
+
+  lit_demo:_Route_ShowAnyLitDataset a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/show-any-lit-dataset" .
+
+  lit_demo:_Route_ChangeLanguage a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/change-language" .
+
+  lit_demo:_Route_TogglePreference a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/toggle-preference" .
+
+  lit_demo:_Route_StateChange a inrupt_gen:ConstantString ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "/state-change" .
+
+  #
+  # Messages.
+  #
+
+  lit_demo:msgTitleAboutPage a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "About"@en ;
+    skos:definition "Um"@de ;
+    skos:definition "À propos"@fr ;
+    skos:definition "Acerca de"@es .
+
+  lit_demo:msgWhatIsTheLit a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "So, what is the LIT?"@en ;
+    skos:definition "Also, was ist das LIT?"@de ;
+    skos:definition "Alors, qu'est-ce que le LIT ?"@fr ;
+    skos:definition "Entonces ¿qué es la LIT?"@es .
+
+  lit_demo:msgClose a rdfs:Literal ;
+    rdfs:isDefinedBy lit: ;
+    skos:definition "Close"@en ;
+    skos:definition "Schließen"@de ;
+    skos:definition "Fermer"@fr ;
+    skos:definition "Cerca"@es .
+
+
+  # Messages for language fallback demo.
+  lit_demo:msgLanguageFallbackDemo a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Language fallback demo:"@en ;
+    skos:definition "Demo zum Sprach-Fallback:"@de ;
+    skos:definition "Démonstration de la langue de secours :"@fr ;
+    skos:definition "Demostración de respaldo de idioma:"@es .
+
+  lit_demo:msgOnlyInFrenchAndGerman a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Message uniquement en français et en allemand (pas d'anglais ni d'espagnol)..."@fr ;
+    skos:definition "Nachricht nur auf Französisch und Deutsch (kein Englisch oder Spanisch)..."@de .
+
+  lit_demo:msgOnlyInSpanishAndEnglish a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Message only in Spanish and English (no French or German)..."@en ;
+    skos:definition "Mensaje solo en español e inglés (no francés o alemán)..."@es .
+
+  lit_demo:msgOnlyInGerman a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Nachricht nur auf Deutsch (kein Englisch, Französisch oder Spanisch)..."@de .
+
+
+  #
+  # Page titles.
+  #
+
+  lit_demo:msgTitlePmcB55Website a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Home of the LIT"@en ;
+    skos:definition "Heimat des LIT"@de ;
+    skos:definition "Le foyer du LIT"@fr ;
+    skos:definition "Hogar del LIT"@es .
+
+  lit_demo:msgTitleLitDemo a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Demo"@en ;
+    skos:definition "LIT-Demo"@de ;
+    skos:definition "Démo LIT"@fr ;
+    skos:definition "Demostración de LIT"@es .
+
+  lit_demo:msgTitleRunningLocally a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Running the LIT locally"@en ;
+    skos:definition "Lokales Ausführen des LIT"@de ;
+    skos:definition "Exécution du LIT localement"@fr ;
+    skos:definition "Ejecución del LIT localmente"@es .
+
+  lit_demo:msgTitleVocabRegistry a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Vocab Registry"@en ;
+    skos:definition "LIT-Vokabular-Registry"@de ;
+    skos:definition "Registre de vocabulaires LIT"@fr ;
+    skos:definition "Registro de vocabularios de LIT"@es .
+
+  lit_demo:msgVocabRegistryDescription a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition """Every LIT Dataset maintains its own registry of vocabs.
+<br>
+All this Demo's text (labels, messages, user questions, etc.) are defined in the LIT Demo vocab: {{0}}"""@en ;
+    skos:definition """Jeder LIT-Datensatz verwaltet seine eigene Registry für Vokabulare.
+<br>
+Alle Texte dieser Demo (Labels, Meldungen, Benutzerfragen usw.) sind im Vokabular der LIT-Demo definiert: {{0}}"""@de ;
+    skos:definition """Chaque jeu de données LIT gère son propre registre de vocabulaires.
+<br>
+Tous les textes de cette démonstration (libellés, messages, questions des utilisateurs, etc.) sont définis dans le vocabulaire de la démonstration LIT : {{0}}"""@fr ;
+    skos:definition """Cada conjunto de datos de LIT mantiene su propio registro de vocabularios.
+<br>
+Todo el texto de esta demostración (etiquetas, mensajes, preguntas de los usuarios, etc.) está definido en el vocabulario de la demostración de LIT: {{0}}"""@es .
+
+  lit_demo:msgTitleVocab a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Vocab"@en ;
+    skos:definition "LIT-Vokabular"@de ;
+    skos:definition "Vocabulaire LIT"@fr ;
+    skos:definition "Vocabulario literario"@es .
+
+  lit_demo:msgTitleVocabTerm a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Vocab Term"@en ;
+    skos:definition "LIT-Vokabularbegriff"@de ;
+    skos:definition "Terme de vocabulaire LIT"@fr ;
+    skos:definition "Término de vocabulario LIT"@es .
+
+  lit_demo:msgTitleLitDemoSkolem a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Skolem"@en .
+
+  lit_demo:msgQuadstoreResponse a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "You requested [<i>{{0}}</i>] - response from quadstore has [{{1}}] quad{{2}}"@en ;
+    skos:definition "Sie haben [<i>{{0}}</i>] angefordert – die Antwort des Quad-Speichers enthält [{{1}}] Quad{{2}}"@de ;
+    skos:definition "Vous avez demandé [<i>{{0}}</i>] – la réponse du quadstore contient [{{1}}] quad{{2}}"@fr ;
+    skos:definition "Solicitaste [<i>{{0}}</i>]; la respuesta de quadstore contiene [{{1}}] quad{{2}}"@es .
+
+
+  lit_demo:msgTitleLinksPage a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Links"@en .
+
+
+  #
+  # Links from website footer.
+  #
+  lit_demo:msgLink_TheLit a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Finally, an <strong><i>Enterprise-grade</i></strong>&nbsp;toolkit for Linked Data."@en ;
+    skos:definition "Endlich ein <strong><i>Unternehmens-Toolkit</i></strong> für Linked Data."@de ;
+    skos:definition "Enfin, une boîte à outils de niveau entreprise pour les données liées."@fr ;
+    skos:definition "Por último, un <strong><i>kit de herramientas de nivel empresarial</i></strong>&nbsp;para datos enlazados."@es .
+  
+  lit_demo:msgLink_Vocab a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition " - Vocabs known by the LIT."@en ;
+    skos:definition " - Die dem LIT bekannten Vokabeln."@de ;
+    skos:definition " - Les vocabulaires connus du LIT."@fr ;
+    skos:definition " - Los vocabularios conocidos por la LIT."@es .
+  
+  lit_demo:msgLink_LitDemo a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition " - The magic, <strong><i>LIT'ing-up your data!</i></strong>"@en ;
+    skos:definition " - Die Magie, die Ihre Daten <strong><i>aufhellt!</i></strong>"@de ;
+    skos:definition " - La magie, <strong><i>ÉCLAIRER vos données !</i></strong>"@fr ;
+    skos:definition " - ¡La magia, <strong><i>que ilumina tus datos!</i></strong>"@es .
+  
+  
+  lit_demo:msgLink_LiveCoding a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition " - <i>Live coding</i> - try it for yourself!"@en ;
+    skos:definition " - Live-Coding - probiere das LIT selbst aus!"@de ;
+    skos:definition " - Codage en direct - essayez le LIT par vous-même !"@fr ;
+    skos:definition " - Codificación en vivo: ¡prueba LIT tú mismo! "@es .
+
+  
+  lit_demo:msgLitOpinionatedLibs a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Opinionated libraries for Linked Data.<br>Enabling <i><strong>genuine</strong></i> Digital Transformation."@en ;
+    skos:definition "Eigensinnige Bibliotheken für Linked Data.<br>Für <i><strong>echte</strong></i> digitale Transformation."@de ;
+    skos:definition "Bibliothèques avisés pour les données liées.<br>Pour une <i><strong>véritable</strong></i> transformation numérique."@fr ;
+    skos:definition "Bibliotecas con opiniones favorables para datos vinculados.<br>Para una transformación digital <i><strong>genuina</strong></i>."@es .
+
+  
+  lit_demo:msgLitPhilosophyDifferent a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "The LIT <i>philosophy</i> is different!"@en ;
+    skos:definition "Die LIT <i>Philosophie</i> ist anders!"@de ;
+    skos:definition "La <i>philosophie</i> LIT c'est différent !"@fr ;
+    skos:definition "La <i>filosofía</i> LIT ¡es diferente!"@es .
+  
+  lit_demo:msgLitNotObjectOriented a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Don't pretend to be Object Oriented."@en ;
+    skos:definition "Gib nicht vor, objektorientiert zu programmieren."@de ;
+    skos:definition "Ne prétendez pas être orienté objet."@fr ;
+    skos:definition "No pretendas ser orientado a objetos."@es .
+  
+  lit_demo:msgLitOnlyRdfJsInterface a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Simplest possible <a href='https://rdf.js.org/dataset-spec/#datasetcore-interface' target='_blank'>interface</a>."@en ;
+    skos:definition "Das einfachste möglich <a href='https://rdf.js.org/dataset-spec/#datasetcore-interface' target='_blank'>Schnittstelle</a>."@de ;
+    skos:definition "Construit sur <a href='https://rdf.js.org/dataset-spec/#datasetcore-interface' target='_blank'>l'interface</a> la plus simple possible."@fr ;
+    skos:definition "Construido sobre la <a href='https://rdf.js.org/dataset-spec/#datasetcore-interface' target='_blank'>interfaz</a> más simple posible."@es .
+  
+  lit_demo:msgLitFundamentalConceptVocabs a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Fundamental concept - <strong><i><a href='/public/lit/vocab/'>vocabs</a></i></strong>!"@en ;
+    skos:definition "Grundkonzept – <strong><i><a href='/public/lit/vocab/'>Vokabeln</a></i></strong>!"@de ;
+    skos:definition "Concept fondamental - <strong><i><a href='/public/lit/vocab/'>vocabs</a></i></strong>!"@fr ;
+    skos:definition "Concepto fundamental: <strong><i><a href='/public/lit/vocab/'>vocabulario</a></i></strong>!"@es .
+
+  
+  lit_demo:msgLetsBegin a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Let's begin..."@en ;
+    skos:definition "Lasst uns beginnen..."@de ;
+    skos:definition "Commençons..."@fr ;
+    skos:definition "Vamos a empezar..."@es .
+
+  
+  lit_demo:msgRunCode a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "▶&nbsp;&nbsp;&nbsp;Run code"@en ;
+    skos:definition "▶&nbsp;&nbsp;&nbsp;Code ausführen"@de ;
+    skos:definition "▶&nbsp;&nbsp;&nbsp;Exécuter le code"@fr ;
+    skos:definition "▶&nbsp;&nbsp;&nbsp;Ejecutar código"@es .
+
+  lit_demo:msgPreviousCodeSnippet a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "◁&nbsp;&nbsp;&nbsp;Previous code snippet"@en ;
+    skos:definition "◁&nbsp;&nbsp;&nbsp;Vorheriger Codeausschnitt"@de ;
+    skos:definition "◁&nbsp;&nbsp;&nbsp;Extrait de code précédent"@fr ;
+    skos:definition "◁&nbsp;&nbsp;&nbsp;Fragmento de código anterior"@es .
+
+  lit_demo:msgNextCodeSnippet a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Next code snippet&nbsp;&nbsp;&nbsp;▷"@en ;
+    skos:definition "Nächster Codeausschnitt&nbsp;&nbsp;&nbsp;▷"@de ;
+    skos:definition "Extrait de code suivant&nbsp;&nbsp;&nbsp;▷"@fr ;
+    skos:definition "Siguiente fragmento de código&nbsp;&nbsp;&nbsp;▷"@es .
+
+  #
+  # General messages.
+  #
+
+  lit_demo:msgPreferences a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Preferences"@en ;
+    skos:definition "Präferenzen"@de ;
+    skos:definition "Préférences"@fr ;
+    skos:definition "Preferencias"@es .
+
+  lit_demo:msgChooseContextServer a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Server prefs"@en ;
+    skos:definition "Servereinstellungen"@de ;
+    skos:definition "Préférences du serveur"@fr ;
+    skos:definition "Preferencias del servidor"@es .
+
+  lit_demo:msgChooseContextUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "User [<strong><em>{{0}}</em></strong>] prefs"@en ;
+    skos:definition "Benutzer [<strong><em>{{0}}</em></strong>] Einstellungen"@de ;
+    skos:definition "Préférences de l'utilisateur [<strong><em>{{0}}</em></strong>]"@fr ;
+    skos:definition "Preferencias del usuario [<strong><em>{{0}}</em></strong>]"@es .
+
+  lit_demo:msgChooseContextNoUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "No user logged in"@en ;
+    skos:definition "Kein Benutzer angemeldet"@de ;
+    skos:definition "Aucun utilisateur connecté"@fr ;
+    skos:definition "Ningún usuario ha iniciado sesión"@es .
+
+  lit_demo:msgWelcomePmcB55Website a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "<h1>Welcome!</h1><h3>Time to LIT-up your data,<br>time to LIT-up <strong><i>your LIFE!</i></strong></h3>"@en ;
+    skos:definition "<h1>Willkommen!</h1><h3>Zeit, deine Daten zum Leuchten zu bringen,<br>Zeit, dein Leben zum Leuchten zu bringen!</i></strong></h3>"@de ;
+    skos:definition "<h1>Bienvenue !</h1><h3>Il est temps de booster vos données,<br>il est temps de booster <strong><i>votre VIE !</i></strong></h3>"@fr ;
+    skos:definition "<h1>¡Bienvenido!</h1><h3>¡Es hora de iluminar tus datos,<br>es hora de iluminar <strong><i>tu VIDA!</i></strong></h3>"@es .
+
+  lit_demo:msgHostIsNotProduction a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Important: Host is not Production (it's [{{0}}]), so LIT vocab terms are rendered relative to this Host (so they all remain resolveable, even when offline!)."@en ;
+    skos:definition "Wichtig: Der Host ist nicht die Produktion (er ist [{{0}}]), daher werden LIT-Vokabelbegriffe relativ zu diesem Host gerendert (sodass sie alle auflösbar bleiben, auch wenn sie offline sind!)."@de ;
+    skos:definition "Important : l'hôte n'est pas en production (c'est [{{0}}]), donc les IRI du vocabulaire LIT ont été réécrits pour être relatifs à cet hôte."@fr ;
+    skos:definition "Importante: el host no es Producción (es [{{0}}]), por lo que los IRI del vocabulario LIT se han reescrito para que sean relativos a este host."@es .
+
+  lit_demo:msgDemoNodeServerReady a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Demo Node.js Server [{{0}}] is ready and listening at [{{1}}://{{2}}:{{3}}], and it's root Host Component Entrypoint (used for all generated skolems) is [{{4}}]..."@en ;
+    skos:definition "Der LIT-Demo-Node.js-Server [{{0}}] ist bereit und lauscht unter [{{1}}://{{2}}:{{3}}], und sein Stamm-Host-Komponenten-Einstiegspunkt (wird für alle generierten Skolems verwendet) ist [{{4}}]..."@de ;
+    skos:definition "Le serveur Node.js de démonstration LIT [{{0}}] est prêt et écoute à [{{1}}://{{2}}:{{3}}], mais son point d'entrée annoncé (utilisé pour tous les skolems générés) est [{{4}}]..."@fr ;
+    skos:definition "El servidor de demostración Node.js de LIT [{{0}}] está listo y escuchando en [{{1}}://{{2}}:{{3}}], pero su punto de entrada anunciado (usado para todos los skolems generados) es [{{4}}]..."@es .
+
+  lit_demo:msgDemoNodeServerWelcome a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Welcome to the LIT Demo, showing how LIT your Enterprise data could be!"@en ;
+    skos:definition "Willkommen zur LIT-Demo, die Ihnen zeigt, wie LIT Ihr Unternehmen sein könnte!"@de ;
+    skos:definition "Bienvenue à la démo LIT, qui vous montre à quel point votre entreprise pourrait être performante !"@fr ;
+    skos:definition "¡Bienvenidos a la demostración de LIT, donde les mostramos lo innovadora que podría ser su empresa!"@es .
+
+  lit_demo:msgLitDatasetPreferences a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Dataset preferences<br>(Hop count [{{0}}]):"@en ;
+    skos:definition "LIT-Datensatzeinstellungen (Hop-Anzahl [{{0}}]):"@de ;
+    skos:definition "Préférences du jeu de données LIT (nombre de sauts [{{0}}]) :"@fr ;
+    skos:definition "Preferencias del conjunto de datos LIT (cantidad de saltos [{{0}}]):"@es .
+
+  lit_demo:msgRootLitDatasetPreferences a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "LIT Dataset preferences<br>(Hop count [{{0}}] - only affects child datasets):"@en ;
+    skos:definition "Einstellungen für LIT-Datensätze<br>(Hop-Anzahl [{{0}}] – betrifft nur untergeordnete Datensätze):"@de ;
+    skos:definition "Préférences du jeu de données LIT<br>(Nombre de sauts [{{0}}] - affecte uniquement les jeux de données enfants) :"@fr ;
+    skos:definition "Preferencias del conjunto de datos LIT <br>(Recuento de saltos [{{0}}] - solo afecta a los conjuntos de datos secundarios):"@es .
+
+  lit_demo:msgClickExampleLinks a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Select example LitDataset:"@en ;
+    skos:definition "Beispiel-LitDataset auswählen:"@de ;
+    skos:definition "Sélectionnez un exemple de LitDataset"@fr ;
+    skos:definition "Seleccione un ejemplo de LitDataset:"@es .
+
+
+  lit_demo:msgChoosePreferredLanguages a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Your preferred languages, in order:"@en ;
+    skos:definition "Ihre bevorzugten Sprachen in der Reihenfolge:"@de ;
+    skos:definition "Vos langues préférées, dans l'ordre :"@fr ;
+    skos:definition "Tus idiomas preferidos, en orden:"@es .
+
+  lit_demo:msgSomeQuickQuestions a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Some quick questions"@en ;
+    skos:definition "Ein paar kurze Fragen"@de ;
+    skos:definition "Quelques questions rapides"@fr ;
+    skos:definition "Algunas preguntas rápidas"@es .
+
+  lit_demo:msgWelcome a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Welcome"@en ;
+    skos:definition "Willkommen"@de ;
+    skos:definition "Bienvenue"@fr ;
+    skos:definition "Bienvenida"@es .
+
+  lit_demo:msgChooseUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Choose user"@en ;
+    skos:definition "Wählen"@de ;
+    skos:definition "Choisir"@fr ;
+    skos:definition "Elige usuario"@es .
+
+  #
+  # Notification messages.
+  #
+
+  lit_demo:msgNotificationConnectionOpenNoUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "New WebSocket connection (not user selection!). {{0}}"@en ;
+    skos:definition "Neue WebSocket-Verbindung (nicht vom Benutzer ausgewählt!). {{0}}"@de ;
+    skos:definition "Nouvelle connexion WebSocket (non sélectionnée par l'utilisateur !). {{0}}"@fr ;
+    skos:definition "Nueva conexión WebSocket (¡no selección de usuario!). {{0}}"@es .
+
+  lit_demo:msgNotificationConnectionCloseNoUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "WebSocket connection closed (no user was selected). {{0}}"@en ;
+    skos:definition "WebSocket-Verbindung geschlossen (es wurde kein Benutzer ausgewählt). {{0}}"@de ;
+    skos:definition "Connexion WebSocket fermée (aucun utilisateur n'a été sélectionné). {{0}}"@fr ;
+    skos:definition "Nueva conexión WebSocket (¡no selección de usuario!). {{0}}..."@es .
+
+  lit_demo:msgNotificationConnectionCloseByUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "WebSocket connection closed from user [{{0}}}]. {{1}}"@en ;
+    skos:definition "WebSocket-Verbindung von Benutzer [{{0}}}] geschlossen. {{1}}"@de ;
+    skos:definition "Connexion WebSocket fermée par l'utilisateur [{{0}}}]. {{1}}"@fr ;
+    skos:definition "Conexión WebSocket cerrada por el usuario [{{0}}}]. {{1}}"@es .
+
+  lit_demo:msgNotificationUserLogIn a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Successfully logged in as user [{{0}}], preferred languages [{{1}}]!"@en ;
+    skos:definition "Erfolgreich angemeldet als Benutzer [{{0}}], bevorzugte Sprachen [{{1}}]!"@de ;
+    skos:definition "Connexion réussie en tant qu'utilisateur [{{0}}], langues préférées [{{1}}] !"@fr ;
+    skos:definition "¡Inició sesión exitosamente como usuario [{{0}}], idiomas preferidos [{{1}}]!"@es .
+
+  lit_demo:msgNotificationUserLoggedIn a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Notification: user [{{0}}] just logged in!"@en ;
+    skos:definition "Benachrichtigung: Benutzer [{{0}}] hat sich gerade angemeldet!"@de ;
+    skos:definition "Notification : l'utilisateur [{{0}}] vient de se connecter !"@fr ;
+    skos:definition "Notificación: la usuario [{{0}}] acaba de iniciar sesión!"@es .
+
+  lit_demo:msgNotificationUserLoggedOut a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Notification: user [{{0}}] just logged out!"@en ;
+    skos:definition "Benachrichtigung: Benutzer [{{0}}] hat sich gerade abgemeldet!"@de ;
+    skos:definition "Notification : l'utilisateur [{{0}}] vient de se déconnecter !"@fr ;
+    skos:definition "Notificación: ¡el usuario [{{0}}] acaba de cerrar sesión!"@es .
+ 
+
+   lit_demo:msgNotificationWebSocketReconnectSuccessful a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Successfully reconnected - telling server we had selected user [{{0}}]."@en ;
+    skos:definition "Verbindung erfolgreich wiederhergestellt – dem Server wurde mitgeteilt, dass wir den Benutzer [{{0}}] ausgewählt haben."@de ;
+    skos:definition "Connexion réussie - nous avons indiqué au serveur que nous avions sélectionné l'utilisateur [{{0}}]."@fr ;
+    skos:definition "Se volvió a conectar exitosamente - le informamos al servidor que hemos seleccionado al usuario [{{0}}]."@es .
+ 
+   lit_demo:msgNotificationWebSocketReconnected a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Successfully reconnected to server (we hadn't selected a user)!"@en ;
+    skos:definition "Die Verbindung zum Server wurde erfolgreich wiederhergestellt (wir hatten keinen Benutzer ausgewählt)!"@de ;
+    skos:definition "Connexion au serveur réussie (nous n'avions pas sélectionné d'utilisateur) !"@fr ;
+    skos:definition "¡Nos reconectamos exitosamente al servidor (no habíamos seleccionado ningún usuario)!"@es .
+ 
+   lit_demo:msgNotificationWebSocketOpenAsUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "WebSocket open on [{{0}}], logged in as user [{{1}}]..."@en ;
+    skos:definition "WebSocket geöffnet auf [{{0}}], angemeldet als Benutzer [{{1}}]..."@de ;
+    skos:definition "Connexion WebSocket ouverte sur [{{0}}], connecté en tant qu'utilisateur [{{1}}]..."@fr ;
+    skos:definition "WebSocket abierto en [{{0}}], inició sesión como usuario [{{1}}]..."@es .
+ 
+   lit_demo:msgNotificationWebSocketOpenNoUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "WebSocket open on [{{0}}], but no user currently selected."@en ;
+    skos:definition "WebSocket ist auf [{{0}}] geöffnet, aber es ist derzeit kein Benutzer ausgewählt."@de ;
+    skos:definition "WebSocket ouvert sur [{{0}}], mais aucun utilisateur actuellement sélectionné."@fr ;
+    skos:definition "WebSocket abierto en [{{0}}], pero no hay ningún usuario seleccionado actualmente."@es .
+ 
+   lit_demo:msgNotificationWebSocketConnectionLost a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "WebSocket closed, creating [{{0}}s] timer to attempt reconnection..."@en ;
+    skos:definition "WebSocket geschlossen, Timer [{{0}}s] wird gestartet, um die Verbindung wiederherzustellen..."@de ;
+    skos:definition "Connexion WebSocket fermée, création d'un minuteur de [{{0}}s] pour tenter une reconnexion..."@fr ;
+    skos:definition "WebSocket cerrado, creando un temporizador de [{{0}}s] para intentar la reconexión..."@es .
+ 
+   lit_demo:msgNotificationWebSocketError a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Received an 'error' WebSocket event: {{0}}"@en ;
+    skos:definition "Es wurde ein WebSocket-Ereignis vom Typ „Fehler“ empfangen: {{0}}"@de ;
+    skos:definition "Événement WebSocket « erreur » reçu : {{0}}"@fr ;
+    skos:definition "Se recibió un evento WebSocket de 'error': {{0}}"@es .
+ 
+   lit_demo:msgNotificationWebSocketConnectionFailed a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "WebSocket connection attempt to [{{0}}] failed. Error: {{1}}."@en ;
+    skos:definition "Der Versuch, eine WebSocket-Verbindung zu [{{0}}] herzustellen, ist fehlgeschlagen. Error: {{1}}"@de ;
+    skos:definition "La tentative de connexion WebSocket à [{{0}}] a échoué. Error: {{1}}"@fr ;
+    skos:definition "El intento de conexión WebSocket a [{{0}}] falló. Error: {{1}}"@es .
+  
+
+  #
+  # Vocab-related messages.
+  #
+
+  lit_demo:msgVocabRegistryList a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Vocabs registered in this application's root LIT Dataset:"@en ;
+    skos:definition "Im Root-LIT-Datensatz dieser Anwendung registrierte Vokabulare:"@de ;
+    skos:definition "Vocabulaires enregistrés dans le jeu de données LIT racine de cette application :"@fr ;
+    skos:definition "Vocabularios registrados en el conjunto de datos LIT raíz de esta aplicación:"@es .
+
+
+  #
+  # Example LIT Datasets to show.
+  #
+
+  lit_demo:msgExampleRootDataset a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Our application's root LIT Dataset."@en ;
+    skos:definition "Der Stamm-LIT-Datensatz unserer Anwendung."@de ;
+    skos:definition "La racine de notre application LIT Dataset."@fr ;
+    skos:definition "La raíz LIT Dataset de nuestra aplicación."@es .
+
+  lit_demo:msgExampleCreateEmptyDatasetWithoutParent a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Create a new empty dataset, without any parent dataset."@en ;
+    skos:definition "Erstellen Sie einen neuen leeren Datensatz ohne übergeordneten Datensatz."@de ;
+    skos:definition "Créer un nouvel ensemble de données vide, sans aucun ensemble de données parent."@fr ;
+    skos:definition "Crear un nuevo conjunto de datos vacío, sin ningún conjunto de datos principal."@es .
+
+  lit_demo:msgExampleCreateEmptyDatasetWithParent a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Create a new empty dataset, using a parent dataset."@en ;
+    skos:definition "Erstellen Sie mithilfe eines übergeordneten Datensatzes einen neuen leeren Datensatz."@de ;
+    skos:definition "Créez un nouvel ensemble de données vide, en utilisant un ensemble de données parent."@fr ;
+    skos:definition "Cree un nuevo conjunto de datos vacío, utilizando un conjunto de datos principal."@es .
+
+  lit_demo:msgExampleCreateDatasetSingleQuad a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Create a child dataset with a single quad."@en ;
+    skos:definition "Erstellen Sie einen untergeordneten Datensatz mit einem einzelnen Quad."@de ;
+    skos:definition "Créez un ensemble de données enfant avec un seul quad."@fr ;
+    skos:definition "Cree un conjunto de datos secundarios con un solo cuadrante."@es .
+
+  lit_demo:msgExampleCreateDatasetOfCollections a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Create a child dataset with two collections, with one member a local reference."@en ;
+    skos:definition "Erstellen Sie einen untergeordneten Datensatz mit zwei Sammlungen, wobei ein Mitglied eine lokale Referenz ist."@de ;
+    skos:definition "Créez un ensemble de données enfant avec deux collections, avec un membre comme référence locale."@fr ;
+    skos:definition "Cree un conjunto de datos secundario con dos colecciones, donde uno de sus miembros sea una referencia local."@es .
+
+  lit_demo:msgExamplePropagateDatasetWithSingleQuad a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Propagate a single Quad dataset over 2 hops."@en ;
+    skos:definition "Propagiere einen einzelnen Quad Datensatz über 2 Hops."@de ;
+    skos:definition "Propager un seul ensemble de données Quad sur 2 sauts."@fr ;
+    skos:definition "Propagar un único conjunto de datos Quad a lo largo de 2 saltos."@es .
+
+  lit_demo:msgExampleShowAnyLitDataset a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Show any LitDataset (from quadstore [{{0}}])."@en ;
+    skos:definition "Zeige ein beliebiges LitDataset (aus dem quadstore [{{0}}])."@de ;
+    skos:definition "Afficher n'importe quel LitDataset (à partir du quadstore [{{0}}])."@fr ;
+    skos:definition "Mostrar cualquier LitDataset (de quadstore [{{0}}])."@es .
+
+
+  #
+  # User data.
+  #
+
+  lit_demo:isAvailable a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "Is Available"@en ;
+    rdfs:comment "Whether something is currently available or not (e.g., a username from a pool of usernames)."@en ;
+    rdfs:comment "Ob etwas aktuell verfügbar ist oder nicht (z. B. ein Benutzername aus einem Pool von Benutzernamen)."@de .
+
+  lit_demo:gender a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "Gender"@en ;
+    rdfs:comment "Gender."@en ;
+    rdfs:comment "Geschlecht."@de .
+
+  lit_demo:thumbnail a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "Thumbnail"@en ;
+    rdfs:comment "Thumbnail image."@en ;
+    rdfs:comment "Miniaturbild."@de .
+
+  lit_demo:role a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "Roles an agent (such as a user or delegate) can have."@en ;
+    rdfs:comment "Rollen, die ein Agent (z. B. ein Benutzer oder Delegierter) haben kann."@de .
+
+
+  lit_demo:hasHobby a rdf:Property, owl:DatatypeProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "Has hobby"@en ;
+    rdfs:comment "Hat Hobby/Freizeit"@de ;
+    rdfs:comment "A un passe-temps"@fr ;
+    rdfs:comment "Tiene afición/pasatiempo"@es .
+  
+  #
+  # Survey questions and answers.
+  #
+
+  lit_demo:askedQuestion a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "asked question"@en ;
+    rdfs:label "pregunta hecha"@es ;
+    rdfs:label "question posée"@fr ;
+    rdfs:label "gestellte Frage"@de .
+
+  lit_demo:hasAnswer a rdf:Property, owl:ObjectProperty ;
+    rdfs:isDefinedBy lit_demo: ;
+    rdfs:label "has answer"@en ;
+    rdfs:label "tiene respuesta"@es ;
+    rdfs:label "a une réponse"@fr ;
+    rdfs:label "hat Antwort"@de .
+
+
+  lit_demo:msgBack a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "← Back"@en ;
+    skos:definition "← Zurück"@de ;
+    skos:definition "← Retour"@fr ;
+    skos:definition "← Volver"@es .
+
+  lit_demo:msgForward a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Forward →"@en ;
+    skos:definition "Nach vorne →"@de ;
+    skos:definition "Avant →"@fr ;
+    skos:definition "Adelante →"@es .
+
+
+  lit_demo:_Question_AreYouTechnical a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Are you technical?"@en ;
+    skos:definition "Sind Sie technisch?"@de ;
+    skos:definition "Êtes-vous technique ?"@fr ;
+    skos:definition "¿Eres técnica?"@es .
+
+  lit_demo:_Answer_Manager a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Manager"@en ;
+    skos:definition "Manager"@de ;
+    skos:definition "Directrice"@fr ;
+    skos:definition "Gerente"@es .
+
+  lit_demo:_Answer_Programmer a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Programmer"@en ;
+    skos:definition "Programmiererin"@de ;
+    skos:definition "Programmeuse"@fr ;
+    skos:definition "Programadora"@es .
+
+  lit_demo:_Answer_Executive a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Executive"@en ;
+    skos:definition "Exekutive"@de ;
+    skos:definition "Exécutive"@fr ;
+    skos:definition "Ejecutiva"@es .
+
+
+  lit_demo:_Question_HeardOfLinkedData a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Have you heard of Linked Data?"@en ;
+    skos:definition "Haben Sie schon von Linked Data gehört?"@de ;
+    skos:definition "Avez-vous entendu parler des données liées ?"@fr ;
+    skos:definition "¿Has oído hablar de Linked Data?"@es .
+
+  lit_demo:_Answer_NeverHeardOfIt a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Never heard of it"@en ;
+    skos:definition "Noch nie davon gehört"@de ;
+    skos:definition "Je n'en ai jamais entendu parler"@fr ;
+    skos:definition "Nunca escuché de eso"@es .
+
+  lit_demo:_Answer_HeardOfIt a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "I've heard of it, but I know very little about it"@en ;
+    skos:definition "Ich habe davon gehört, weiß aber sehr wenig darüber"@de ;
+    skos:definition "J'en ai entendu parler, mais j'en sais très peu."@fr ;
+    skos:definition "He oído hablar de ello, pero sé muy poco sobre ello."@es .
+
+  lit_demo:_Answer_KnowItLoveIt a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Know it, use it, love it!"@en ;
+    skos:definition "Kennen Sie es, nutzen Sie es, lieben Sie es!"@de ;
+    skos:definition "Sachez-le, utilisez-le, aimez-le !"@fr ;
+    skos:definition "¡Conócelo, úsalo, ámalo!"@es .
+
+
+  lit_demo:_Question_WhereAreYouBased a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Where are you based (physically)?"@en ;
+    skos:definition "Wo sind Sie (physisch) ansässig?"@de ;
+    skos:definition "Où êtes-vous basé (physiquement) ?"@fr ;
+    skos:definition "¿Dónde estás basado (físicamente)?"@es .
+
+  lit_demo:_Answer_NorthAmerica a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "North America"@en ;
+    skos:definition "Nordamerika"@de ;
+    skos:definition "Amérique du Nord"@fr ;
+    skos:definition "América del norte"@es .
+
+  lit_demo:_Answer_Europe a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Europe"@en ;
+    skos:definition "Europa"@de ;
+    skos:definition "Europe"@fr ;
+    skos:definition "Europa"@es .
+
+  lit_demo:_Answer_Asia a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Asia"@en ;
+    skos:definition "Asien"@de ;
+    skos:definition "Asie"@fr ;
+    skos:definition "Asia"@es .
+
+  lit_demo:msgSelectAnyAvailableUser a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Select available user:"@en ;
+    skos:definition "Verfügbaren Benutzer auswählen:"@de ;
+    skos:definition "Sélectionnez l'utilisateur disponible :"@fr ;
+    skos:definition "Seleccionar usuario disponible:"@es .
+
+  lit_demo:msgYouJustCreatedLinkedData a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "You've just created some Linked Data - all about "@en ;
+    skos:definition "Sie haben gerade Linked Data erstellt - alles über "@de ;
+    skos:definition "Vous venez de créer des données liées - tout sur "@fr ;
+    skos:definition "Acabas de crear algunos datos vinculados: todo sobre "@es .
+
+  lit_demo:msgWellDone a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Well done!"@en ;
+    skos:definition "Gut gemacht!"@de ;
+    skos:definition "Bien joué!"@fr ;
+    skos:definition "¡Bien hecho!"@es .
+
+  lit_demo:msgLearnTheLit a rdfs:Literal ;
+    rdfs:isDefinedBy lit_demo: ;
+    skos:definition "Learn the LIT, interactively - snippet [{{0}}] of [{{1}}]."@en ;
+    skos:definition "Lerne das LIT interaktiv kennen - Ausschnitt [{{0}}] von [{{1}}]."@de ;
+    skos:definition "Apprenez le LIT, de manière interactive - extrait [{{0}}] de [{{1}}]."@fr ;
+    skos:definition "Aprende el LIT de forma interactiva: fragmento [{{0}}] de [{{1}}]."@es .

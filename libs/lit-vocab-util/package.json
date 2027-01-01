@@ -1,0 +1,36 @@
+{
+  "name": "@pmcb55/lit-vocab-util",
+  "description": "Utilities for working with RDF vocabularies (e.g., vocab classes with prefix and namespace IRI accessors, and that provide a constant for each term, with accessors for each term's metadata, like it's labels, definitions, 'see also' links, etc.).",
+  "author": {
+    "name": "Pat McBennett",
+    "email": "pat.mcbennett@gmail.com",
+    "url": "https://pmcb.me"
+  },
+  "homepage": "https://pmcb.me",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@org/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!**/*.map",
+    "!**/*.tsbuildinfo"
+  ],
+  "dependencies": {
+    "@rdfjs/types": "^2.0.1",
+    "uuid": "^13.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

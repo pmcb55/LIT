@@ -1,0 +1,13 @@
+{
+  "name": "vocab-lit-demo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/vocab-lit-demo/src",
+  "projectType": "library",
+  "tags": [],
+  "// targets": "to see all targets run: nx show project vocab-lit-demo --web",
+  "targets": {
+    "build": {},
+    "build-declarations": {},
+    "bundle-types": {}
+  }
+}

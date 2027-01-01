@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    // We need this override during compilation to prevent tsc trying to
+    // reference the source of dependent libraries we 'import'.
+    // "paths": {},
+
+    "sourceMap": false,
+    "inlineSources": false,
+    "declaration": true,
+    // Production builds should should not generate source mappings.
+    "declarationMap": false
+  }
+}
