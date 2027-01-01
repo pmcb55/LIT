@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2027-01-01
+
 ### Changed
 
 - Moved scripts into a `scripts/` directory; removed the unused `packages/` directory and stale `migrations.json`.
@@ -49,7 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `@pmcb55/lit-vocab-util` — utility functions for working with LIT RDF vocabularies
   - `@pmcb55/lit-shared-asset` — shared static assets for LIT libraries
 
-[Unreleased]: https://github.com/pmcb55/LIT/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/pmcb55/LIT/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/pmcb55/LIT/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/pmcb55/LIT/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pmcb55/LIT/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pmcb55/LIT/releases/tag/v0.1.0
