@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2027 Pat McBennett
+ * SPDX-License-Identifier: MIT
+ */
+
 import { vocabLitCore } from './vocab-lit-core.js';
 
 describe('vocabLitCore', () => {

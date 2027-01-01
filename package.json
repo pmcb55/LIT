@@ -23,7 +23,9 @@
     "build:prod": "npm run build:timestamp && nx run-many --target=build --configuration=production --projects=lit-shared-asset,lit-demo-html-widget,vocab-lit-core,vocab-lit-common,vocab-lit-demo,lit-vocab-util,lit-datasetcore-util,lit-dataset,lit-dataset-n3,lit-demo-node-server",
     "deploy:remote": "nx deploy lit-demo-node-server",
     "deploy:remote_FULL_OLD": "export RASPBERRY_PI_IP=\"109.255.121.236\" && npm run build:prod && rsync -av --include='dist/***' --include='package.json' libs/*/dist/ pi@$RASPBERRY_PI_IP:/home/pi/lit-demo/libs/ && rsync -av dist/apps/node/lit-demo-node-server/ pi@$RASPBERRY_PI_IP:/home/pi/lit-demo/app/",
-    "prod:local": "EXPRESS_PORT=3003 LANG=\"de, fr, es, en\" DEMO_NODE_SERVER_ENV=\"dev\" QUADSTORE_REPO=\"http://localhost:7200/repositories/LIT_Demo\" QUADSTORE_UPDATE=\"/statements\" QUADSTORE_CLEAR_ALL=\"true\" SKOLEM_RESOLVABLE=\"true\" SKOLEM_UUID=\"true\" nx serve lit-demo-node-server"
+    "prod:local": "EXPRESS_PORT=3003 LANG=\"de, fr, es, en\" DEMO_NODE_SERVER_ENV=\"dev\" QUADSTORE_REPO=\"http://localhost:7200/repositories/LIT_Demo\" QUADSTORE_UPDATE=\"/statements\" QUADSTORE_CLEAR_ALL=\"true\" SKOLEM_RESOLVABLE=\"true\" SKOLEM_UUID=\"true\" nx serve lit-demo-node-server",
+    "license-header:check": "docker run --rm -v $(pwd):/github/workspace apache/skywalking-eyes header check",
+    "license-header:add": "docker run --rm -v $(pwd):/github/workspace apache/skywalking-eyes header fix"
   },
   "private": true,
   "type": "module",

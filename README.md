@@ -621,14 +621,15 @@ attempts to investigate those 'skipped' files.
 
 ## Licensing
 
-We use the tool [nwa](https://github.com/B1NARY-GR0UP/nwa) to automatically
+We use the tool [skywalking-eyes](https://github.com/apache/skywalking-eyes) to automatically
 add and check license headers on all source code files.
 
-We provide NPM scripts that run NWA via docker. These scripts run without
-needing 'sudo', so make sure your user is a member of the 'docker' group
-(i.e., `sudo usermod -aG docker $USER`), and that user has root access (or
-else run `sudo setfacl -m user:$USER:rw /var/run/docker.sock` to grant your
-user permission to read/write the Docker socket).
+The npm scripts run skywalking-eyes via Docker, which works on Mac, Linux, and Windows.
+Install Docker Desktop from [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop),
+or follow the [Docker Engine install guide](https://docs.docker.com/engine/install/) for Linux.
+No other prerequisites are needed.
+
+License header configuration is in [.licenserc.yaml](.licenserc.yaml).
 
 #### To check all source code for license headers:
 

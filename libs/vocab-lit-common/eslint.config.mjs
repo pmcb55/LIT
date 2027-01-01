@@ -1,6 +1,12 @@
+/*
+ * Copyright (c) 2027 Pat McBennett
+ * SPDX-License-Identifier: MIT
+ */
+
 import baseConfig from '../../eslint.config.mjs';
 
 export default [
+  { ignores: ['**/Generated/**'] },
   ...baseConfig,
   {
     files: ['**/*.json'],

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2027 Pat McBennett
+ * SPDX-License-Identifier: MIT
+ */
+
 import nx from '@nx/eslint-plugin';
 
 export default [

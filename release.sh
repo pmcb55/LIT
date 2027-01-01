@@ -55,6 +55,35 @@ if [[ "$CONFIRM" != "y" && "$CONFIRM" != "Y" ]]; then
   exit 0
 fi
 
+# Move [Unreleased] section in CHANGELOG.md to a versioned section.
+TODAY=$(date +%Y-%m-%d)
+NEW_VERSION="$NEW" CURRENT_VERSION="$CURRENT" RELEASE_DATE="$TODAY" node --input-type=module << 'EOF'
+import { readFileSync, writeFileSync } from 'fs';
+
+const changelog = 'CHANGELOG.md';
+const newVersion = process.env.NEW_VERSION;
+const currentVersion = process.env.CURRENT_VERSION;
+const today = process.env.RELEASE_DATE;
+
+let content = readFileSync(changelog, 'utf8');
+
+content = content.replace(
+  '## [Unreleased]',
+  `## [Unreleased]\n\n## [${newVersion}] - ${today}`
+);
+
+content = content.replace(
+  /\[Unreleased\]: (https:\/\/github\.com\/[^/]+\/[^/]+)\/compare\/v[^\n]+\.\.\.HEAD/,
+  `[Unreleased]: $1/compare/v${newVersion}...HEAD\n[${newVersion}]: $1/compare/v${currentVersion}...v${newVersion}`
+);
+
+writeFileSync(changelog, content);
+console.log(`✓ Updated CHANGELOG.md: [Unreleased] → [${newVersion}] - ${today}`);
+EOF
+
+git add CHANGELOG.md
+git commit -m "chore: update CHANGELOG for v$NEW"
+
 npx nx release version "$TYPE"
 npx nx run-many -t build
 npx nx release publish --registry "$REGISTRY"

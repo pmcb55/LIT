@@ -1,9 +1,6 @@
 /**
- * Copyright (c) 2026 Pat McBennett
- * SPDX-License-Identifier: LicenseRef-All-Rights-Reserved
- *
- * This source code is proprietary and confidential.
- * Unauthorized copying, modification, or distribution is strictly prohibited.
+ * Copyright (c) 2027 Pat McBennett
+ * SPDX-License-Identifier: MIT
  */
 
 import type {
@@ -345,7 +342,7 @@ export function pluralize(
 export function formatNumberWithOrdinal(num: number, locale: string): string {
   const pr = new Intl.PluralRules(locale, { type: 'ordinal' });
   const category = pr.select(num); // 'one' | 'two' | 'few' | 'other'
-  let suffix = '';
+  let suffix: string;
 
   switch (locale) {
     case 'en': {

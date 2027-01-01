@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2027 Pat McBennett
+ * SPDX-License-Identifier: MIT
+ */
+
 import type { Config } from 'jest';
 import { getJestProjectsAsync } from '@nx/jest';
 

@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2027 Pat McBennett
+ * SPDX-License-Identifier: MIT
+ */
 const { readFileSync } = require('fs');
 
 // Reading the SWC compilation config for the spec files

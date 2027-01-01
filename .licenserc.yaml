@@ -1,0 +1,21 @@
+header:
+  license:
+    content: |
+      Copyright (c) 2027 Pat McBennett
+      SPDX-License-Identifier: MIT
+  comment: block
+  language:
+    ".cts":
+      comment_style_id: BlockComment
+  paths:
+    - "**/*.ts"
+    - "**/*.js"
+    - "**/*.mjs"
+    - "**/*.cts"
+  paths-ignore:
+    - "node_modules"
+    - "**/dist/**"
+    - "**/*.d.ts"
+    - ".nx"
+    - "coverage"
+    - "**/Generated/**"
