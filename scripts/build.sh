@@ -9,8 +9,8 @@ nx build lit-dataset-n3
 #
 # Copy dist files.
 #
-./copyDist.sh
-./copyDist.sh libs dist/libs
+"$(dirname "$0")/copyDist.sh"
+"$(dirname "$0")/copyDist.sh" libs dist/libs
 
 #
 # Run the Node.js Demo server.

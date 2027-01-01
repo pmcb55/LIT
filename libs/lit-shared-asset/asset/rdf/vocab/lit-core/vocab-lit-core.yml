@@ -39,13 +39,12 @@ artifactToGenerate:
     artifactNameSuffix: -json-dependency
     artifactDirectoryName: TypeScript-JSON
     sourceFileExtension: ts
-
-    templateCustom: ../../template/litVocabTermJson/typescript/vocab-class-dependency.hbs
+    templateInternal: litVocabTermJson/typescript/vocab-class-dependency.hbs
 
     packaging:
       - packagingTemplates:
           # - templateInternal: generic/typescript/index.hbs  (Currently using 'export { default as...' - d'oh!)
-          - templateCustom: ../../template/litVocabTermJson/typescript/index.hbs
+          - templateInternal: litVocabTermJson/typescript/index.hbs
             fileName: index.ts
 
 vocabList:

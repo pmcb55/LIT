@@ -4,9 +4,9 @@ set -euo pipefail
 # Reverses the work done by verdaccio-setup.sh.
 #
 # Usage:
-#   ./verdaccio-teardown.sh                        # stop service; keep verdaccio + pm2 installed
-#   ./verdaccio-teardown.sh --uninstall            # also uninstall verdaccio globally
-#   ./verdaccio-teardown.sh --uninstall --remove-pm2  # also uninstall pm2
+#   ./scripts/verdaccio-teardown.sh                        # stop service; keep verdaccio + pm2 installed
+#   ./scripts/verdaccio-teardown.sh --uninstall            # also uninstall verdaccio globally
+#   ./scripts/verdaccio-teardown.sh --uninstall --remove-pm2  # also uninstall pm2
 
 UNINSTALL_VERDACCIO=false
 REMOVE_PM2=false
@@ -67,7 +67,7 @@ if $UNINSTALL_VERDACCIO; then
 else
   echo ""
   echo "Note: Verdaccio is still installed globally."
-  echo "      To remove it: ./verdaccio-teardown.sh --uninstall"
+  echo "      To remove it: ./scripts/verdaccio-teardown.sh --uninstall"
 fi
 
 # ── 4. Optionally uninstall pm2 ──────────────────────────────────────────────

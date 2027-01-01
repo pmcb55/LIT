@@ -16,7 +16,7 @@ For the RDF-aware among you, the LIT basically codifies (in TypeScript) these [c
 
 This opinionated approach is in direct contrast to the typical 'Make RDF easier' library approach of trying to start out 'super simple', e.g., with just triples (instead of quads); using terms from FOAF or Schema.org (neither are suitable for real-world Enterprise Production use-cases); that can use Blank Nodes (for lists, or nested entities, but which result in non-resolvable IDs and have a large number of 'bite-you-in-the-ass-down-the-line' consequences); that don't support multiple languages (even though multi-lingual support has always been notoriously difficult to 'add later' to any system); that try and 'hide' the fundamental difference between language strings and non-language strings (the LIT deliberately forces you be explicit, but makes it super-easy to do so).
 
-Other approaches to RDF adoption also tend to completely ignore the fundamental importance of vocabularies and the terms they contain. Instead they tend to simply hard-code the IRIs of vocab terms as string literals (perhaps adding the trivial baby-step of providing a namespace function to prevent duplicating the same namespace in each term's IRI 'string'). 
+Other approaches to RDF adoption also tend to completely ignore the fundamental importance of vocabularies and the terms they contain. Instead they tend to simply hard-code the IRIs of vocab terms as string literals (perhaps adding the trivial baby-step of providing a namespace function to prevent duplicating the same namespace in each term's IRI 'string').
 
 This approach always completely ignores the important metadata typically associated with vocab terms (e.g., the labels, comments, types, 'see also' references, version info, etc.)
 
@@ -47,11 +47,11 @@ On laptop:
 
 ### Reset commands
 
-node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 
-node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 
-node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 
 ### Releasing a new version of all LIT libraries
 
@@ -159,7 +159,6 @@ But a bit like how we encourage skolemizing Blank Nodes, when we have a LIT Data
 And correspondingly when parsing incoming RDF, we'll reverse that transformation.
 
 We need to do this to preserve the uniqueness of each Dataset's individual, different, separate 'Default Graphs' when serializing and parsing them and from storage.
-
 
 # The Biggest _STILL_ Unresolved RDF Problems/Issues Today?
 
@@ -283,7 +282,7 @@ Skolems inherently have a long and unwieldy structure, which makes them difficul
 
 1. Firstly, we make every effort to always provide prefixes for skolem IRIs.
 2. Secondly, we apply a simple shortening convention for the UUID component of UUID-based skolems (e.g., the skolem UUID '067d0986_731e_4b7a_a486_9cabdd29e66d' would be displayed as '?06...e66d?' ).
-3. Thirdly, we allow (and encourage) the use of simple English labels whenever creating new entities with skolem'ed identifiers (e.g., the Subjects of new instances of collections and their members, or any new skolem'ed Subject IRI generally). Correspondingly, our LIT rendering functions can then look for those labels at runtime, and render them alongside the (potentially) shortened IRI for improved human readability. 
+3. Thirdly, we allow (and encourage) the use of simple English labels whenever creating new entities with skolem'ed identifiers (e.g., the Subjects of new instances of collections and their members, or any new skolem'ed Subject IRI generally). Correspondingly, our LIT rendering functions can then look for those labels at runtime, and render them alongside the (potentially) shortened IRI for improved human readability.
 
 ## Relationship between 'Host Component', 'Host Component Entrypoint', and 'IRI Generation Base'
 
@@ -441,8 +440,6 @@ multiple human languages).
 
 Above vocabs, the next layer of the LIT is the LIT Dataset...
 
-
-
 ## LIT Vocab conventions
 
 - Our vocabs use trailing slashes (instead of hashes) for their namespace
@@ -514,10 +511,6 @@ Above vocabs, the next layer of the LIT is the LIT Dataset...
   - We could define a preference to not create ANY Quads at all...
   - ...and a separate preference propagate a parent's Context (bumping HopCount, adding to 'Provenance' Collection (with another preference to state if that PROV-O metadata should be bundled as Metadata, or in separate internal Dataset instance!))
 
-
-
-
-
 ## Update dependencies (like n3!)
 
 ```
@@ -560,10 +553,6 @@ LANG="en, es, fr" DEMO_NODE_SERVER_ENV="Dev" QUADSTORE_REPO="http://localhost:72
 npx nx serve @pmcb55/lit-react-demo-app-health
 ```
 
-
-
-
-
 ## Build our local vocab constants...
 
 To install the Artifact Generator locally:
@@ -582,25 +571,25 @@ artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vo
 ...or if you have it installed locally...
 
 ```bash
-node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 ```
 
 ## LIT Common vocab generation
 
 ```bash
-node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 ```
 
 ## LIT Demo vocab generation
 
 ```bash
-node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 ```
 
 ## Node.js Demo Application
 
 ```bash
-node ../../../Tools/artifact-generator/dist/index.js generate --vocabListFile ./apps/node/lit-node-demo-server/src/assets/vocab-lit-node-demo.yml --outputDirectory ./apps/node/lit-node-demo-server/src/assets --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE
+node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./apps/node/lit-node-demo-server/src/assets/vocab-lit-node-demo.yml --outputDirectory ./apps/node/lit-node-demo-server/src/assets --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE
 ```
 
 ## Circular Dependency detection
@@ -643,7 +632,6 @@ npm run license-header:check
 npm run license-header:add
 ```
 
-
 ## Local Verdaccio registry
 
 Verdaccio is a lightweight private npm registry. Running it locally lets you
@@ -659,10 +647,11 @@ works on macOS, Linux, and Windows and handles OS-specific auto-start
 Run the setup script from the project root:
 
 ```sh
-./verdaccio-setup.sh
+./scripts/verdaccio-setup.sh
 ```
 
 This will:
+
 1. Install Verdaccio globally via npm (if not already installed).
 2. Install pm2 globally via npm (if not already installed).
 3. Start Verdaccio via pm2.
@@ -725,19 +714,19 @@ Verdaccio's configuration file lives at `~/.config/verdaccio/config.yaml`.
 To stop and remove the service (leaves Verdaccio and pm2 installed):
 
 ```sh
-./verdaccio-teardown.sh
+./scripts/verdaccio-teardown.sh
 ```
 
 To also uninstall Verdaccio globally:
 
 ```sh
-./verdaccio-teardown.sh --uninstall
+./scripts/verdaccio-teardown.sh --uninstall
 ```
 
 To uninstall Verdaccio and pm2:
 
 ```sh
-./verdaccio-teardown.sh --uninstall --remove-pm2
+./scripts/verdaccio-teardown.sh --uninstall --remove-pm2
 ```
 
 > **Note:** None of these touch Verdaccio's config

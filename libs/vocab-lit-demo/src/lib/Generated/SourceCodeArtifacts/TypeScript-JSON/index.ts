@@ -1,47 +1,23 @@
-  /**
+/**
  * Copyright (c) 2027 Pat McBennett
  * SPDX-License-Identifier: MIT
  */
 
-
-import { 
-  LitPrefixMap as _LitPrefixMap, 
-  registerVocabPrefixes as _registerVocabPrefixes 
+import {
+  LitPrefixMap as _LitPrefixMap,
+  registerVocabPrefixes as _registerVocabPrefixes,
 } from '@pmcb55/lit-vocab-util';
 
-  import {
-  BETACORE_VOCAB } from "./GeneratedVocab/BETACORE.js";
-  export {
-  BETACORE_VOCAB,
-  BETACORE_VOCAB_instance } from "./GeneratedVocab/BETACORE.js";
-  import {
-  BETAGLOSSARY_VOCAB } from "./GeneratedVocab/BETAGLOSSARY.js";
-  export {
-  BETAGLOSSARY_VOCAB,
-  BETAGLOSSARY_VOCAB_instance } from "./GeneratedVocab/BETAGLOSSARY.js";
-  import {
-  LIT_DEMO_VOCAB } from "./GeneratedVocab/LIT_DEMO.js";
-  export {
+import { LIT_DEMO_VOCAB } from './GeneratedVocab/LIT_DEMO.js';
+export {
   LIT_DEMO_VOCAB,
-  LIT_DEMO_VOCAB_instance } from "./GeneratedVocab/LIT_DEMO.js";
-  import {
-  SH_VOCAB } from "./GeneratedVocab/SH.js";
-  export {
-  SH_VOCAB,
-  SH_VOCAB_instance } from "./GeneratedVocab/SH.js";
+  LIT_DEMO_VOCAB_instance,
+} from './GeneratedVocab/LIT_DEMO.js';
 
-export const ALL_vocab_lit_demo
-= [
-BETACORE_VOCAB,
-  BETAGLOSSARY_VOCAB,
-  LIT_DEMO_VOCAB,
-  SH_VOCAB
-];
+export const ALL_vocab_lit_demo = [LIT_DEMO_VOCAB];
 
-// Look for LIT Host Component-related terms when building prefix map from 
+// Look for LIT Host Component-related terms when building prefix map from
 // these vocabs.
 export const ALL_vocab_lit_demo_prefix_map = new _LitPrefixMap();
 
-_registerVocabPrefixes(
-  ALL_vocab_lit_demo_prefix_map,
-  ALL_vocab_lit_demo);
+_registerVocabPrefixes(ALL_vocab_lit_demo_prefix_map, ALL_vocab_lit_demo);
