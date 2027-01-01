@@ -8,23 +8,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - License header enforcement via [skywalking-eyes](https://github.com/apache/skywalking-eyes), configured in `.licenserc.yaml`. Run `npm run license-header:check` to verify headers and `npm run license-header:add` to add missing ones (requires Docker).
+- Pre-commit and pre-push git hooks via [Lefthook](https://github.com/evilmartians/lefthook) and [lint-staged](https://github.com/lint-staged/lint-staged). Pre-commit runs ESLint and Prettier on staged files; pre-push runs the full test suite and license header check. Hooks are installed automatically on `npm install` via the `prepare` script.
 
 ### Changed
+
 - Switched all source file license headers from proprietary "All Rights Reserved" to MIT (`SPDX-License-Identifier: MIT`), consistent with the repository `LICENSE` file.
 - `release.sh` now automatically moves the `[Unreleased]` CHANGELOG section into a versioned, dated entry and commits it as part of each release.
 
 ## [0.1.1] - 2027-01-01
 
 ### Added
+
 - MIT `LICENSE` file.
 
 ### Fixed
+
 - Nx version lookup now falls back to reading from disk when no git tags exist, fixing version resolution in fresh checkouts.
 
 ## [0.1.0] - 2027-01-01
 
 ### Added
+
 - Initial public release of the LIT (Linked-data Integration Toolkit) libraries:
   - `@pmcb55/vocab-lit-core` — core RDF vocabulary terms
   - `@pmcb55/vocab-lit-common` — common shared RDF vocabulary terms

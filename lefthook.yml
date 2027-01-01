@@ -1,0 +1,11 @@
+pre-commit:
+  commands:
+    lint-staged:
+      run: npx lint-staged
+
+pre-push:
+  commands:
+    tests:
+      run: npx nx run-many -t test --output-style=static
+    license-headers:
+      run: npm run license-header:check
