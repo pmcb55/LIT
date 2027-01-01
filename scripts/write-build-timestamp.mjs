@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2027 Pat McBennett
+ * SPDX-License-Identifier: MIT
+ */
 import { mkdirSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
