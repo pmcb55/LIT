@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Switched all source file license headers from proprietary "All Rights Reserved" to MIT (`SPDX-License-Identifier: MIT`), consistent with the repository `LICENSE` file.
 - `release.sh` now automatically moves the `[Unreleased]` CHANGELOG section into a versioned, dated entry and commits it as part of each release.
+- `release.sh` now resets the Nx cache before each release build to prevent intermittent SQLite FK constraint errors. The CHANGELOG update step is also idempotent — safe to retry if a release fails mid-way.
 
 ## [0.1.1] - 2027-01-01
 

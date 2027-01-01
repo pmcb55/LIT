@@ -56,7 +56,9 @@ if [[ "$CONFIRM" != "y" && "$CONFIRM" != "Y" ]]; then
 fi
 
 # Move [Unreleased] section in CHANGELOG.md to a versioned section.
+# Skip if already done (safe to retry after a failed release).
 TODAY=$(date +%Y-%m-%d)
+CHANGELOG_UPDATED=0
 NEW_VERSION="$NEW" CURRENT_VERSION="$CURRENT" RELEASE_DATE="$TODAY" node --input-type=module << 'EOF'
 import { readFileSync, writeFileSync } from 'fs';
 
@@ -65,24 +67,36 @@ const newVersion = process.env.NEW_VERSION;
 const currentVersion = process.env.CURRENT_VERSION;
 const today = process.env.RELEASE_DATE;
 
-let content = readFileSync(changelog, 'utf8');
+const content = readFileSync(changelog, 'utf8');
 
-content = content.replace(
-  '## [Unreleased]',
-  `## [Unreleased]\n\n## [${newVersion}] - ${today}`
-);
+if (content.includes(`## [${newVersion}]`)) {
+  console.log(`✓ CHANGELOG.md already updated for v${newVersion}, skipping.`);
+  process.exit(0);
+}
 
-content = content.replace(
-  /\[Unreleased\]: (https:\/\/github\.com\/[^/]+\/[^/]+)\/compare\/v[^\n]+\.\.\.HEAD/,
-  `[Unreleased]: $1/compare/v${newVersion}...HEAD\n[${newVersion}]: $1/compare/v${currentVersion}...v${newVersion}`
-);
+const updated = content
+  .replace(
+    '## [Unreleased]',
+    `## [Unreleased]\n\n## [${newVersion}] - ${today}`
+  )
+  .replace(
+    /\[Unreleased\]: (https:\/\/github\.com\/[^/]+\/[^/]+)\/compare\/v[^\n]+\.\.\.HEAD/,
+    `[Unreleased]: $1/compare/v${newVersion}...HEAD\n[${newVersion}]: $1/compare/v${currentVersion}...v${newVersion}`
+  );
 
-writeFileSync(changelog, content);
+writeFileSync(changelog, updated);
 console.log(`✓ Updated CHANGELOG.md: [Unreleased] → [${newVersion}] - ${today}`);
 EOF
 
-git add CHANGELOG.md
-git commit -m "chore: update CHANGELOG for v$NEW"
+if git diff --quiet CHANGELOG.md; then
+  echo "  (CHANGELOG already committed for v$NEW)"
+else
+  git add CHANGELOG.md
+  git commit -m "chore: update CHANGELOG for v$NEW"
+fi
+
+# Reset Nx cache before the release build to avoid SQLite FK constraint errors.
+npx nx reset
 
 npx nx release version "$TYPE"
 npx nx run-many -t build
