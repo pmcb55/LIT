@@ -11,6 +11,13 @@ dist
 /Generated/
 
 #
+# Our app building scripts record the build timestamp in a file, which is then
+# imported into the app code - just ignore all such files, since they are
+# generated at build time and are not source code.
+#
+apps/**/buildTimestamp.ts
+
+#
 # Added by bundler analyser to see visually what's being included in a bundle.
 #
 **/stats.html
@@ -62,4 +69,4 @@ test-output
 .claude/settings.local.json
 .nx/polygraph
 .nx/self-healing
-.nx/migrate-runsapps/node/lit-demo-node-server/src/buildTimestamp.ts
+.nx/migrate-runs

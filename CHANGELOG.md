@@ -9,10 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Moved `build.sh`, `copyDist.sh`, `release.sh`, `verdaccio-setup.sh`, and `verdaccio-teardown.sh` into a `scripts/` directory; removed the unused `packages/` directory and stale `migrations.json`.
-- Fixed `scripts/write-build-timestamp.mjs` to write to `apps/node/lit-demo-node-server/src/buildTimestamp.ts` (its correct location when the node server joins the monorepo), creating the directory on demand.
-- Fixed corrupted `.gitignore` entry for `apps/**/buildTimestamp.ts`.
-- Removed spurious `build:timestamp` step from the `vocab:all` script; it is only relevant to the node server build.
+- Moved scripts into a `scripts/` directory; removed the unused `packages/` directory and stale `migrations.json`.
+- Fixed `scripts/write-build-timestamp.mjs` to write to `apps/node/lit-demo-node-server/src/buildTimestamp.ts` (the correct location when that app joins the monorepo).
+- Removed spurious `build:timestamp` step from the `vocab:all` script.
+- Fixed incorrect license header in `global.css` file.
+- Re-generated all vocab libraries (to test our generation scripts - that still assume the Artifact Generator is locally installed, as current release doesn't yet have the required LIT vocab term templates).
 
 ## [0.1.2] - 2027-01-01
 
