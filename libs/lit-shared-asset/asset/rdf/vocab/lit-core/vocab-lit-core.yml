@@ -17,7 +17,7 @@
 #
 
 artifactName: vocab_lit_core
-artifactGeneratorVersion: 4.0.0
+artifactGeneratorVersion: 5.0.0
 
 versioning:
   type: git
