@@ -43,7 +43,6 @@ artifactToGenerate:
 
     packaging:
       - packagingTemplates:
-          # - templateInternal: generic/typescript/index.hbs  (Currently using 'export { default as...' - d'oh!)
           - templateInternal: litVocabTermJson/typescript/index.hbs
             fileName: index.ts
 
