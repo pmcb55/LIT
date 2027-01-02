@@ -8,10 +8,6 @@ prefix skos: <http://www.w3.org/2004/02/skos/core#>
 prefix status: <http://www.w3.org/2003/06/sw-vocab-status/ns#>
 prefix dalicc: <http://dalicc.net/licenselibrary/>
 
-#
-# TODO: Update this namespace when new Artifact Generator released...
-#
-#prefix lit_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 prefix lit: <https://w3id.org/lit/vocab/lit_core/>

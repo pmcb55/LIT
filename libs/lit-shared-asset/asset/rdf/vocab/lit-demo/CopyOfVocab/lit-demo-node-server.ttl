@@ -9,10 +9,6 @@ prefix skos: <http://www.w3.org/2004/02/skos/core#>
 prefix lit: <https://w3id.org/lit/vocab/lit_core/>
 prefix lit_demo: <https://w3id.org/lit/vocab/lit_demo/>
 
-#
-# TODO: Update this namespace when new Artifact Generator released...
-#
-#prefix lit_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
 prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 

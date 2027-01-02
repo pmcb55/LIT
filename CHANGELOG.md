@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Migrated from `@inrupt/artifact-generator` to `@pmcb55/artifact-generator` v5.0.0.
+  - RDF namespace for generator terms changed from `https://inrupt.com/vocab/tool/artifact_generator/` to `https://w3id.org/lit/vocab/artifact_generator/`.
+  - Turtle prefix changed from `inrupt_gen:` to `lit_gen:` across all vocab source files.
+  - All vocab libraries regenerated with the new generator; `vocab:all` and `vocab:local` scripts now invoke via `npx @pmcb55/artifact-generator`.
+- **Breaking:** Three vocab terms removed from `vocab-lit-demo` by the new generator (`BETACORE`, `BETAGLOSSARY`, `SH`) — consumers referencing these must update.
+
 ## [0.1.3] - 2027-01-01
 
 ### Changed
