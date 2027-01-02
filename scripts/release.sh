@@ -98,7 +98,7 @@ fi
 # Reset Nx cache before the release build to avoid SQLite FK constraint errors.
 npx nx reset
 
-npx nx release version "$TYPE"
+npx nx release version "$NEW"
 npx nx run-many -t build
 npx nx release publish --registry "$REGISTRY"
 
