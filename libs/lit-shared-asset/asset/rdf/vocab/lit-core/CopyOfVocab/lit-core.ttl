@@ -31,12 +31,12 @@ prefix lit: <https://w3id.org/lit/vocab/lit_core/>
 #
 # TODO: Update this namespace when new Artifact Generator released...
 #
-#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+#prefix lit_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 
 lit:
-	a owl:Ontology, inrupt_gen:Ontology ;
+	a owl:Ontology, lit_gen:Ontology ;
 	owl:versionInfo "1" ;
  	dcterms:title 
     "LIT Core Ontology"@en ,
@@ -77,7 +77,7 @@ code from LIT ontologies, such as enforcing all terms to have rdfs:label and rdf
 
   lit:MultiLingualLiteral a rdfs:Class ;
     rdfs:isDefinedBy lit: ;
-    inrupt_gen:generatedSourceIriMustUsePrefix "Yes" ;
+    lit_gen:generatedSourceIriMustUsePrefix "Yes" ;
     rdfs:label "Multi-lingual literal"@en ;
     rdfs:label "Literal multilingüe"@es ;
     rdfs:comment """The class of multi-lingual literal strings. Could be used by code generation to auto-generate
@@ -660,7 +660,7 @@ Este sitio web y su código fuente son propiedad de sus propietarios. Queda proh
   # Constant string values.
   #
 
-  lit:_VocabNamespaceIriBase_Lit a inrupt_gen:ConstantString ;
+  lit:_VocabNamespaceIriBase_Lit a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit: ;
     rdfs:label "LIT vocabulary namespace IRI base"@en ;
     rdfs:comment """The base used for all LIT vocabulary namespace IRIs. Basing all LIT vocab namespace IRIs on this value allows us easily check if any vocab is LIT-specific by simply checking if the namespace IRI 'starts with' this base value."""@en ;
@@ -739,14 +739,14 @@ Este sitio web y su código fuente son propiedad de sus propietarios. Queda proh
     rdfs:comment """Render a string Literal (with or without language tags)."""@en .
 
 
-#  lit:_Host_Lit a inrupt_gen:ConstantIri, owl:NamedIndividual, lit:HostComponent ;
+#  lit:_Host_Lit a lit_gen:ConstantIri, owl:NamedIndividual, lit:HostComponent ;
   lit:_Host_Lit a owl:NamedIndividual, lit:HostComponent ;
     rdfs:isDefinedBy lit: ;
     rdfs:label "LIT Host"@en ;
     rdfs:comment """Direct use of this LIT host component is discouraged - but it's provided as a developer convenience when you don't want to provide an explicit host component."""@en .
 
 
-#  lit:_Host_3rdParty a inrupt_gen:ConstantIri, owl:NamedIndividual, lit:HostComponent ;
+#  lit:_Host_3rdParty a lit_gen:ConstantIri, owl:NamedIndividual, lit:HostComponent ;
   lit:_Host_3rdParty a owl:NamedIndividual, lit:HostComponent ;
     rdfs:isDefinedBy lit: ;
     rdfs:label "Host component from unspecified 3rd-party"@en ;
@@ -754,7 +754,7 @@ Este sitio web y su código fuente son propiedad de sus propietarios. Queda proh
 
 
 
-  lit:_Constant_HostComponentPrefixForString a inrupt_gen:ConstantString ;
+  lit:_Constant_HostComponentPrefixForString a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit: ;
     rdfs:label "LIT Host Component prefix if string"@en ;
     rdfs:comment """Direct use of this Host Component prefix is strongly

@@ -11,8 +11,8 @@ prefix dalicc: <http://dalicc.net/licenselibrary/>
 #
 # TODO: Update this namespace when new Artifact Generator released...
 #
-#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+#prefix lit_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 prefix lit: <https://w3id.org/lit/vocab/lit_core/>
 prefix lit_test: <https://w3id.org/lit/vocab/lit_test/>
@@ -21,7 +21,7 @@ prefix lit_test: <https://w3id.org/lit/vocab/lit_test/>
 # Describe our vocabulary - i.e., an English description, its version, who created it, its
 # suggested prefix, its license, etc.
 #
-lit_test: a owl:Ontology , inrupt_gen:Ontology;
+lit_test: a owl:Ontology , lit_gen:Ontology;
 	owl:versionInfo "0.0.1" ;
 	owl:versionIRI <https://w3id.org/LIT/namespace/vocab/test/0.0.1> ;
  	dcterms:title 
@@ -108,13 +108,13 @@ lit_test:someOtherObjectIri a rdf:Property ;
 	rdfs:comment "Some *other* Object value as an IRI (used in LIT testing)."@en .
 
 
-lit_test:_Constant_someObjectString a inrupt_gen:ConstantString ;
+lit_test:_Constant_someObjectString a lit_gen:ConstantString ;
 	rdfs:isDefinedBy lit_test: ;
 	rdfs:label "Some Object value as a string"@en ;
 	rdfs:comment "Some Object value as a string (used in LIT testing)."@en ;
 	skos:definition "Some value, but as a string (used in LIT testing)." .
 
-lit_test:_Constant_someOtherObjectString a inrupt_gen:ConstantString ;
+lit_test:_Constant_someOtherObjectString a lit_gen:ConstantString ;
 	rdfs:isDefinedBy lit_test: ;
 	rdfs:label "Some *other* Object value as a string"@en ;
 	rdfs:comment "Some *other* Object value as a string (used in LIT testing)."@en ;
@@ -142,8 +142,8 @@ lit_test:_Host_SomeOtherHost a owl:NamedIndividual, lit:HostComponent ;
 # 'owl:NamedIndividual' as an 'rdf:type', then we don't get the
 # 'skos:definition'!
 #
-#lit_test:_Entrypoint_SomeHostSomeEntrypoint a owl:NamedIndividual, lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
-lit_test:_Entrypoint_SomeHostSomeEntrypoint a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+#lit_test:_Entrypoint_SomeHostSomeEntrypoint a owl:NamedIndividual, lit:HostComponentEntrypoint, lit_gen:ConstantString ;
+lit_test:_Entrypoint_SomeHostSomeEntrypoint a lit:HostComponentEntrypoint, lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_test: ;
     rdfs:comment "Some entrypoint for some host."@en ;
     lit:hostComponentEntrypointScheme "test" ;
@@ -161,7 +161,7 @@ lit_test:_Entrypoint_SomeHostSomeEntrypoint a lit:HostComponentEntrypoint, inrup
 	#
 	lit:iriGenerationPrefix "TestOrg_SomeHost_SomeEntrypoint" .
 
-lit_test:_Entrypoint_SomeHostSomeOtherEntrypoint a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+lit_test:_Entrypoint_SomeHostSomeOtherEntrypoint a lit:HostComponentEntrypoint, lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_test: ;
     rdfs:comment "Some *other* entrypoint for some host."@en ;
     lit:hostComponentEntrypointScheme "test" ;
@@ -177,7 +177,7 @@ lit_test:_Entrypoint_SomeHostSomeOtherEntrypoint a lit:HostComponentEntrypoint, 
 
 
 #
-lit_test:_Entrypoint_SomeOtherHostComponentSomeEntrypoint a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+lit_test:_Entrypoint_SomeOtherHostComponentSomeEntrypoint a lit:HostComponentEntrypoint, lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_test: ;
     rdfs:comment "Some *other* Host Component entrypoint."@en ;
     lit:hostComponentEntrypointScheme "test" ;

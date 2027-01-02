@@ -47,11 +47,11 @@ On laptop:
 
 ### Reset commands
 
-node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+npx @pmcb55/artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 
-node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+npx @pmcb55/artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 
-node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+npx @pmcb55/artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 
 ### Releasing a new version of all LIT libraries
 
@@ -558,7 +558,7 @@ npx nx serve @pmcb55/lit-react-demo-app-health
 To install the Artifact Generator locally:
 
 ```bash
-npm install -g @inrupt/artifact-generator
+npm install -g @pmcb55/artifact-generator
 ```
 
 Run locally (note: add '--force' if we really wish to re-generate everything):
@@ -571,25 +571,25 @@ artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vo
 ...or if you have it installed locally...
 
 ```bash
-node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+npx @pmcb55/artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-core/vocab-lit-core.yml --outputDirectory ./libs/vocab-lit-core/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 ```
 
 ## LIT Common vocab generation
 
 ```bash
-node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+npx @pmcb55/artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-common/vocab-lit-common.yml --outputDirectory ./libs/vocab-lit-common/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 ```
 
 ## LIT Demo vocab generation
 
 ```bash
-node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
+npx @pmcb55/artifact-generator generate --vocabListFile ./libs/lit-shared-asset/asset/rdf/vocab/lit-demo/vocab-lit-demo.yml --outputDirectory ./libs/vocab-lit-demo/src/lib --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE --force
 ```
 
 ## Node.js Demo Application
 
 ```bash
-node ../Tools/artifact-generator/dist/index.js generate --vocabListFile ./apps/node/lit-node-demo-server/src/assets/vocab-lit-node-demo.yml --outputDirectory ./apps/node/lit-node-demo-server/src/assets --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE
+npx @pmcb55/artifact-generator generate --vocabListFile ./apps/node/lit-node-demo-server/src/assets/vocab-lit-node-demo.yml --outputDirectory ./apps/node/lit-node-demo-server/src/assets --localCopyAsTurtleDirectory ./tmp/LOCAL_VOCABS_AS_TURTLE
 ```
 
 ## Circular Dependency detection

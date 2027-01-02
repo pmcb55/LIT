@@ -11,12 +11,12 @@ prefix lit_demo: <https://w3id.org/lit/vocab/lit_demo/>
 #
 # TODO: Update this namespace when new Artifact Generator released...
 #
-#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+#prefix lit_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 
 lit_demo:
-	a owl:Ontology, inrupt_gen:Ontology ;
+	a owl:Ontology, lit_gen:Ontology ;
 	owl:versionInfo "1" ;
  	dcterms:title "LIT Demo Ontology"@en ;
 	dcterms:description """The LIT Demo Ontology. The LIT is intended to be a toolkit of utility libraries to ease the

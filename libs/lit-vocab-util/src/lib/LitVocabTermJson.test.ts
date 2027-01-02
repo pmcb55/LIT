@@ -129,7 +129,7 @@ describe('LitVocabTerm tests', () => {
       const constantValue = 'Some constant string value...';
       const myTerm = new LitVocabTermJson(TEST_TERM_IRI, {
         'rdf:type': [
-          'https://inrupt.com/vocab/tool/artifact_generator/ConstantString',
+          'https://w3id.org/lit/vocab/artifact_generator/ConstantString',
         ],
         'skos:definition': {
           '': [constantValue],
@@ -144,7 +144,7 @@ describe('LitVocabTerm tests', () => {
       const constantValue = 'Some constant string value...';
       const myTerm = new LitVocabTermJson(TEST_TERM_IRI, {
         'rdf:type': [
-          'https://inrupt.com/vocab/tool/artifact_generator/ConstantString',
+          'https://w3id.org/lit/vocab/artifact_generator/ConstantString',
         ],
         'skos:definition': {
           '': [constantValue],
@@ -165,7 +165,7 @@ describe('LitVocabTerm tests', () => {
       const constantValue = 'Some constant string value...';
       const myTerm = new LitVocabTermJson(TEST_TERM_IRI, {
         'rdf:type': [
-          'https://inrupt.com/vocab/tool/artifact_generator/ConstantString',
+          'https://w3id.org/lit/vocab/artifact_generator/ConstantString',
         ],
         'skos:definition': {
           en: [constantValue],
@@ -189,7 +189,7 @@ describe('LitVocabTerm tests', () => {
       const constantValue = 'https://some-constant-iri.com';
       const myTerm = new LitVocabTermJson(TEST_TERM_IRI, {
         'rdf:type': [
-          'https://inrupt.com/vocab/tool/artifact_generator/ConstantIri',
+          'https://w3id.org/lit/vocab/artifact_generator/ConstantIri',
         ],
         'skos:definition': {
           '': [constantValue],

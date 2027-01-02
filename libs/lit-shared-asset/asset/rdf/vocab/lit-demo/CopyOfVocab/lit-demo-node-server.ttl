@@ -12,12 +12,12 @@ prefix lit_demo: <https://w3id.org/lit/vocab/lit_demo/>
 #
 # TODO: Update this namespace when new Artifact Generator released...
 #
-#prefix inrupt_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
-prefix inrupt_gen: <https://inrupt.com/vocab/tool/artifact_generator/>
+#prefix lit_gen: <https://w3id.org/inrupt/namespace/vocab/tool/artifact_generator/>
+prefix lit_gen: <https://w3id.org/lit/vocab/artifact_generator/>
 
 
 lit_demo:
-	a owl:Ontology, inrupt_gen:Ontology ;
+	a owl:Ontology, lit_gen:Ontology ;
 	owl:versionInfo "1" ;
  	dcterms:title 
     "LIT Demo Ontology"@en ,
@@ -168,8 +168,8 @@ lit_demo:
   # entrypoint, e.g., even for a single 'service', there might be test, Production).
   #
 
-#  lit_demo:_Entrypoint_DemoNodeServer_Dev a owl:NamedIndividual, lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
-  lit_demo:_Entrypoint_DemoNodeServer_Dev a lit:HostComponentEntrypoint, inrupt_gen:ConstantString ;
+#  lit_demo:_Entrypoint_DemoNodeServer_Dev a owl:NamedIndividual, lit:HostComponentEntrypoint, lit_gen:ConstantString ;
+  lit_demo:_Entrypoint_DemoNodeServer_Dev a lit:HostComponentEntrypoint, lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     rdfs:comment "LIT Demo Node Server - Entrypoint for Development environments (e.g., running locally)."@en ;
     lit:hostComponentEntrypointScheme "http" ;
@@ -180,7 +180,7 @@ lit_demo:
     skos:definition "http://localhost:3000/demo" .
 
 #  lit_demo:_Entrypoint_DemoNodeServer_Prod a owl:NamedIndividual, lit:HostComponentEntrypoint ;
-  lit_demo:_Entrypoint_DemoNodeServer_Prod a lit:HostComponentEntrypoint, inrupt_gen:ConstantString  ;
+  lit_demo:_Entrypoint_DemoNodeServer_Prod a lit:HostComponentEntrypoint, lit_gen:ConstantString  ;
     rdfs:isDefinedBy lit_demo: ;
     rdfs:comment "LIT Demo Node Server - Entrypoint for Production."@en ;
     lit:hostComponentEntrypointScheme "https" ;
@@ -195,54 +195,54 @@ lit_demo:
   # consume that service).
   #
 
-  lit_demo:_Route_AppRoot_Dev a inrupt_gen:ConstantString ;
+  lit_demo:_Route_AppRoot_Dev a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     rdfs:comment """The application's root route (for the Development environment, e.g., running locally)."""@en ;
     skos:definition "/demo" .
 
-  lit_demo:_Route_AppRoot_Prod a inrupt_gen:ConstantString ;
+  lit_demo:_Route_AppRoot_Prod a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     rdfs:comment """The application's root route (for the PRODUCTION environment)."""@en ;
     skos:definition "/public/lit/demo/nodejs/demo-server" .
 
 
-  lit_demo:_Route_ShowNewEmptyDataset a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ShowNewEmptyDataset a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/show-new-empty-dataset" .
 
-  lit_demo:_Route_ShowEmptyChildDataset a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ShowEmptyChildDataset a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/show-empty-child-dataset" .
 
-  lit_demo:_Route_ShowDatasetOfCollections a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ShowDatasetOfCollections a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/show-dataset-of-collections" .
 
-  lit_demo:_Route_ShowPropagatedDataset a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ShowPropagatedDataset a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/show-propagated-dataset" .
 
-  lit_demo:_Route_ShowDatasetSingleQuad a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ShowDatasetSingleQuad a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/show-dataset-single-quad" .
 
-  lit_demo:_Route_ShowAppRootDataset a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ShowAppRootDataset a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/show-app-root-dataset" .
 
-  lit_demo:_Route_ShowAnyLitDataset a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ShowAnyLitDataset a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/show-any-lit-dataset" .
 
-  lit_demo:_Route_ChangeLanguage a inrupt_gen:ConstantString ;
+  lit_demo:_Route_ChangeLanguage a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/change-language" .
 
-  lit_demo:_Route_TogglePreference a inrupt_gen:ConstantString ;
+  lit_demo:_Route_TogglePreference a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/toggle-preference" .
 
-  lit_demo:_Route_StateChange a inrupt_gen:ConstantString ;
+  lit_demo:_Route_StateChange a lit_gen:ConstantString ;
     rdfs:isDefinedBy lit_demo: ;
     skos:definition "/state-change" .
 
