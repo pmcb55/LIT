@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-02
+
 ### Changed
 
 - **Breaking:** Migrated from `@inrupt/artifact-generator` to `@pmcb55/artifact-generator` v5.0.0.
@@ -58,7 +60,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `@pmcb55/lit-vocab-util` — utility functions for working with LIT RDF vocabularies
   - `@pmcb55/lit-shared-asset` — shared static assets for LIT libraries
 
-[Unreleased]: https://github.com/pmcb55/LIT/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/pmcb55/LIT/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/pmcb55/LIT/compare/v0.1.2...v0.2.0
 [0.1.3]: https://github.com/pmcb55/LIT/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/pmcb55/LIT/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pmcb55/LIT/compare/v0.1.0...v0.1.1
